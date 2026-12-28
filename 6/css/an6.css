@@ -1,6 +1,6 @@
 /* © mitsulab. 案6 溶け合う街 */
-@font-face{font-family:M;src:url(../font/mincho.woff2?v=4e3264) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:M;src:url(../font/mincho-l.woff2?v=4e3264) format("woff2");font-weight:200;font-display:swap}
+@font-face{font-family:M;src:url(../font/mincho.woff2?v=19b0f9) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:M;src:url(../font/mincho-l.woff2?v=19b0f9) format("woff2");font-weight:200;font-display:swap}
 :root{--ji:#f7f1e6;--usu:#e3dace;--shu:#f0835c;--yo:clamp(72px,8.4vw,168px);--maku:1440px;--ue:0px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#2b2c38;color:var(--ji);-webkit-text-size-adjust:100%;scrollbar-color:#8d8790 #2b2c38}
@@ -217,7 +217,7 @@ body{font-size:17px;text-shadow:0 0 3px rgba(20,20,30,.5),0 0 16px rgba(20,20,30
 @media(max-width:840px){.koma .zuk{height:min(37svh,310px);top:92px}#kobitto header p{font-size:14.6px;line-height:1.75}#hajime.dan{height:150svh}#hachi.dan{height:160svh}#sengen.dan{height:160svh}#kobitto.dan{height:165svh}.sei>li+li{margin-top:54px}.hon{gap:48px}.naga{padding-top:80px;padding-bottom:88px}.nen div{padding:9px 0}.rya{margin-top:44px}}
 /* 立体が使えない時の、こびっとの姿 */
 :is(.nogl,html:not(.js)) .kobi li::before{content:"";display:block;width:129px;height:136px;margin:0 auto 6px;background:url(../img/sugata.webp) 0 0/2064px 230px no-repeat;background-position-x:calc(var(--i)*-129px)}
-.kobi li:nth-child(1){--i:0}.kobi li:nth-child(2){--i:1}.kobi li:nth-child(3){--i:2}.kobi li:nth-child(4){--i:3}.kobi li:nth-child(5){--i:4}.kobi li:nth-child(6){--i:5}.kobi li:nth-child(7){--i:6}.kobi li:nth-child(8){--i:7}.kobi li:nth-child(9){--i:8}.kobi li:nth-child(10){--i:9}.kobi li:nth-child(11){--i:10}.kobi li:nth-child(12){--i:11}.kobi li:nth-child(13){--i:12}.kobi li:nth-child(14){--i:13}.kobi li:nth-child(15){--i:14}.kobi li:nth-child(16){--i:15}
+
 .nogl #hachi .ba::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(transparent 45%,rgba(30,30,20,.6)),url(../img/hachi_pc.webp) 50% 50%/cover;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 86%,transparent)}
 @media(max-width:840px){.nogl #hachi .ba::before{background-image:linear-gradient(transparent 45%,rgba(30,30,20,.6)),url(../img/hachi_sp.webp)}}
 .dan+.naga{margin-top:0}
@@ -284,3 +284,14 @@ body{font-size:16.5px}.jo,.ji .bun,.koma .ji .bun,#kobitto header p,#hajime p{fo
 @media(min-width:841px) and (max-width:1200px){.sei>.s2{grid-column:span 12}.sei>.s3,.sei>.s4{grid-column:span 6}}
 @media(max-width:840px){.gl .tobira h1{top:calc(36.6svh - 1.92em)}.shin{bottom:calc(34px + 7.4em);font-size:19px;letter-spacing:.08em}.sei .mado.zen{aspect-ratio:9/16}}
 .sei .s0 .mado.oku{aspect-ratio:16/10}@media(max-width:840px){.sei .s0 .mado.oku{aspect-ratio:390/640;--op:50% 0}}
+
+/* ── 見え方が、同じ景色の中を波になって替わる */
+.ha{grid-area:1/1}.js .ha{opacity:0;visibility:hidden}
+@media(max-width:840px){#hachi.dan{height:380svh}}
+
+/* 宣言：上下の真ん中に */
+#sengen .ba{padding-top:64px;padding-bottom:36px}#sengen .mf{height:auto;max-height:78vh}
+.sei .mado.yon{aspect-ratio:5/4!important;--op:50% 0}
+@media(max-width:840px){#sengen .ba{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;padding:62px var(--yo) 14px}#sengen .mf{max-height:none}}
+@media(min-width:841px){#sengen .mf .shiki{position:relative}#sengen .kina{position:absolute;top:100%;left:0;right:0;margin-top:.5em;line-height:inherit;text-align:left;font-size:.66em}}
+@media(min-width:841px) and (max-height:840px){.gl .tobira h1{top:43%}}

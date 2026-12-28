@@ -1,6 +1,6 @@
 /* © mitsulab. 案6 溶け合う街 */
-@font-face{font-family:M;src:url(../font/mincho.woff2?v=93e0f9) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:M;src:url(../font/mincho-l.woff2?v=93e0f9) format("woff2");font-weight:200;font-display:swap}
+@font-face{font-family:M;src:url(../font/mincho.woff2?v=13a69e) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:M;src:url(../font/mincho-l.woff2?v=13a69e) format("woff2");font-weight:200;font-display:swap}
 :root{--ji:#f7f1e6;--usu:#e3dace;--shu:#f0835c;--yo:clamp(72px,8.4vw,168px);--maku:1440px;--ue:0px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#2b2c38;color:var(--ji);-webkit-text-size-adjust:100%;scrollbar-color:#8d8790 #2b2c38}
@@ -222,3 +222,29 @@ body{font-size:17px;text-shadow:0 0 3px rgba(20,20,30,.5),0 0 16px rgba(20,20,30
 @media(max-width:840px){.nogl #hachi .ba::before{background-image:linear-gradient(transparent 45%,rgba(30,30,20,.6)),url(../img/hachi_sp.webp)}}
 .dan+.naga{margin-top:0}
 @media(max-width:840px){.hon .ji b{font-size:19px;letter-spacing:.02em;white-space:nowrap}}
+
+/* ── 三回目（12-29）：字を太く大きく、行き先は押せる形に、後ろの章は朝と昼の光へ */
+body{font-size:18px;text-shadow:0 0 3px rgba(18,18,28,.62),0 0 18px rgba(18,18,28,.66),0 1px 2px rgba(18,18,28,.55)}
+.jo,.ji .bun,.koma .ji .bun,#kobitto header p,#hajime p{font-size:18.5px;line-height:1.95}.hon .bun,.sei .bun{font-size:17px;line-height:1.85}.nen{font-size:16px}.nen dt{font-size:14.5px}.en{font-size:15px}.kobi .kan{font-size:18px;min-height:3.7em;line-height:1.85}.kan small{display:block;font-size:16px;opacity:.95}.ha>span{font-size:18px}.hoka{font-size:15.5px}.hon em{font-size:15.5px}.men{font-size:16px}.obi .na span{font-weight:400}#sengen .ei,#sengen .na{font-size:14.5px}footer{font-size:14px}.hito small{font-size:15px}.s8-tb th small{font-size:14px}
+.iku{font-size:19.5px;margin-top:18px}.iku .ya::after,.iku .ya{border-width:1.5px}
+.osu{display:inline-flex!important;align-items:center;justify-content:center;gap:20px;min-height:56px!important;padding:10px 30px!important;background:#f7f1e6;color:#2b2c38;font-weight:400;font-size:19px!important;line-height:1.5;letter-spacing:.1em;text-shadow:none!important;box-shadow:0 10px 26px -10px rgba(16,16,26,.6);transition:background .15s}
+.osu .ya{width:38px!important;margin:-6px 0 0!important}.osu:hover,.osu:focus-visible{background:#ffd9c4}.osu:hover .ya{width:50px!important;color:inherit}
+.lead header .osu{margin-top:26px}.mm .osu{margin-top:26px}.naga>.tsugi:has(.osu){margin-top:34px;justify-content:flex-start}
+.mm{max-width:46em}
+/* 題と中身を、いっしょに */
+#profile>header,#member>header{display:block;margin-bottom:clamp(34px,5vh,56px)}#profile,#member{padding-top:clamp(96px,14vh,140px)}#profile h2,#member h2{font-size:clamp(46px,5.2vw,92px)}
+#contact .ba>.tsugi{gap:12px 40px;align-items:center}
+/* 章のおわりの行き先：字の側の下へ（粒の外） */
+@media(min-width:841px){#hajime h2{font-size:min(clamp(34px,3.7vw,62px),5.7vh)}
+.koma-d .tsugi{left:var(--yo);right:auto;width:46vw;justify-content:flex-start;gap:6px 30px;font-size:16px;bottom:clamp(18px,3.4vh,40px)}
+#kaihatsu .koma:last-child .ji,#workshop .koma:last-child .ji,#sakuhin .koma:last-child .ji,#ongaku .koma:last-child .ji{bottom:calc(clamp(18px,3.4vh,40px) + 84px)}
+#workshop .tsugi{gap:0}#workshop .koma:last-child .ji{bottom:calc(clamp(18px,3.4vh,40px) + 92px)}#kenkyu .mi{bottom:calc(clamp(18px,3.4vh,40px) + 66px)}#kenkyu .koma:last-child .ji{bottom:calc(clamp(18px,3.4vh,40px) + 140px)}
+#sakuhin .tsugi,#ongaku .tsugi{left:auto;right:clamp(150px,13.5vw,250px);width:min(28em,34vw)}
+.mono:hover span{opacity:1!important;writing-mode:horizontal-tb;letter-spacing:.06em;font-size:15px}.mono a:hover span{font-size:17px}.mono span{font-size:15.5px}
+}
+@media(min-width:841px) and (max-width:1200px){.jo,.ji .bun,.koma .ji .bun,#kobitto header p,#hajime p{font-size:17px}#kenkyu .tsugi{font-size:15px;gap:4px 20px}#kenkyu .mi{bottom:134px}#kenkyu .koma:last-child .ji{bottom:200px}#sakuhin .tsugi{right:var(--yo)}}
+@media(max-width:840px){
+body{font-size:16.5px}.jo,.ji .bun,.koma .ji .bun,#kobitto header p,#hajime p{font-size:16px;line-height:1.75}#kobitto header p{font-size:15px;line-height:1.68}.hon .bun,.sei .bun{font-size:16px;line-height:1.78}.en{font-size:14px}.kobi .kan{font-size:16px;line-height:1.7;min-height:3.4em}.kan small{font-size:15px}.ha>span{font-size:16px}.iku{font-size:17.5px}.men{font-size:15px}footer{font-size:13px}#sengen .ei,#sengen .na{font-size:12.5px}
+.osu{white-space:nowrap;gap:14px;letter-spacing:.06em;font-size:17.5px!important;min-height:54px!important;padding:8px 26px!important}.lead header .osu{margin-top:16px}#profile h2,#member h2{font-size:10vw}#contact .ba>.tsugi{top:316px;gap:8px}#contact .jo{font-size:15.5px}.s8-tb th{font-size:13px;letter-spacing:0}.s8-tb th small{font-size:11.5px;letter-spacing:0}.koma-d .tsugi{font-weight:400;font-size:19px}
+}
+@media(max-width:599px) and (max-height:700px){.jo,.koma .ji .bun,#hajime p,.lead .jo,.koma-d .jo{font-size:14.8px;line-height:1.62}#kobitto header p{font-size:13.8px;line-height:1.6}.lead header .osu{display:none!important}.kobi .kan{min-height:3.2em;font-size:15px;line-height:1.6}#contact .ba>.tsugi{top:318px;gap:2px}#contact .jo{line-height:1.6}}

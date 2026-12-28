@@ -15,13 +15,13 @@ const MI=()=>{const S=SP,L=S?3:1,T=S?7:3,r=(p,c,e=1,k)=>[p,c,e,S?3:1,S?.62:.5,k]
  ...MA('sakuhin',[r('umi',.18,.94),r('yose',.02,.95),r('oto',.02,.98),r('kaikyo',.02,1.02),r('kan',.02,1),...(S?[r('kan',.14)]:[])]),
  ['shippitsu',0,'umi',.10,.5,0,.98,L,.56],['shippitsu',1,'umi',.22,.6,0,.96,L,.6],...SM('shippitsu2','umi',.3,.80,4.0),
  ...MA('kenkyu',[r('tsuchi',0,.9),r('tsuchi',.06,.84),r('tsuchi',.12,.84),r('tsuchi',.18,.84),r('tsuchi',.24,.84),...(S?[r('tsuchi',.30,.84)]:[])]),
- ['seisaku',0,'shibuya',.05,2.0,.42,.84,L,.45],['seisaku',1,'shibuya',.2,2.2,.46,.84,L,.45],...SM('seisaku2','shibuya',.24,.84,4.0),
- ...MA('ongaku',[r('mori',0,.92),r('mori',.05,.92),r('mori',.12,.92),...(S?[r('mori',.2,.92)]:[])]),
- ['profile',0,'yoake',0,.5,0,1.0,L,.5],['profile',1,'yoake',.14,.5,0,1.0,L,.5],...SM('profile2','yoake',.18,.70,4.4),
- ...MA('workshop',[r('michi',0),r('michi',.06,1.02,{me:1}),r('michi',.12),r('michi',.18),...(S?[r('michi',.24)]:[])]),
- ['member',0,'omiya',0,.5,0,.94,L,.5],['member',1,'omiya',.14,.5,0,.94,L,.5],...SM('member2','omiya',.18,.72,4.4),
- ['contact',0,'yoake',.02,.3,0,1.0,7,.5],['contact',1,'yoake',.10,.3,0,1.02,7,.5]]};
-const HO={sando:[.525,.52],yoake:[.525,.52],omiya:[.655,.55],kawagoe:[.625,.63],shibuya:[.6,.585],umi:[.44,.487],yose:[.58,.55],oto:[.52,.5],kaikyo:[.5,.5],kan:[.6,.6],tsuchi:[.5,.45],michi:[.55,.62],mori:[.6,.62]};
+ ['seisaku',0,'shibuyaasa',.05,1.1,0,1.04,L,.40],['seisaku',1,'shibuyaasa',.2,1.2,0,1.02,L,.40],...SM('seisaku2','shibuyaasa',.24,.80,4.0),
+ ...MA('ongaku',[r('mori',0,1.0),r('mori',.05,1.0),r('mori',.12,1.0),...(S?[r('mori',.2,1.0)]:[])]),
+ ['profile',0,'yoake',0,.4,0,1.06,L,.35,{bk:.4}],['profile',.16,'yoake',.05,.4,0,.92,6,.1,{bk:3.6}],['profile',1,'yoake',.18,.4,0,.96,6,.1,{bk:3.6}],
+ ...MA('workshop',[r('michi',0,1.04),r('michi',.06,1.02,{me:1}),r('michi',.12,1.04),r('michi',.18,1.04),...(S?[r('michi',.24,1.04)]:[])]),
+ ['member',0,'omiyaasa',0,.4,0,1.10,L,.3,{bk:.4}],['member',.2,'omiyaasa',.05,.4,0,.86,6,.1,{bk:3.6}],['member',1,'omiyaasa',.18,.4,0,.90,6,.1,{bk:3.6}],
+ ['contact',0,'asahi',.0,.3,0,.84,7,.42],['contact',1,'asahi',.10,.3,0,1.22,7,.22]]};
+const HO={asahi:[.525,.52],omiyaasa:[.655,.55],shibuyaasa:[.6,.585],sando:[.525,.52],yoake:[.525,.52],omiya:[.655,.55],kawagoe:[.625,.63],shibuya:[.6,.585],umi:[.44,.487],yose:[.58,.55],oto:[.52,.5],kaikyo:[.5,.5],kan:[.6,.6],tsuchi:[.5,.45],michi:[.55,.62],mori:[.6,.62]};
 let K=[],DA=[],KM=[],y=scrollY,my=y,M=null,dp=1;
 const cv=$('#machi');
 const obi=$('#obi'),obx=obi.getContext('2d',{alpha:false});let NG=[],obiO=false;
@@ -31,18 +31,19 @@ const hakaru=()=>{W=R.clientWidth;H=innerHeight;SP=W<=840;const g=id=>{const e=d
  KM=[];for(const d of DA){if(d.e.classList.contains('koma-d')){const t=$('.tsugi',d.e),L=[$('header',d.e),...$$('.koma',d.e)];if(SP&&t)L.push(t);const n=L.length;L.forEach((e,i)=>KM.push({e,m:$('.mado',e),a:d.t+d.h*(i/(n-1)),r:d.h/(n-1),i,n,id:d.e.id}));if(!SP&&t)KM.push({e:t,a:d.t+d.h,r:d.h/(n-1),i:n-1,n,id:d.e.id})}
   else if(d.e.id!=='towa'){const b=$('.ba',d.e);KM.push({e:b,ms:$$('.mado',b),a:d.t+d.h*.5,r:d.h,ho:.5+.22*H/d.h,hk:.16*H/d.h,i:0,n:1,id:d.e.id})}}
  for(const k of KM){const s=k.e.parentElement?.nextElementSibling;if(k.e.matches('.ba')&&s?.matches('.naga'))k.nx=s.offsetTop+(SP?0:24)}/* 次の本文が入る前に、扉の字を消す */
+ for(let i=0;i<DA.length-1;i++){const a=DA[i].e,b=DA[i+1].e;if(a.nextElementSibling!==b)continue;const X=DA[i+1].t-H*.34;for(const k of KM){if(k.id===a.id)k.hi=X;if(k.id===b.id&&k.i===0)k.lo=X}}/* 境：前の章の字が消えきってから、次を出す */
  for(const k of KM)k.tx=k.e.matches('.koma')?$$('.ji,.mi',k.e):k.e.matches('.ba')?$$('header,h2,.hanashi,.tsugi,.jo,#hajime p,.mf',k.e).filter(e=>!e.parentElement.closest('header')||e.matches('.jo')&&k.id==='contact'):[k.e];
  NG=$$('.naga').map(e=>[e.offsetTop,e.offsetTop+e.offsetHeight]);if(M){dp=Math.min(devicePixelRatio||1,SP?2:1.5)*M.sitsu;{const r=$('.hanashi').getBoundingClientRect();kx=r.left+r.width/2-W/2;yk=SP?1:Math.max(1,W/1.6/H);const f=$('.fuku');zk=SP?cl(.56*W/Math.max(60,f.offsetTop-14-.52*H),1,2.2):1}M.ob=SP?68:92;M.oki(W,H,dp);obi.width=cv.width;obi.height=Math.round((SP?84:112)*dp);moji()}};
 /* 街角：近づくと大きくなって開き、通りすぎると手前へ抜ける */
-const ld=$$('#towa .ba>*').filter(e=>!e.matches('h1')&&!e.querySelector('h1'));let ldo=1;const koma=()=>{{const o=1-ss(.30,.56,my/H);if(ldo!==o){ldo=o;ld.forEach(e=>{e.style.opacity=o})}}for(const k of KM){const u=(my-k.a)/k.r,ho=k.ho||.36,o=ss(ho+(k.hk||.13),ho,Math.abs(u))*(k.i===0&&k.n>1&&u<0?ss(-.75,-.35,u):1)*(k.nx?ss(H*.90,H*1.08,k.nx-my):1),on=o>.01;k.o=o;k.u=u;
+const ld=$$('#towa .ba>*').filter(e=>!e.matches('h1')&&!e.querySelector('h1'));let ldo=1;const koma=()=>{{const o=1-ss(.30,.56,my/H);if(ldo!==o){ldo=o;ld.forEach(e=>{e.style.opacity=o})}}for(const k of KM){const u=(my-k.a)/k.r,ho=k.ho||.36,o=ss(ho+(k.hk||.13),ho,Math.abs(u))*(k.i===0&&k.n>1&&u<0?ss(-.75,-.35,u):1)*(k.nx?ss(H*.90,H*1.08,k.nx-my):1)*(k.hi?1-ss(k.hi-H*.25,k.hi,my):1)*(k.lo?ss(k.lo,k.lo+H*.25,my):1),on=o>.01;k.o=o;k.u=u;
   if(k.on!==on){k.on=on;k.e.style.visibility=on?'visible':'hidden'}
-  if(on){const s=RM||k.id==='contact'?1:1+u*(u<0?.10:.16);const q=o.toFixed(3)+s.toFixed(4);if(k.q!==q){k.q=q;k.e.style.opacity=o;k.e.style.transform=s===1?'none':`scale(${s})`;k.e.style.pointerEvents=o>.5?'auto':'none'}}
+  if(on){const s=RM||k.id==='contact'?1:1+u*(u<0?.10:SP?0:.07);const q=o.toFixed(3)+s.toFixed(4);if(k.q!==q){k.q=q;k.e.style.opacity=o;k.e.style.transform=s===1?'none':`scale(${s})`;k.e.style.pointerEvents=o>.5?'auto':'none'}}
   if(k.m)doga(k.m,o>.02)}};
 /* 字の場所を、粒に知らせる */
 const NA=$$('.naga');const jiba=()=>{const X=M.tx,S=M.ts,Y=M.ty;let i=0;S.fill(0);Y.fill(0);const put=(l,t,r,b,s,y=s)=>{if(i<6&&s>.01&&b>0&&t<H){X.set([l,t,r,b],i*4);Y[i]=y;S[i++]=s}};
- put(-99,-90,W+99,SP?8:16,.6,.85);/* 上の帯 */
- for(const e of NA){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H)put(-99,r.top+H*.10,W+99,r.bottom-H*.14,1,.36)}
- for(const k of KM)if(k.on)for(const e of k.tx){const r=e.getBoundingClientRect();if(r.width)put(r.left-8,r.top-4,r.right+8,r.bottom+4,k.o,k.o*(k.id==='sengen'?.35:k.id==='contact'?.55:k.id==='hajime'||k.id==='hachi'?.8:1))}};
+ put(-99,-90,W+99,SP?8:16,.6,.85);/* 上の帯 */if(moh)put(W-190,H*.2,W+99,H*.8,.8,.95);
+ for(const e of NA){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H)put(-99,r.top+H*.10,W+99,r.bottom-H*.14,1,ima().some(b=>/asa|michi/.test(b.p))?.95:.5)}
+ for(const k of KM)if(k.on)for(const e of k.tx){const r=e.getBoundingClientRect();if(r.width)put(r.left-8,r.top-4,r.right+8,r.bottom+4,k.o,k.o*(k.id==='sengen'?.35:k.id==='contact'?.74:k.id==='hajime'||k.id==='hachi'?.8:1))}};
 /* 研究の図：正の形と動き（十二秒で、ほどけて、また形になる） */
 const bz=x=>{let a=0,b=1,t=x;for(let i=0;i<14;i++){t=(a+b)/2;const u=1-t;(3*u*u*t*.6+3*u*t*t*.3+t*t*t<x)?a=t:b=t}const u=1-t;return 3*u*t*t+t*t*t},kf=(t,L)=>{for(let i=0;i<L.length-1;i++)if(t<=L[i+1][0]){const[a,p]=L[i],[b,q]=L[i+1];return p===q?p:p+(q-p)*bz((t-a)/(b-a))}return L.at(-1)[1]};
 const JI='#f7f1e6',SHU='#f0835c',xx=i=>38+56*i,yy=i=>26+56*i,TA=Math.PI*2;
@@ -65,10 +66,10 @@ const yobi=()=>{const n=[];let i=0;while(i<K.length-2&&my>=K[i+1].at)i++;for(let
 let yo=0;const junbi=()=>{if(yo)return;{const k=Object.keys(M.pl).filter(p=>M.pl[p].ok);if(k.length>8){const Y=yobi();const p=k.find(p=>!Y.includes(p));if(p)M.hanasu(p)}}const n=yobi().find(n=>!M.pl[n]);if(n){yo=1;M.yomu(n,SP,HO[n][SP?1:0]).catch(()=>{delete M.pl[n]}).finally(()=>yo=0)}};
 let J=null;const h1=$('.tobira h1');
 const moji=()=>{const c=getComputedStyle(h1),px=parseFloat(c.fontSize),ls=parseFloat(c.letterSpacing)||0;M.ji(SP?h1.innerText.trim().split(/\s+/).join('\n'):h1.textContent,"200 PX M",px,SP?1.1:1.2,ls);J={px}};
-let meT=0,modo=0,ura=0,maeo=0,mae=0,oso=0,t0=performance.now(),osoi=0;
+let moh=0,koT=0,koS=0,meT=0,modo=0,ura=0,maeo=0,mae=0,oso=0,t0=performance.now(),osoi=0;
 let hk=0,sumi=null;/* 大きさを変えるのは描く前に（描いた後だと、一コマ黒くなる） */const egaku=n=>{if(hk){hk=0;hakaru()}const dt=Math.min(50,n-mae);mae=n;y=scrollY;my=RM||Math.abs(y-my)>H*2.2?y:my+(y-my)*(1-Math.exp(-dt/85));if(Math.abs(y-my)<.3)my=y;koma();if(!M||document.hidden)return;
  M.t=RM?6:(n-t0)/1000;const P=M.P;P[2]=SP?92:clP;P[3]+=((yubi>n?1:0)-P[3])*(1-Math.exp(-dt/(yubi>n?120:420)));P[0]+=(px-P[0])*(1-Math.exp(-dt/70));P[1]+=(py-P[1])*(1-Math.exp(-dt/70));if(P[3]<.004)P[3]=0;
- junbi();const L=ima();if(meT>n&&L.length<2&&my>document.getElementById('kobitto').offsetTop-H*.3){const x=(meT-n)/5200;L[0].me=ss(1,.72,x)*ss(0,.25,x)}jiba();{const d=DA.find(d=>d.e.id==='ongaku'),u=(my-d.t)/d.h;M.oto=RM?0:ss(-.18,.02,u)*ss(1.16,1.0,u)}M.hajime();const w=RM?0:1;
+ junbi();const L=ima();if(meT>n&&L.length<2&&my>document.getElementById('kobitto').offsetTop-H*.3){const x=(meT-n)/5200;L[0].me=ss(1,.72,x)*ss(0,.25,x)}if((KM.find(k=>k.id==='kobitto')?.o||0)<.05&&(koT>n||meT>n))koT=meT=0;{const x=(koT-n)/7000;M.ko=x>0&&L.length<2?ss(1,.94,x)*ss(0,.12,x):0;M.kt=(n-koS)/1000}jiba();{const d=DA.find(d=>d.e.id==='ongaku'),u=(my-d.t)/d.h;M.oto=RM?0:ss(-.18,.02,u)*ss(1.16,1.0,u)}M.hajime();const w=RM?0:1;
  if(L[1]&&M.pl[L[1].p]?.ok){const B=L[1];M.keshiki(B.p,{...B,x:hx,w},1);M.keshiki(L[0].p,{...L[0],x:hx,w},1-ss(.05,.7,L[0].t))}else{if(M.pl[L[0].p]?.ok)sumi=L[0];else if(sumi&&M.pl[sumi.p]?.ok)L[0]={...sumi,bk:.6,me:0};/* 届くまでは、前の景色のまま */M.keshiki(L[0].p,{...L[0],x:hx,w},1)}
  const q=cl(my/(H*.66));if(q<.9&&J&&menu.hidden){const r=h1.getBoundingClientRect(),b=r.bottom-(SP?.48:.5)*J.px+J.px*.36,my_=SP?HO.sando[1]*H*2-b:0;const s=1+q*q*1.5;const by=b+(b-H*.5)*(s-1)*.4;M.jikaku(W/2,by,RM?(q>.4?1:0):ss(.16,.8,q),s,SP?my_:by)}
 const kh=M.KB&&menu.hidden&&hito(L);if(kh&&kh.length)M.kobito(L[0].p,{...L[0],x:hx},kh);
@@ -78,11 +79,11 @@ const kh=M.KB&&menu.hidden&&hito(L);if(kh&&kh.length)M.kobito(L[0].p,{...L[0],x:
  {const h=obi.height/dp,ng=my>H*.04&&menu.hidden;if(ng!==obiO){obiO=ng;obi.style.opacity=ng?1:0}if(ng)obx.drawImage(cv,0,0,cv.width,obi.height,0,0,obi.width,obi.height);void h}
  if(n-t0>4000&&dt<50){oso=oso*.96+dt*.04;if(oso>21&&n-osoi>1500&&M.sitsu>.66&&ura<2){if(maeo&&oso>maeo*.93)ura++;maeo=oso;/* 細かさを下げても速くならない時は、もとへ戻す */M.sitsu=ura>1?1:M.sitsu*.84;osoi=n;oso=16;hk=1}else if(oso<17.6&&oso>0&&M.sitsu<1&&n-osoi>9000&&modo<2){modo++;M.sitsu=Math.min(1,M.sitsu*1.19);osoi=n;hk=1}}};
 /* こびっとの立つ所 */
-const hns=$('.hanashi'),yob={};const hito=L=>{const n=performance.now(),A=[],te=(k,x)=>(yob[k]||0)>n?1:0;if(L[1]&&L[0].p!=='sando')return A;
+const hns=$('.hanashi'),yob={};const hito=L=>{const n=performance.now(),A=[],te=k=>(yob[k]||0)>n?1:0;if(L[1]&&L[0].p!=='sando')return A;
  const q=my/(H*.66);if(q<.75){const h=ss(.12,.62,q),B=SP?[['aoi',-.25,1.86,.3],['inu',-.13,1.78,.5],['nae',.27,1.92,-.3]]:[['aoi',-.57,1.5,.35],['inu',-.44,1.42,.5],['nae',.60,1.55,-.3],['hachi',.50,1.6,-.4],['toki',.98,1.95,-.45]];for(const[k,x,z,w]of B)A.push({k,x:x*yk*zk,z:z*yk*zk,yaw:w,y:k==='hachi'?.05:0,te:te(k),h:RM?0:h})}
- const d=DA.find(d=>d.e.id==='kobitto'),u=(my-d.t)/d.h;if(u>-.28&&u<1.25){const c=L[0].c,h=Math.max(ss(.02,-.28,u),L[1]?ss(.02,.40,L[0].t):0),N=KO.length,sf=cl((W/H/yk-.88)/.72,.6,1);{const o=ss(.55,.12,h);hns.style.opacity=o;hns.style.visibility=o<.05?'hidden':''}for(let j=N-1;j>=0;j--){const i=(ki+j)%N,s=kz[i]||(kz[i]={x:0,z:3});let x,z;if(j===0){z=SP?.44:.40;x=SP?0:kx*z/(H*1.05)}else{const r=(j-1)%5,g=(j-1)/5|0;x=(r-2)*(SP?.13:.165*sf)+(g&1?.07:-.02)+(SP?0:Math.min(.36,W/H/yk/2.1*.95-.33*sf-.07));z=(SP?1.25:.95)+g*.36+(r*7%5)*.05}s.x+=(x-s.x)*(RM?1:.09);s.z+=(z-s.z)*(RM?1:.09);A.push({k:KO[i].id,x:s.x*yk*(j||SP?1:1/yk),z:c+s.z*yk,yaw:(j?-.35:-.18)*(SP&&!j?0:1),y:(['hachi','koumori','chou'].includes(KO[i].id)?.012:0)+(j===0&&n-kobiHane<700?Math.abs(Math.sin((n-kobiHane)/700*Math.PI*2))*.022:0),te:j===0&&n-kobiHane<2200?1:0,h})}}
- {const d=DA.find(d=>d.e.id==='contact'),v=(my-d.t)/H;if(v>-.30){const c=L[0].c,N=KO.length,h=ss(.20,-.02,v);for(let i=N-1;i>=0;i--){const r=i>>1,g=i&1?1:-1,k=KO[i].id,z=SP?1.72+(i>>2)*.5+(i%2)*.12:1.12+r*.30+(g>0?.10:0),x=SP?((i%4)-1.5+((i>>2)&1?.26:-.26))*.108*z:g*(.62+r*.10+(r&1)*.10);A.push({k,x:x*yk,z:c+z*yk,yaw:SP?(i%4-1.5)*-.16:-g*.42,y:['hachi','koumori','chou'].includes(k)?.03:0,te:((n/900|0)+i*5)%7<2?1:0,h:RM?0:Math.max(0,Math.min(1,h*1.3-r*.03))})}}}
- return A};const kz={};let kx=120,yk=1,zk=1;
+ const d=DA.find(d=>d.e.id==='kobitto'),u=(my-d.t)/d.h;if(u>-.28&&u<1.25){const c=L[0].c,h=Math.max(ss(.02,-.28,u),L[1]?ss(.02,.40,L[0].t):0),N=KO.length,sf=cl((W/H/yk-.88)/.72,.6,1);{const o=ss(.55,.12,h);hns.style.opacity=o;hns.style.visibility=o<.05?'hidden':''}for(let j=N-1;j>=0;j--){const i=(ki+j)%N,s=kz[i]||(kz[i]={x:0,z:3});let x,z;if(j===0){z=(SP?.46:.40)*(KO[i].id==='koumori'?1.12:1);x=SP?0:kx*z/(H*1.05)}else{const r=(j-1)%5,g=(j-1)/5|0;x=(r-2)*(SP?.13:.165*sf)+(g&1?.07:-.02)+(SP?0:Math.min(.36,W/H/yk/2.1*.95-.33*sf-.07));z=(SP?1.25:.95)+g*.36+(r*7%5)*.05}s.x+=(x-s.x)*(RM?1:.09);s.z+=(z-s.z)*(RM?1:.09);A.push({k:KO[i].id,x:s.x*yk*(j||SP?1:1/yk),z:c+s.z*yk,yaw:(j?-.35:-.18)*(SP&&!j?0:1),y:(['hachi','koumori','chou'].includes(KO[i].id)?.012:0)+(j===0&&n-kobiHane<700?Math.abs(Math.sin((n-kobiHane)/700*Math.PI*2))*(SP?.010:.022):0),te:j===0&&n-kobiHane<2200?1:0,h})}const f=KO[ki].id==='hachi';hn+=((f?1:0)-hn)*(RM?1:.12);if(hn>.02){const z=SP?.47:.43,x0=SP?.052:kx*z/(H*1.05)/yk+.056;A.push({k:meT>n?'hanau':'hana',x:x0*yk,z:c+z*yk,yaw:-.12,te:0,h:Math.max(h,1-hn)})}}
+ {const d=DA.find(d=>d.e.id==='contact'),v=(my-d.t)/H;if(v>-.30){const c=L[0].c,N=KO.length,h=ss(.20,-.02,v);for(let i=N-1;i>=0;i--){const r=i>>1,g=i&1?1:-1,k=KO[i].id,z=SP?1.72+(i>>2)*.5+(i%2)*.12:1.34+r*.30+(g>0?.10:0),x=SP?((i%4)-1.5+((i>>2)&1?.26:-.26))*.108*z:g*(.70+r*.10+(r&1)*.10);A.push({k,x:x*yk,z:c+z*yk,yaw:SP?(i%4-1.5)*-.16:-g*.42,y:['hachi','koumori','chou'].includes(k)?.03:0,te:te(k)||((n/900|0)+i*5)%7<2?1:0,h:RM?0:Math.max(0,Math.min(1,h*1.3-r*.03))})}}}
+ return A};const kz={};let hn=0;let kx=120,yk=1,zk=1;
 let px=-999,py=-999,yubi=0,hx=0,hw=0,clP=150;
 addEventListener('pointermove',e=>{if(px<-900||yubi<performance.now()-600){if(M){M.P[0]=e.clientX;M.P[1]=e.clientY}}px=e.clientX;py=e.clientY;yubi=performance.now()+(e.pointerType==='mouse'?1400:700);clP=Math.max(120,W*.115)},{passive:true});
 addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;if(M){M.P[0]=px;M.P[1]=py;M.P[3]=Math.max(M.P[3],.35)}yubi=performance.now()+900},{passive:true});
@@ -97,8 +98,12 @@ const mo=$$('.mono a');let cur=-1;const ima2=()=>{let c=0;mo.forEach((a,i)=>{if(
 addEventListener('scroll',ima2,{passive:true});
 /* こびっと */
 const KO=JSON.parse($('#ko').textContent),kl=$$('.kobi li'),kan=kl.map(l=>$('.kan',l).textContent);let ki=0,kn=0;
-const erabu=i=>{ki=(i+KO.length)%KO.length;kn=0;kl.forEach((l,j)=>{l.classList.toggle('on',j===ki);$('.kan',l).textContent=kan[j]})};erabu(0);
-$('.mae').onclick=()=>erabu(ki-1);$('.ato').onclick=()=>erabu(ki+1);$('.hana').onclick=()=>{const k=KO[ki].koto;$('.kan',kl[ki]).textContent=k[kn++%k.length];kobiHane=performance.now();if(k===KO.find(x=>x.id==='hachi').koto)meT=performance.now()+5200};let kobiHane=0;
+const erabu=i=>{koT=meT=0;ki=(i+KO.length)%KO.length;kn=0;kl.forEach((l,j)=>{l.classList.toggle('on',j===ki);$('.kan',l).textContent=kan[j]})};erabu(0);
+$('.mae').onclick=()=>erabu(ki-1);$('.ato').onclick=()=>erabu(ki+1);$('.hana').onclick=()=>{const k=KO[ki].koto;const c=$('.kan',kl[ki]);c.textContent=k[kn++%k.length];if(KO[ki].a)c.append(Object.assign(document.createElement('small'),{textContent:KO[ki].a}));const n=kobiHane=performance.now();if(KO[ki].id==='hachi'){meT=n+5200;koT=0}if(KO[ki].id==='koumori'){koT=n+7000;koS=n;meT=0}};
+/* こびっと本人を押しても、話す・手をふる */
+const sawaru=e=>M&&menu.hidden&&!e.target.closest?.('a,button,nav,video')?(M.ta||[]).filter(b=>b.k!=='hana'&&b.k!=='hanau'&&Math.abs(e.clientX-b.x)<Math.max(20,b.w)&&e.clientY<b.y+8&&e.clientY>b.y-Math.max(40,b.h)).sort((a,b)=>b.w-a.w)[0]:0;
+document.addEventListener('click',e=>{const b=sawaru(e);if(!b)return;const i=KO.findIndex(k=>k.id===b.k),k=KM.find(k=>k.id==='kobitto');if(k.o>.4&&hns.style.visibility!=='hidden'){if(i!==ki)erabu(i);$('.hana').click()}else yob[b.k]=performance.now()+1800});
+addEventListener('mousemove',e=>{R.style.cursor=sawaru(e)?'pointer':''},{passive:true});$('.mono').addEventListener('mouseenter',()=>moh=1);$('.mono').addEventListener('mouseleave',()=>moh=0);let kobiHane=0;
 /* はじまり */
 const hajimaru=()=>{hakaru();ima2();if(location.hash)yuku(location.hash.slice(1));let kowa=0;const mawaru=n=>{try{egaku(n)}catch(e){if(!kowa++){console.error(e);M=null;R.classList.remove('gl');R.classList.add('nogl')}}requestAnimationFrame(mawaru)};requestAnimationFrame(mawaru);
  let tw=W,th=H;addEventListener('resize',()=>{if(innerWidth!==tw||Math.abs(innerHeight-th)>120){const s=SP;tw=innerWidth;th=innerHeight;hakaru();if(s!==SP&&M){location.reload()}}});if(document.fonts)document.fonts.ready.then(()=>hakaru())};

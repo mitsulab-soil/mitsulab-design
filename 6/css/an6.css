@@ -1,6 +1,6 @@
 /* © mitsulab. 案6 溶け合う街 */
-@font-face{font-family:M;src:url(../font/mincho.woff2?v=f34384) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:M;src:url(../font/mincho-l.woff2?v=f34384) format("woff2");font-weight:200;font-display:swap}
+@font-face{font-family:M;src:url(../font/mincho.woff2?v=4e3264) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:M;src:url(../font/mincho-l.woff2?v=4e3264) format("woff2");font-weight:200;font-display:swap}
 :root{--ji:#f7f1e6;--usu:#e3dace;--shu:#f0835c;--yo:clamp(72px,8.4vw,168px);--maku:1440px;--ue:0px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#2b2c38;color:var(--ji);-webkit-text-size-adjust:100%;scrollbar-color:#8d8790 #2b2c38}
@@ -275,3 +275,12 @@ body{font-size:16.5px}.jo,.ji .bun,.koma .ji .bun,#kobitto header p,#hajime p{fo
 .obi::before{content:"";position:absolute;left:0;right:0;top:0;height:132px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(18,17,26,.62),rgba(18,17,26,.34) 45%,transparent)}
 .obi .na,.obi .men{text-shadow:0 0 10px rgba(16,15,24,.75),0 1px 2px rgba(16,15,24,.6)}
 .obi .men i::before,.obi .men i::after{box-shadow:0 0 6px rgba(16,15,24,.7)}
+
+/* ── 五回目（12-29 朝）：冒頭の一行・年号の色・お参りの動画は全部見せる */
+.gl .tobira h1{top:46%}.shin{position:absolute;left:0;right:0;text-align:center;bottom:calc(clamp(52px,9vh,104px) + 4.6em);font-size:clamp(20px,1.75vw,29px);line-height:1.6;letter-spacing:.14em}
+.nen dt{color:#ffb48f;letter-spacing:.06em}
+.sei .mado.zen{aspect-ratio:16/9}
+@media(min-width:841px){.sei>.s2{grid-column:span 6}.sei>.s3,.sei>.s4{grid-column:span 3}}
+@media(min-width:841px) and (max-width:1200px){.sei>.s2{grid-column:span 12}.sei>.s3,.sei>.s4{grid-column:span 6}}
+@media(max-width:840px){.gl .tobira h1{top:calc(36.6svh - 1.92em)}.shin{bottom:calc(34px + 7.4em);font-size:19px;letter-spacing:.08em}.sei .mado.zen{aspect-ratio:9/16}}
+.sei .s0 .mado.oku{aspect-ratio:16/10}@media(max-width:840px){.sei .s0 .mado.oku{aspect-ratio:390/640;--op:50% 0}}

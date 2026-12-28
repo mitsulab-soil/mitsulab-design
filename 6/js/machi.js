@@ -117,7 +117,7 @@ const VJ=V+FC+`layout(location=0)in vec3 a_;uniform vec4 uJ;/* 中心x, 足も�
 void main(){vec2 a=a_.xy,c=a;vec4 r=vec4(h3(c+9.),h1(c+31.));vec2 s=uJ.xy+a*uJ.z;float d=length(s-uP.xy)/uP.z;float o=mix(r.x,ns(c*.03),.5);
  float h=smoothstep(o*.7,o*.7+.3,uJ.w);h=max(h,smoothstep(r.y*.6,r.y*.6+.4,uP.w*(1.-smoothstep(.0,.9,d)))*.6);float e=h*h*(3.-2.*h);
  vec2 w=vec2(ns(c*.035+uT*.1)-.5,ns(c*.03+5.-uT*.08)-.62);s+=(w*1.5+(r.xy-.5)*.6)*e*190.*uJ.y/800.;
- float al=mix(a_.z,step(.35,a_.z),smoothstep(.0,.12,h));if(uJf.x>.5){float dy=uJf.z-s.y;s.y=uJf.z+dy*uJf.w+2.;s.x+=(ns(vec2(s.y*.09,uT*.7))-.5)*(3.+dy*.06);dy-=uJf.z-uJ.y;al*=.50*(1.-smoothstep(0.,uJf.y,dy))*step(.18,r.z)*(uJf.z>uJ.y+9.?.62:1.);}
+ float al=mix(a_.z,step(.35,a_.z),smoothstep(.0,.12,h));if(uJf.x>.5){float dy=uJf.z-s.y;s.y=uJf.z+dy*uJf.w+2.;s.x+=(ns(vec2(s.y*.09,uT*.7))-.5)*(3.+dy*.06);dy-=uJf.z-uJ.y;al*=.50*(1.-smoothstep(0.,uJf.y*(uS.x>840.?.62:1.),dy))*step(.18,r.z)*(uJf.z>uJ.y+9.?.62:1.);}
  al*=smoothstep(uOb*.62,uOb*1.05,s.y);float px=uJ.z*mix(1.,1.+1.6*step(.55,r.w),smoothstep(0.,.35,h))*(1.-smoothstep(.70,1.,h));vec3 an=(r.xyz-.5)*6.*e+uT*(r.zxy-.5)*.5*e,S=sin(an),C=cos(an);
  R=mat3(C.y*C.z,C.y*S.z,-S.y,S.x*S.y*C.z-C.x*S.z,S.x*S.y*S.z+C.x*C.z,S.x*C.y,C.x*S.y*C.z+S.x*S.z,C.x*S.y*S.z-S.x*C.z,C.x*C.y);
  float g=clamp(-a.y*uJ.z/uJf.y,0.,1.);c0=mix(vec3(.98,.84,.74),vec3(1.,.975,.93),smoothstep(0.,.55,g))*(.95+.09*r.x);q=vec3(px*uDp,e,al);

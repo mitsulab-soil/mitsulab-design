@@ -1,0 +1,24 @@
+# mitsulab｜デザイン案 6「溶け合う街」
+
+写実の氷川参道と町が、近づくと小さな粒にほどけ、離れると写実に戻る。章は街角。
+
+- `index.html` は `_dev/tsukuru.py` が作る。直接は直さない。文を直したら、もう一度 `tsukuru.py` を動かす。
+- `js/machi.js` 景色・粒・字・こびっとの描画（自作。外の部品なし）／`js/an6.js` 道のりと操作／`css/an6.css` 組み。
+- 立体が動かない端末は、静止画と字だけの頁になる（`?nogl` で確かめられる）。動きを減らす設定では、カメラの揺れと動画を止める。
+
+## 使っている物
+| 物 | 出どころ | 条件 |
+|---|---|---|
+| 景色の画 | mitsulab の元の画を切り出したもの | © mitsulab |
+| 奥行きの画 | 上の画から推定（Depth-Anything-V2-Small） | 道具は Apache-2.0 |
+| 町の模型 `img/machi.webp` | `mitsulab/shina/town.png` の切り抜き | © mitsulab |
+| 研究の図 `img/zu/` | `buhin_sasoi/img/kenkyu/` の色を替えたもの | © mitsulab |
+| こびっと `js/kobi.bin` | 共通部品の形から `_dev/kobi.py` で書き出し | © mitsulab |
+| 書体 `font/` | Noto Serif JP（使う字だけ） | SIL OFL 1.1（`font/OFL.txt`） |
+
+動画・表紙・写真は `/mitsulab/` の公開ずみの物を参照する。
+
+## 作り直す時
+`tsukuru.py` は、使う字が変わると書体の元（Noto Serif JP の可変書体と、そこから作った mincho.ttf・mincho-l.ttf）を探す。置き場所は `tsukuru.py` の `F`。無い時は Google Fonts の Noto Serif JP を置く。`prep.py`・`depth.py`・`machi_kirinuki.py` は画を作った時の記録で、中の置き場所は当時のもの。
+
+© mitsulab. All rights reserved.

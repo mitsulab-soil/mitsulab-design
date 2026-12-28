@@ -41,5 +41,5 @@
 | matter-js 0.20.0（ぶつかる計算） | npm | MIT（`js/matter_LICENSE.txt`） |
 | Hello world! の字形・柄・動き・弦の音 | この案のために自作（音は計算で合成） | © mitsulab |
 | こびっと・動画・表紙・研究の図形・写真 | mitsulab の共通の素材 | © mitsulab |
-| 町の絵 `img/machi/` | 公開中の四つの町（mitsulab.jp の x/09・12・14・58）を同じ地点から写した物。渋谷は `mitsulab-design/3/img/machi/` の画（昔の田と川の見える地点）を切り出し。大宮・胡蝶島の蜂の色 `*_b` は、人の目の画から、公開中の頁 /mitsulab/ の参道と同じ式で描いた（`_dev/hachi.py`。紫外は写らないので、空と明るい所から当てた推しの値）。渋谷：建物 国土交通省 PLATEAU（CC BY 4.0）、道 © OpenStreetMap contributors、明治の土地 国土地理院「明治期の低湿地データ」を加工。川越：道と建物の平面 © OpenStreetMap contributors | © mitsulab |
+| 町の絵 `img/machi/` | 公開中の四つの町（mitsulab.jp の x/09・12・14・58）を同じ地点から写した物。渋谷は `mitsulab-design/3/img/machi/` の画（昔の田と川の見える地点）を切り出し。胡蝶島は `mitsulab-design/6/img/umiasa_sp.webp`（公開中の胡蝶島の桟橋の画を、朝の色に整えた物）を切り出し。大宮・胡蝶島の蜂の色 `*_b` は、人の目の画から、公開中の頁 /mitsulab/ の参道と同じ式で描いた（`_dev/hachi.py`。紫外は写らないので、空と明るい所から当てた推しの値）。渋谷：建物 国土交通省 PLATEAU（CC BY 4.0）、道 © OpenStreetMap contributors、明治の土地 国土地理院「明治期の低湿地データ」を加工。川越：道と建物の平面 © OpenStreetMap contributors | © mitsulab |
 | 案内マップの地図 | OpenStreetMap | © OpenStreetMap contributors（頁に表示） |

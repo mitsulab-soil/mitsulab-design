@@ -1,4 +1,4 @@
-/* © mitsulab. 町・作品・制作・音楽・ワークショップの画も、それぞれの目で受けとり直す（模式）。蜂＝紫外・青・緑を人に見える色へ、木＝光と、のぼるふるえ、計算機＝0〜99 の数。
+/* © mitsulab. 町・作品・制作・音楽・ワークショップの画も、それぞれの目で受けとり直す（模式）。蜂＝紫外・青・緑を人に見える色へ、木＝光と、縦の物を伝わるふるえ（元の画も残す）、計算機＝0〜99 の数。
    見えている画だけを、順ぐりに一つずつ描く。使えない時は、もとの動画のまま */
 (()=>{const R=document.documentElement,N=['hito','hachi','ki','kei'],still=matchMedia('(prefers-reduced-motion: reduce)').matches,GA=[...document.querySelectorAll(':is(#kaihatsu,#sakuhin,#seisaku,#ongaku,#workshop) .m .ga')];if(!GA.length||new URLSearchParams(location.search).has('nogl'))return;
 const vs=`#version 300 es
@@ -13,9 +13,9 @@ float ji(int n,vec2 p){if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 0.;return textur
 void main(){vec2 s=vec2(gl_FragCoord.x,V.y*r-gl_FragCoord.y)/r;float tx=float(textureSize(C,0).x)/A.z;vec3 b;
  if(M==1){float w=max(3.2,V.y/64.);vec2 g=s/w,ig=floor(g),c=vec2(0.);float bd=9.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 i=ig+vec2(x,y),q=i+.5+.34*(vec2(h(i),h(i+71.))-.5)*2.;float d=dot(g-q,g-q);if(d<bd){bd=d;c=q;}}
   vec3 a=co(c*w,max(0.,log2(w*tx)-.4));float so=smoothstep(-.02,.10,a.b-a.r)*smoothstep(.30,.55,lu(a));float uv=a.b*mix(.22,1.12,so)+smoothstep(.62,.95,lu(a))*.10;vec3 k=vec3(a.g*1.16,a.b*.86,uv);k=mix(vec3(lu(k)),k,1.22);k=pow(max(k,0.),vec3(1.05))*vec3(1.06,.96,1.22)+vec3(.012,.004,.030);b=mix(k*.58,k*1.12,smoothstep(.36,.12,bd));}
- else if(M==2){vec2 q=s+V.y*.012*vec2(ns(s/V.y*6.+T*.2)-.5,ns(s/V.y*6.+9.)-.5);float l=log2(V.y*tx/26.),L=lu(co(q,l))*.6+lu(co(q,l+1.))*.4,L0=lu(co(s,l-2.2));b=mix(vec3(.045,.056,.032),vec3(.84,.64,.33),pow(clamp(L*1.1,0.,1.),1.5));
-  float f=L*13.-T*.10,fw=fwidth(f);b+=smoothstep(1.4*fw,.25*fw,abs(fract(f)-.5))*smoothstep(.6,.1,fw)*vec3(.40,.32,.17)*.6;
-  float mi=smoothstep(.36,.16,L0),y=1.-s.y/V.y,x=s.x/V.y,n=fract(T*.16+ns(vec2(x*3.4,3.))*1.6);float na=exp(-pow((y-n*1.4+.2)*5.,2.));b+=mi*vec3(1.,.70,.32)*na*(.18+.55*pow(ns(vec2(x*90.,y*5.)),2.));}
+ else if(M==2){vec2 q=s+V.y*.012*vec2(ns(s/V.y*6.+T*.2)-.5,ns(s/V.y*6.+9.)-.5);float l=log2(V.y*tx/26.),L=lu(co(q,l))*.6+lu(co(q,l+1.))*.4,L0=lu(co(s,l-2.2));float Lf=lu(co(s,max(0.,log2(tx)+.6)));b=mix(vec3(.045,.056,.032),vec3(.92,.74,.42),pow(clamp((L*.22+Lf*.78)*1.08,0.,1.),1.25));
+  float f=L*6.-T*.08,fw=fwidth(f);b+=smoothstep(1.4*fw,.25*fw,abs(fract(f)-.5))*smoothstep(.6,.1,fw)*vec3(.40,.32,.17)*.22;
+  float mi=smoothstep(.36,.16,L0),y=1.-s.y/V.y,x=s.x/V.y,g=ns(vec2(x*3.4,3.))*1.6,n1=fract(T*.17+g)*1.6-.3,n2=1.3-fract(T*.13+g+.45)*1.6;float na=exp(-pow((y-n1)*4.4,2.))*pow(.5+.5*sin(y*56.-T*7.5),2.)+exp(-pow((y-n2)*4.4,2.))*pow(.5+.5*sin(y*56.+T*7.),2.);b+=mi*vec3(1.,.72,.34)*na*(.26+.40*ns(vec2(x*90.,y*5.)));}
  else{vec2 cc=vec2(8.4,5.9),u=floor(s/cc),f=fract(s/cc);vec3 a=co((u+.5)*cc,max(0.,log2(7.*tx)));float y=pow(clamp(lu(a)*1.06,0.,1.),.80);int n=int(clamp(y*100.,0.,99.));float ink=smoothstep(.02,.90,1.-y);vec3 pa=vec3(.918,.902,.862),su=vec3(.095,.088,.078),sh=vec3(.76,.20,.09);float aka=smoothstep(.08,.20,a.r-max(a.g,a.b)*1.15);
   vec2 p=(f-vec2(.08,.08))/vec2(.42,.86);float t=max(ji(n/10,p),ji(n%10,p-vec2(1.,0.)));float gy=exp(-pow((s.y/V.y-fract(T*.14)*1.2+.1)*V.y/cc.y*.8,2.));b=mix(pa,mix(pa,mix(su,sh,aka),.46),ink*ink);b=mix(b,mix(su,sh,max(aka,gy*.7)),clamp(t*(.16+.95*ink),0.,1.));b=mix(b,mix(pa,sh,.6),aka*.20);}
  o=vec4(b,1.);}`;

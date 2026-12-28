@@ -350,3 +350,18 @@ h2{word-break:keep-all}
 :is([data-me=hachi],[data-me=ki]) .sasoi b{background:#fff3d6;color:#14130f}:is([data-me=hachi],[data-me=ki]) .sasoi button:hover b{background:#14130f;color:#fffaf0}
 [data-me=hito] .ji .en{color:var(--ji)}
 .hira .ana{display:none}.hira:is([data-me=ki],[data-me=hachi]) .ne::after{opacity:.76}
+/* ── 四回目の直し（採点H） */
+[data-me=hito] .moshiki [data-m=hito]{display:inline}[data-me=hito] .ji .moshiki{display:block}
+.osu_{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.kou.osu_::after{content:"";position:absolute;inset:-10px -.42em -12px}.osu_:hover .shi{transform:translateY(-3px) scale(1.14)}.osu_ .shi{transition:transform .18s}.osu_:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+[data-me=hito] :is(#seisaku,#workshop) .ji em{font-size:18px;font-weight:700}
+@media(min-width:761px){[data-me=hito] :is(#seisaku,#workshop) .ji em{font-size:23px;line-height:1.5;margin:2px 0 6px}
+.sasoi{padding-top:clamp(64px,10vh,110px)}
+[data-me=hito] .sho.mo_:not(.ho_){row-gap:clamp(34px,5vh,58px)}[data-me=hito] .mono:not(.ho_) .m:nth-child(3){margin-top:clamp(20px,4vh,44px)}[data-me=hito] .mono.ho_{gap:48px clamp(24px,3vw,48px);padding-bottom:70px}[data-me=hito] .mono.ho_ li:nth-child(even){margin-top:70px;margin-bottom:-70px}[data-me=hito] :is(.tsugi,.hoka){margin-top:30px}}
+@media(min-width:761px){[data-me=hito] .sho:not(.bun1){padding-top:clamp(72px,11.5vh,120px)}
+[data-me=hito] :is(#kaihatsu,#sakuhin,#seisaku) .m:nth-child(1) .ga{aspect-ratio:3/2!important}[data-me=hito] #kenkyu .m:nth-child(1) .ga{aspect-ratio:16/10!important}
+[data-me=hito] #kaihatsu .m:nth-child(n+2) .ga{aspect-ratio:3/2!important}[data-me=hito] #kaihatsu .m:nth-child(4) .ga{aspect-ratio:16/9!important}
+[data-me=hito] :is(#sakuhin,#kenkyu) .m:nth-child(2){grid-column:1/5!important;grid-row:2!important;margin:0!important}[data-me=hito] :is(#sakuhin,#kenkyu) .m:nth-child(3){grid-column:5/9!important;grid-row:2!important;margin:36px 0 0!important}[data-me=hito] :is(#sakuhin,#kenkyu) .m:nth-child(4){grid-column:9/-1!important;grid-row:2!important;margin:72px 0 0!important}[data-me=hito] :is(#sakuhin,#kenkyu) .m:nth-child(n+2) .ga{aspect-ratio:1!important}[data-me=hito] :is(#sakuhin,#kenkyu) .m:nth-child(n+2) .ji{padding:0!important}[data-me=hito] :is(#sakuhin,#kenkyu) .m:nth-child(n+2) .ji b{font-size:25px}
+[data-me=hito] #seisaku .m:nth-child(n+2) .ga{aspect-ratio:16/10!important}[data-me=hito] #workshop .m:nth-child(1) .ga{aspect-ratio:3/2!important}}
+@media(max-width:760px){.kou.osu_::after{inset-inline:-.56em}}[data-me=ki] .kou.osu_::after{inset-inline:-.6em}
+[data-me=hito] .m .moshiki{color:var(--ji)}[data-me=hachi] .den{text-shadow:0 0 3px rgba(20,8,14,.8),0 0 14px rgba(20,8,14,.7)}
+[data-me=ki] .ji .en{color:var(--ji);text-shadow:0 0 3px rgba(16,18,11,.9),0 0 10px rgba(16,18,11,.8)}

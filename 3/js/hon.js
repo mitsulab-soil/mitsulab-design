@@ -2,17 +2,19 @@
 (()=>{const $=(q,e=document)=>e.querySelector(q),A=(q,e=document)=>[...e.querySelectorAll(q)],R=matchMedia('(prefers-reduced-motion:reduce)').matches,SP=matchMedia('(max-width:760px)'),HV=matchMedia('(hover:hover)');
 const cho=A('.cho'),ik=A('main>.ikari');
 /* 紙の重なり */
-let Y=[],vh=innerHeight;const hakaru=()=>{vh=innerHeight;cho.forEach(c=>c.style.setProperty('--h',c.offsetHeight+'px'));let y=0;Y=cho.map(c=>{const t=y;y+=c.offsetHeight;return t});
- A('.no').forEach(n=>{const i=cho.findIndex(c=>c.dataset.c===n.dataset.for);n.textContent=PG(Y[i])});sukuru()};
+let Y=[],vh=innerHeight;const hakaru=()=>{vh=innerHeight;cho.forEach(c=>c.style.setProperty('--h',c.offsetHeight+'px'));{const c=$('.c-seisaku');c.style.setProperty('--mt',$('.s-map .ga').getBoundingClientRect().top-c.getBoundingClientRect().top+'px')}let y=0;Y=cho.map(c=>{const t=y;y+=c.offsetHeight;return t});
+ A('.no').forEach(n=>{const k=n.dataset.for,i=ik.findIndex(e=>e.id===k),e=i<0&&$(`main [data-k="${k}"]:not(.ko)`);n.textContent=PG(i<0?ichi(e,.5):Y[i])});sukuru()};
+/* 駒 e が画面の上から f の所に来る送り（一枚の紙の中に収める） */
+const ichi=(e,f)=>{const c=e.closest('.cho'),i=cho.indexOf(c),r=e.getBoundingClientRect(),y=r.top-c.getBoundingClientRect().top+(f===.5?Math.min(r.height,vh)/2:0)-vh*f;return Y[i]+Math.max(0,Math.min(y,c.offsetHeight-vh))};
 const PG=y=>Math.max(1,Math.round(y/vh)+1),non=$('.non'),tsu=A('.tsume a'),TO={shu:'#f3f1e6',sumi:'#e9eae0'};let ima=-1,pg=-1,mj='';
 const sukuru=()=>{const s=scrollY,i=Y.findLastIndex(y=>y<=s+vh*.5),c=cho[i],p=PG(s);if(i!==ima){ima=i;tsu.forEach(a=>a.classList.toggle('ima',a.dataset.c===c.dataset.c))}
  if(p!==pg){pg=p;non.textContent=i>0?p:''}
  const d=q=>{const k=Y.findLastIndex(y=>y<=s+q),e=cho[k].classList;return e.contains('shu')?TO.shu:e.contains('sumi')?TO.sumi:''},ga_=q=>!SP.matches&&!R&&cho[Y.findLastIndex(y=>y<=s+q)].classList.contains('mekuri')?'#fff':'';
- const a=d(vh*.5),b=ga_(vh-20)||d(vh-20),t=ga_(28)||d(28);if(a+b+t!==mj){mj=a+b+t;$('.tsume').style.setProperty('--tj',a||'var(--sumi)');$('.tsume').classList.toggle('sh_',a===TO.shu);non.style.setProperty('--tj',b||'var(--sumi)');$('.an').style.setProperty('--tj',b||'var(--sumi)');non.style.setProperty('--tj',b==='#fff'?'var(--sumi)':b||'var(--sumi)');$('.men').style.setProperty('--tj',t||'var(--sumi)')}};
+ const a=d(vh*.5),b=ga_(vh-20)||d(vh-20),t=ga_(28)||d(28);if(a+b+t!==mj){mj=a+b+t;$('.tsume').style.setProperty('--tj',a||'var(--sumi)');$('.tsume').classList.toggle('sh_',a===TO.shu);non.style.setProperty('--tj',b||'var(--sumi)');$('.an').style.setProperty('--tj',b||'var(--sumi)');non.style.setProperty('--tj',b==='#fff'?'var(--sumi)':b||'var(--sumi)');$('.men').style.setProperty('--tj',t||'var(--sumi)');$('.men').classList.toggle('sh_',t===TO.shu)}};
 addEventListener('scroll',sukuru,{passive:true});let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(hakaru,120)});
 new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(hakaru,60)}).observe($('main'));
 /* 行き先へ：近い所は送る、遠い所はすぐ */
-const iku=(id,h=1)=>{const i=ik.findIndex(e=>e.id===id);if(i<0)return 0;const y=Y[i],n=Math.abs(y-scrollY)<vh*2.2&&!R;scrollTo({top:y,behavior:n?'smooth':'instant'});if(h)history.pushState(null,'','#'+id);const c=cho[i];c.tabIndex=-1;c.focus({preventScroll:true});return 1};
+const iku=(id,h=1)=>{let i=ik.findIndex(e=>e.id===id);const el=i<0&&id&&document.getElementById(id);if(el&&el.dataset.k)i=cho.indexOf(el.closest('.cho'));if(i<0)return 0;const y=el?ichi(el,.14):Y[i],n=Math.abs(y-scrollY)<vh*2.2&&!R;scrollTo({top:y,behavior:n?'smooth':'instant'});if(h)history.pushState(null,'','#'+id);const c=cho[i];c.tabIndex=-1;c.focus({preventScroll:true});return 1};
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;if(iku(a.hash.slice(1))){e.preventDefault();if(mado.open)mado.close()}});
 addEventListener('popstate',()=>iku(location.hash.slice(1)||'top',0));
 /* 重なった紙の下にいる所へ Tab で戻った時 */
@@ -45,6 +47,17 @@ const mk=$('.mekuri');if(!R){mk.classList.add('ugoku');const m=A('.mai',mk),it=$
   if(o<0){ur.style.transform='scaleX(0)';it.style.setProperty('--ko',0);return}const x=o%1,f=Math.min(x,(1-x)*1.4)*.36;ur.style.transform=`translateX(${x*w}px) scaleX(${f})`;it.style.setProperty('--ko',Math.min(1,Math.sin(Math.PI*x)*1.6));it.style.setProperty('--kx',(x+f)*w-80)};
  addEventListener('scroll',meku,{passive:true});new ResizeObserver(()=>setTimeout(()=>{mae=-1;meku()},80)).observe(it);
  it.addEventListener('click',()=>{const q=(scrollY-Y[mi])/u(),i=Math.floor(q+.05)+1;scrollTo({top:i>n?Y[mi+1]:Y[mi]+i*u(),behavior:'smooth'})})}
+/* 川越・渋谷・胡蝶島：ふれるか押すと、同じ場所が別の受けとり方にめくれる */
+A('.futa').forEach(b=>{const m=$('.fm',b),u=$('.ura',b),h=b.closest('.hen');let x=0,to=0,id=0,la=0,oshi=0;
+ /* 裏の画は、画面に入る前に読んで開いておく */
+ new IntersectionObserver((E,o)=>{if(E.some(e=>e.isIntersecting)){o.disconnect();A('img',b).forEach(i=>{i.loading='eager';i.decode().catch(()=>{})})}},{rootMargin:'120% 0px'}).observe(b);
+ const e=n=>{const d=Math.min(40,n-la)/620;la=n;x=to>x?Math.min(to,x+d):Math.max(to,x-d);const s=x*x*(3-2*x),w=b.clientWidth,f=Math.min(s,(1-s)*1.4)*.36;m.style.clipPath=`inset(0 0 0 ${s*100}%)`;u.style.transform=`translateX(${s*w}px) scaleX(${f})`;id=x===to?0:requestAnimationFrame(e)},
+ go=v=>{to=v;b.setAttribute('aria-pressed',!!v);h.classList.toggle('betsu',!!v);if(R){x=v;m.style.clipPath=v?'inset(0 0 0 100%)':'none';return}if(!id){la=performance.now();id=requestAnimationFrame(e)}};
+ b.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse'){oshi=0;go(1)}});b.addEventListener('pointerleave',v=>{if(v.pointerType==='mouse'&&!oshi)go(0)});
+ b.addEventListener('click',()=>{oshi=1;go(to?0:1)})});
+/* 世界のつくりかた：四つの項を替えると、紙の上の世界が替わる */
+{const c=$('.c-sengen'),osu={},fu={},K=[...'PMRE'],e=()=>{for(const k of K){c.classList.toggle('w'+k,!!(osu[k]||fu[k]))}c.classList.toggle('w',K.some(k=>c.classList.contains('w'+k)));A('.shiki button').forEach(b=>b.setAttribute('aria-pressed',c.classList.contains('w'+b.dataset.p)))};
+ A('.c-sengen [data-p]').forEach(b=>{const k=b.dataset.p;b.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse'){fu[k]=1;e()}});b.addEventListener('pointerleave',()=>{fu[k]=0;e()});b.addEventListener('click',()=>{osu[k]=!osu[k];if(!osu[k])fu[k]=0;e()})})}
 hakaru();document.fonts.ready.then(()=>{hakaru();if(location.hash)iku(location.hash.slice(1),0)});
 if(!SP.matches)hiraku($('.ko[data-k=omiya]'))
 addEventListener('load',()=>{const L=A('img[data-src]');const f=()=>{L.splice(0,4).forEach(m=>{if(m.dataset.src){m.src=m.dataset.src;m.removeAttribute('data-src')}});if(L.length)setTimeout(f,160)};setTimeout(f,500)});

@@ -162,7 +162,7 @@ a:hover>.ya,a:hover b .ya,a:focus-visible .ya{width:2.5em}
 .c-sakuhin .k3{margin-top:120px}
 .c-sakuhin .k4{grid-column:3/12;margin-top:104px;display:grid;grid-template-columns:1.5fr 1fr;column-gap:32px;align-items:end;--r:5/4;--op:50% 45%}.k4 .cap{padding:0}
 /* 紙いっぱいの画（右の爪の幅だけ残す） */
-.ooki .ga,.s-map .ga{aspect-ratio:auto;height:min(82vh,900px)!important;margin:0 calc(var(--tm) - var(--yo)) 0 calc(var(--yo)*-1);--op:50% 60%}.s-map .ga{--op:50% 78%}
+.ooki .ga,.s-map .ga{aspect-ratio:auto;height:min(82vh,900px)!important;margin:0 calc(var(--tm) - var(--yo)) 0 calc(var(--yo)*-1);--op:50% 60%}.s-map .ga{--op:50% 0}
 .ooki .cap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gu);align-items:baseline;padding-top:20px}.ooki .en{grid-column:1/13}.ooki b{grid-column:1/5}.ooki .bun{grid-column:5/11;margin:0}
 /* 六の丁：執筆 */
 .c-shippitsu .tobira{grid-column:11/13;grid-row:1/3}
@@ -343,3 +343,45 @@ table{margin-top:32px}th,td{font-size:13.5px;padding:12px 2px}th b{font-size:16p
 
 @media(min-width:1201px){.cap .bun{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.js .c-towa{height:auto}.js .c-towa .han{position:static;height:auto}}
+/* 世界のつくりかた：影の遊び場。P＝色が見える、M＝同じ影が根になる、R＝線で結ばれる、E＝まわりの光 */
+.c-sengen{transition:background-color .9s}.c-sengen.wE{background-color:#ecd2a0}
+.asobi{align-self:stretch;flex:0 1 380px;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.asobi .shiki{align-self:center;padding:14px 0 12px;font-size:min(2vw,30px);line-height:48px;text-align:center;white-space:pre;position:relative;z-index:1}
+.shiki button{font:inherit;min-width:44px;height:48px;padding:0 4px;color:var(--shuji);position:relative;white-space:nowrap}.shiki button::after{content:"";position:absolute;left:9px;right:9px;bottom:3px;height:1px;background:currentColor;transition:height .15s,opacity .15s;opacity:.6}
+.shiki button:hover::after,.shiki button[aria-pressed=true]::after{height:4px;opacity:1}.shiki sub{pointer-events:none}.shiki .q{transition:color .4s}.w .shiki .q{color:var(--shuji)}
+.yo .gyo{transition:color .15s;cursor:pointer}.wP .yo [data-p=P],.wM .yo [data-p=M],.wR .yo [data-p=R],.wE .yo [data-p=E]{color:var(--shuji)}
+.kagee{display:block;width:100%;height:auto;max-height:calc(100vh - 250px);overflow:visible;flex:none;fill:none;stroke-linecap:round}
+.kagee .kg{stroke:#61716a;opacity:.78}.nb{transform-origin:var(--ox) var(--oy);transition:transform 1.1s var(--e)}.wE .nb{transform:skewX(-34deg) scaleY(.9)}.ha{transition:opacity .3s}.wM .ha{opacity:0}
+.kagee .ir{stroke:#5d4634;opacity:0;transition:opacity .28s}.wP .kagee .ir{opacity:1}
+.ki{transform-origin:182px 250px;transition:transform .8s var(--e)}.wM .ki{transform:scaleY(-1)}
+.kagee .me{stroke:var(--sumi);stroke-width:2.4;opacity:0;transition:opacity .4s .3s}.wM .kagee .me{opacity:1}.wP .kagee .me{stroke:#5d7a2e}
+.kagee .ji{stroke:var(--sen);stroke-width:1}
+.kagee .tn{stroke:var(--shuji);stroke-width:1.5}.tn path{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--e)}.wR .tn .a,.wR .tn .c{stroke-dashoffset:0}.wR.wM .tn .a{stroke-dashoffset:1}.wR.wM .tn .b{stroke-dashoffset:0}
+/* 町：一度だけめくれる画 */
+.futa{width:100%;padding:0;text-align:left}.futa img,.futa .fm{position:absolute;inset:0;width:100%;height:100%}.futa img{object-fit:cover}
+.futa .ura{display:block;position:absolute;top:0;bottom:0;left:0;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,#8d9184,#c6c9bb 9%,#eceee4 34%,#dfe1d5 70%,#b9bdae)}
+.kado{position:absolute;left:0;bottom:0;width:46px;height:46px;background:linear-gradient(45deg,var(--kami) 49%,#a9ad9f 50%,#eceee4 58%,#d3d6c8 72%,transparent 73%);transition:transform .3s var(--e);transform-origin:0 100%}.futa:hover .kado{transform:scale(1.25)}.betsu .kado{opacity:0}
+.ni{display:grid}.ni>*{grid-area:1/1;transition:opacity .25s}.betu{opacity:0;font:400 19px/1.8 var(--dai);letter-spacing:.04em;margin-top:4px}.betsu .betu{opacity:1}.betsu .ni .bun{opacity:0}
+.mo_{display:inline-block;font:400 13px/1.6 var(--hon);letter-spacing:.06em;margin-left:1.2em;opacity:.9}
+@media(min-width:761px){.ugoku .mai .mo_{position:absolute;z-index:1;writing-mode:vertical-rl;top:74px;right:calc(100% - var(--yo) - 84px);margin:0;color:#fff;text-shadow:0 0 2px rgba(10,20,14,.9),0 0 10px rgba(10,20,14,.8)}}
+/* 目次：外の頁へ出る印 */
+.de{flex:none;width:9px;height:9px;margin:10px 0 0;border:solid var(--usu);border-width:1px 1px 0 0;position:relative}.de::after{content:"";position:absolute;right:-1px;top:4px;width:12px;height:1px;background:var(--usu);transform:rotate(-45deg);transform-origin:50% 50%}
+.de+.ten{margin-top:10px}
+/* 制作：空から見た町の見開き。紙の色が、そのまま空になる */
+.c-seisaku{--so:#95c2de}.c-seisaku::after{content:"";position:absolute;z-index:-2;left:0;right:0;top:0;height:calc(var(--mt,500px) + 82vh);background:linear-gradient(#7fb0d1,var(--so) calc(var(--mt,500px)),#cfe0dc calc(var(--mt,500px) + 40vh),var(--kami))}
+.c-seisaku .hashira{color:#26332d}.c-seisaku .tobira,.c-seisaku .lead{position:relative;z-index:2}
+.c-seisaku .cho_{margin-top:40px}
+.men.sh_::before{background:var(--sumi)}
+@media(min-width:761px) and (max-width:1200px){.asobi{align-self:flex-end;flex:none;width:340px;margin:0 90px -448px 0}.asobi .shiki{font-size:27px}.kagee{max-height:330px}.de{margin-top:6px;width:7px;height:7px}.betu{font-size:17px}}
+@media(max-width:760px){.asobi{clear:both;display:block;padding-top:36px}.asobi .shiki{margin:0 0 44px;font-size:min(27px,7.2vw);padding:12px 0}.kagee{max-width:330px;max-height:none;margin:0 auto -4px}
+.mo_{font-size:12px}.ugoku .mai .mo_{position:absolute;left:24px;top:calc(100% - 70px);margin:0}.de{margin:0 0 0 8px;width:7px;height:7px}.de::after{width:9px;top:3px}
+.betu{font-size:17px;margin-top:8px}
+/* 章の扉：題を小さく右に置き、文をその左へ流す */
+.han{display:block}.tobira,.c-sakuhin .tobira,.c-ongaku .tobira{float:right;margin:0 0 12px 18px;gap:12px;padding-right:9px}.tobira h2,.tobira .bn{font-size:38px}.nagai{font-size:31px!important}
+.han>.hen,.san,.yon,.sanren,.cho_,.saki,.hiro,table,.madoguchi,.ryaku{clear:both}.c-profile .dan2{clear:none}
+.hito{display:block;margin-bottom:24px}.hito p{margin-top:12px}.hito img{width:150px}
+.c-seisaku::after{height:calc(var(--mt,500px) + 100vw)}.c-seisaku .cho_{margin-top:28px}.c-seisaku .cho_ li:first-child{margin-top:0}}
+@media(min-width:1201px){.kagee{width:124%}}
+.h4_ .betu br{display:none}@media(max-width:760px){.h4_ .betu{font-size:16px}}
+.s-map .ga{background:none;-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
+@media(min-width:761px) and (max-width:1360px){.dan .de{margin-top:4px;width:7px;height:7px}.dan .de+.ten{margin:2px 0}}

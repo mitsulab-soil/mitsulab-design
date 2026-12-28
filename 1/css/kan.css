@@ -34,7 +34,7 @@ h2{font-size:clamp(52px,5.3vw,84px);line-height:1.12;letter-spacing:.01em;white-
 /* 冒頭 */
 .js .kao h1{position:absolute;left:0;right:0;top:26%;text-align:center;font-size:calc(var(--W)*.108);line-height:1.2;letter-spacing:-.012em;white-space:nowrap}
 .gl .kao.rittai h1{color:transparent;user-select:text}
-.js .kao .fuku{position:absolute;left:0;right:0;top:calc(var(--hy) + var(--Sm)*.03);text-align:center;font-size:17px;line-height:2}.kao .fuku span{display:block}.s{display:none}
+.js :is(.kao .fuku,.iri){transform:translateX(var(--kp,0px))}.js .kao .fuku{position:absolute;left:0;right:0;top:calc(var(--hy) + var(--Sm)*.03);text-align:center;font-size:17px;line-height:2}.kao .fuku span{display:block}.s{display:none}
 /* 冒頭の、小さな間取り */
 .js .iri{position:absolute;left:0;right:0;top:calc(var(--hy) + var(--Sm)*.03 + 92px)}.iri{display:flex;justify-content:center;width:max-content;margin:0 auto;border:solid var(--sumi);border-width:4px 0 4px 4px}.iri>*{background:var(--c);height:48px;width:calc(var(--n,1)*20px);border-right:4px solid var(--sumi);position:relative;pointer-events:auto;cursor:pointer}.iri>:not(:last-child)::after{content:"";position:absolute;right:-4px;bottom:9px;width:4px;height:15px;background:var(--c)}.iri a{width:auto;padding:0 18px;display:flex;align-items:center;font-weight:500;font-size:16px;white-space:nowrap}.iri a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}.iri .m-kaihatsu,.iri .m-sakuhin{--n:2}.iri .m-kobitto,.iri .m-shippitsu,.iri .m-kenkyu,.iri .m-ongaku{--n:1.5}
 /* 部屋の説明（左の壁） */

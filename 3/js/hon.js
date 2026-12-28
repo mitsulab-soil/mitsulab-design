@@ -3,16 +3,19 @@
 const cho=A('.cho'),ik=A('main>.ikari');
 /* 紙の重なり */
 let Y=[],vh=innerHeight;const hakaru=()=>{vh=innerHeight;cho.forEach(c=>c.style.setProperty('--h',c.offsetHeight+'px'));{const c=$('.c-seisaku');c.style.setProperty('--mt',oy($('.s-map .ga'))+'px')}A('.tomeru').forEach(c=>c.style.setProperty('--hh',$('.hashira',c).offsetHeight+$('.han',c).offsetHeight+'px'));let y=0;Y=cho.map(c=>{const t=y;y+=c.offsetHeight;return t});
- A('.no').forEach(n=>{const k=n.dataset.for,i=ik.findIndex(e=>e.id===k),e=i<0&&$(`main [data-k="${k}"]:not(.ko)`);n.textContent=PG(i<0?ichi(e,.5):Y[i])});sukuru()};
+ A('.no').forEach(n=>{const k=n.dataset.for,i=ik.findIndex(e=>e.id===k),e=i<0&&$(`main [data-k="${k}"]:not(.ko)`);n.textContent=PG(i<0?ichi(e,.5):Y[i])});ita();sukuru()};
 /* 駒 e が画面の上から f の所に来る送り（一枚の紙の中に収める） */
 /* 紙の頭から e までの長さ（中身が止まって見えている間も、変わらない） */
 const oy=e=>{const c=e.closest('.cho'),h=e.closest('.han'),t=e.getBoundingClientRect().top;return h?t-h.getBoundingClientRect().top+$('.hashira',c).offsetHeight:t-c.getBoundingClientRect().top};
 const ichi=(e,f)=>{const c=e.closest('.cho'),i=cho.indexOf(c),y=oy(e)+(f===.5?Math.min(e.offsetHeight||e.getBoundingClientRect().height,vh)/2:0)-vh*f;return Y[i]+Math.max(0,Math.min(y,c.offsetHeight-vh-($('.ma',c)?.offsetHeight||0)))};
 const PG=y=>Math.max(1,Math.round(y/vh)+1),non=$('.non'),tsu=A('.tsume a'),TO={shu:'#f3f1e6',sumi:'#e9eae0'};let ima=-1,pg=-1,mj='';
+let ty=[],tj=[];const ita=()=>{ty=tsu.map(a=>{const r=a.getBoundingClientRect();return r.top+r.height/2})};
 const sukuru=()=>{const s=scrollY,i=Y.findLastIndex(y=>y<=s+vh*.5),c=cho[i],p=PG(s);if(i!==ima){ima=i;tsu.forEach(a=>a.classList.toggle('ima',a.dataset.c===c.dataset.c))}
  if(p!==pg){pg=p;non.textContent=i>0?p:''}
  const d=q=>{const k=Y.findLastIndex(y=>y<=s+q),e=cho[k].classList;return e.contains('shu')?TO.shu:e.contains('sumi')?TO.sumi:''},ga_=q=>!SP.matches&&!R&&cho[Y.findLastIndex(y=>y<=s+q)].classList.contains('mekuri')?'#fff':'';
- const a=d(vh*.5),b=ga_(vh-20)||d(vh-20),t=ga_(28)||d(28);if(a+b+t!==mj){mj=a+b+t;$('.tsume').style.setProperty('--tj',a||'var(--sumi)');$('.tsume').classList.toggle('sh_',a===TO.shu);non.style.setProperty('--tj',b||'var(--sumi)');$('.an').style.setProperty('--tj',b||'var(--sumi)');non.style.setProperty('--tj',b==='#fff'?'var(--sumi)':b||'var(--sumi)');$('.men').style.setProperty('--tj',t||'var(--sumi)');$('.men').classList.toggle('sh_',t===TO.shu)}};
+ /* 右の目次の字は、一つずつ、その下にある紙の色に合わせる */
+ if(!SP.matches)ty.forEach((q,i)=>{const v=d(q);if(v!==tj[i]){tj[i]=v;tsu[i].style.setProperty('--tj',v||'var(--sumi)');tsu[i].classList.toggle('sh_',v===TO.shu)}});
+ const a=d(vh*.5),b=ga_(vh-20)||d(vh-20),t=ga_(28)||d(28);if(a+b+t!==mj){mj=a+b+t;non.style.setProperty('--tj',b||'var(--sumi)');$('.an').style.setProperty('--tj',b||'var(--sumi)');non.style.setProperty('--tj',b==='#fff'?'var(--sumi)':b||'var(--sumi)');$('.men').style.setProperty('--tj',t||'var(--sumi)');$('.men').classList.toggle('sh_',t===TO.shu)}};
 addEventListener('scroll',sukuru,{passive:true});let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(hakaru,120)});
 new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(hakaru,60)}).observe($('main'));
 /* 行き先へ：近い所は送る、遠い所はすぐ */
@@ -41,7 +44,7 @@ KO.forEach(e=>{const g=$('.g',e);let t=0;g.addEventListener('focus',()=>{if(!SP.
  g.addEventListener('pointerdown',v=>t=v.pointerType==='touch'||SP.matches);g.addEventListener('click',v=>{if(!t)return;t=0;if(!SP.matches){if(hk!==e){v.preventDefault();hiraku(e)}return}v.preventDefault();const gn=e.closest('.gun'),sh=e.classList.contains('sh'),y0=g.getBoundingClientRect().top;if(hk===e||sh&&gn.classList.contains('aki')){hiraku(null);if(sh){gn.classList.remove('aki');g.setAttribute('aria-expanded','false')}return}A('.gun.aki').forEach(x=>{if(x!==gn){x.classList.remove('aki');$('.g',x).setAttribute('aria-expanded','false')}});gn.classList.add('aki');$('.g',gn).setAttribute('aria-expanded','true');hiraku(e);setTimeout(()=>{const r=e.lastChild.getBoundingClientRect(),y1=g.getBoundingClientRect().top;if(y1<60){scrollBy({top:y1-Math.max(70,Math.min(y0,vh*.4)),behavior:R?'instant':'smooth'});return}if(r.bottom>vh)scrollBy({top:Math.min(r.bottom-vh+24,g.getBoundingClientRect().top-70),behavior:R?'instant':'smooth'})},R?0:460)})});
 new IntersectionObserver(E=>{mm=E.at(-1).isIntersecting;if(hk&&!R)A('.zg video',hk).forEach(v=>mm?mieru(v):tome(v))}).observe($('.moku'));
 /* こびっと：触れるとふり向く */
-A('.hiro li').forEach(e=>e.addEventListener('pointerdown',v=>{if(v.pointerType==='touch')e.classList.toggle('mu')}));
+A('.hiro li').forEach(e=>e.addEventListener('click',()=>{if(!HV.matches)e.classList.toggle('mu')}));
 /* 大宮：読み進めると頁がめくれ、同じ場所が別の受けとり方にかわる */
 if(!R)A('.mekuri').forEach(mk=>{mk.classList.add('ugoku');const m=A('.mai',mk),it=$('.ita',mk),ur=$('.ura',mk),n=m.length-1,mi=cho.indexOf(mk);let mae=-1;
  const u=()=>(mk.offsetHeight-vh)/(n+.35),meku=()=>{const q=Math.max(0,Math.min(n,(scrollY-Y[mi])/u()));if(q===mae)return;mae=q;const w=it.clientWidth;let o=-1;

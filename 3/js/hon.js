@@ -2,10 +2,12 @@
 (()=>{const $=(q,e=document)=>e.querySelector(q),A=(q,e=document)=>[...e.querySelectorAll(q)],R=matchMedia('(prefers-reduced-motion:reduce)').matches,SP=matchMedia('(max-width:760px)'),HV=matchMedia('(hover:hover)');
 const cho=A('.cho'),ik=A('main>.ikari');
 /* 紙の重なり */
-let Y=[],vh=innerHeight;const hakaru=()=>{vh=innerHeight;cho.forEach(c=>c.style.setProperty('--h',c.offsetHeight+'px'));{const c=$('.c-seisaku');c.style.setProperty('--mt',$('.s-map .ga').getBoundingClientRect().top-c.getBoundingClientRect().top+'px')}let y=0;Y=cho.map(c=>{const t=y;y+=c.offsetHeight;return t});
+let Y=[],vh=innerHeight;const hakaru=()=>{vh=innerHeight;cho.forEach(c=>c.style.setProperty('--h',c.offsetHeight+'px'));{const c=$('.c-seisaku');c.style.setProperty('--mt',oy($('.s-map .ga'))+'px')}A('.tomeru').forEach(c=>c.style.setProperty('--hh',$('.hashira',c).offsetHeight+$('.han',c).offsetHeight+'px'));let y=0;Y=cho.map(c=>{const t=y;y+=c.offsetHeight;return t});
  A('.no').forEach(n=>{const k=n.dataset.for,i=ik.findIndex(e=>e.id===k),e=i<0&&$(`main [data-k="${k}"]:not(.ko)`);n.textContent=PG(i<0?ichi(e,.5):Y[i])});sukuru()};
 /* 駒 e が画面の上から f の所に来る送り（一枚の紙の中に収める） */
-const ichi=(e,f)=>{const c=e.closest('.cho'),i=cho.indexOf(c),r=e.getBoundingClientRect(),y=r.top-c.getBoundingClientRect().top+(f===.5?Math.min(r.height,vh)/2:0)-vh*f;return Y[i]+Math.max(0,Math.min(y,c.offsetHeight-vh))};
+/* 紙の頭から e までの長さ（中身が止まって見えている間も、変わらない） */
+const oy=e=>{const c=e.closest('.cho'),h=e.closest('.han'),t=e.getBoundingClientRect().top;return h?t-h.getBoundingClientRect().top+$('.hashira',c).offsetHeight:t-c.getBoundingClientRect().top};
+const ichi=(e,f)=>{const c=e.closest('.cho'),i=cho.indexOf(c),y=oy(e)+(f===.5?Math.min(e.offsetHeight||e.getBoundingClientRect().height,vh)/2:0)-vh*f;return Y[i]+Math.max(0,Math.min(y,c.offsetHeight-vh-($('.ma',c)?.offsetHeight||0)))};
 const PG=y=>Math.max(1,Math.round(y/vh)+1),non=$('.non'),tsu=A('.tsume a'),TO={shu:'#f3f1e6',sumi:'#e9eae0'};let ima=-1,pg=-1,mj='';
 const sukuru=()=>{const s=scrollY,i=Y.findLastIndex(y=>y<=s+vh*.5),c=cho[i],p=PG(s);if(i!==ima){ima=i;tsu.forEach(a=>a.classList.toggle('ima',a.dataset.c===c.dataset.c))}
  if(p!==pg){pg=p;non.textContent=i>0?p:''}
@@ -34,27 +36,27 @@ const o4=new IntersectionObserver(E=>E.forEach(e=>{const k=e.target;if(e.isInter
 const ga=e=>A('img[data-src]',e).forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src')}),akeru=e=>{ga(e);if(!R&&mm)A('.zg video',e).forEach(v=>mieru(v))};let mm=0;
 const KO=A('.ko');let hk=null;const hiraku=e=>{if(e===hk)return;if(hk){hk.classList.remove('ima');A('.zg video',hk).forEach(tome)}hk=e;if(e){e.classList.add('ima');akeru(e)}};
 $('.moku').addEventListener('pointerover',e=>{if(e.pointerType==='touch'||SP.matches)return;const k=e.target.closest('.ko');if(k)hiraku(k)});
-KO.forEach(e=>{const g=$('.g',e);let t=0;g.addEventListener('focus',()=>{if(!SP.matches&&g.matches(':focus-visible'))hiraku(e)});
+KO.forEach(e=>{const g=$('.g',e);let t=0;g.addEventListener('focus',()=>{if(!SP.matches&&g.matches(':focus-visible'))hiraku(e)});$('.dl',e)?.addEventListener('focus',()=>hiraku(e));
  /* 指で押す画面：一度目で開き、もう一度で行く */
  g.addEventListener('pointerdown',v=>t=v.pointerType==='touch'||SP.matches);g.addEventListener('click',v=>{if(!t)return;t=0;if(!SP.matches){if(hk!==e){v.preventDefault();hiraku(e)}return}v.preventDefault();const gn=e.closest('.gun'),sh=e.classList.contains('sh'),y0=g.getBoundingClientRect().top;if(hk===e||sh&&gn.classList.contains('aki')){hiraku(null);if(sh){gn.classList.remove('aki');g.setAttribute('aria-expanded','false')}return}A('.gun.aki').forEach(x=>{if(x!==gn){x.classList.remove('aki');$('.g',x).setAttribute('aria-expanded','false')}});gn.classList.add('aki');$('.g',gn).setAttribute('aria-expanded','true');hiraku(e);setTimeout(()=>{const r=e.lastChild.getBoundingClientRect(),y1=g.getBoundingClientRect().top;if(y1<60){scrollBy({top:y1-Math.max(70,Math.min(y0,vh*.4)),behavior:R?'instant':'smooth'});return}if(r.bottom>vh)scrollBy({top:Math.min(r.bottom-vh+24,g.getBoundingClientRect().top-70),behavior:R?'instant':'smooth'})},R?0:460)})});
 new IntersectionObserver(E=>{mm=E.at(-1).isIntersecting;if(hk&&!R)A('.zg video',hk).forEach(v=>mm?mieru(v):tome(v))}).observe($('.moku'));
 /* こびっと：触れるとふり向く */
 A('.hiro li').forEach(e=>e.addEventListener('pointerdown',v=>{if(v.pointerType==='touch')e.classList.toggle('mu')}));
 /* 大宮：読み進めると頁がめくれ、同じ場所が別の受けとり方にかわる */
-const mk=$('.mekuri');if(!R){mk.classList.add('ugoku');const m=A('.mai',mk),it=$('.ita',mk),ur=$('.ura',mk),n=m.length-1,mi=cho.indexOf(mk);let mae=-1;
+if(!R)A('.mekuri').forEach(mk=>{mk.classList.add('ugoku');const m=A('.mai',mk),it=$('.ita',mk),ur=$('.ura',mk),n=m.length-1,mi=cho.indexOf(mk);let mae=-1;
  const u=()=>(mk.offsetHeight-vh)/(n+.35),meku=()=>{const q=Math.max(0,Math.min(n,(scrollY-Y[mi])/u()));if(q===mae)return;mae=q;const w=it.clientWidth;let o=-1;
   for(let i=0;i<n;i++){let x=Math.max(0,Math.min(1,(q-i-.22)/.74));x=x*x*(3-2*x);m[i].style.setProperty('--x',x*100+'%');m[i].style.visibility=x>=1?'hidden':'';if(x>0&&x<1)o=i+x}
   if(o<0){ur.style.transform='scaleX(0)';it.style.setProperty('--ko',0);return}const x=o%1,f=Math.min(x,(1-x)*1.4)*.36;ur.style.transform=`translateX(${x*w}px) scaleX(${f})`;it.style.setProperty('--ko',Math.min(1,Math.sin(Math.PI*x)*1.6));it.style.setProperty('--kx',(x+f)*w-80)};
  addEventListener('scroll',meku,{passive:true});new ResizeObserver(()=>setTimeout(()=>{mae=-1;meku()},80)).observe(it);
- it.addEventListener('click',()=>{const q=(scrollY-Y[mi])/u(),i=Math.floor(q+.05)+1;scrollTo({top:i>n?Y[mi+1]:Y[mi]+i*u(),behavior:'smooth'})})}
-/* 川越・渋谷・胡蝶島：ふれるか押すと、同じ場所が別の受けとり方にめくれる */
-A('.futa').forEach(b=>{const m=$('.fm',b),u=$('.ura',b),h=b.closest('.hen');let x=0,to=0,id=0,la=0,oshi=0;
+ it.addEventListener('click',()=>{const q=(scrollY-Y[mi])/u(),i=Math.floor(q+.05)+1;scrollTo({top:i>n?Y[mi+1]:Y[mi]+i*u(),behavior:'smooth'})})});
+/* 川越・渋谷・胡蝶島：指すとめくれ、離すと戻る。押すとめくれた側で止まり、もう一度押すと戻る */
+A('.futa').forEach(b=>{const m=$('.fm',b),u=$('.ura',b),h=b.closest('.hen');let x=0,to=0,id=0,la=0,tm=0;
  /* 裏の画は、画面に入る前に読んで開いておく */
  new IntersectionObserver((E,o)=>{if(E.some(e=>e.isIntersecting)){o.disconnect();A('img',b).forEach(i=>{i.loading='eager';i.decode().catch(()=>{})})}},{rootMargin:'120% 0px'}).observe(b);
  const e=n=>{const d=Math.min(40,n-la)/620;la=n;x=to>x?Math.min(to,x+d):Math.max(to,x-d);const s=x*x*(3-2*x),w=b.clientWidth,f=Math.min(s,(1-s)*1.4)*.36;m.style.clipPath=`inset(0 0 0 ${s*100}%)`;u.style.transform=`translateX(${s*w}px) scaleX(${f})`;id=x===to?0:requestAnimationFrame(e)},
- go=v=>{to=v;b.setAttribute('aria-pressed',!!v);h.classList.toggle('betsu',!!v);if(R){x=v;m.style.clipPath=v?'inset(0 0 0 100%)':'none';return}if(!id){la=performance.now();id=requestAnimationFrame(e)}};
- b.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse'){oshi=0;go(1)}});b.addEventListener('pointerleave',v=>{if(v.pointerType==='mouse'&&!oshi)go(0)});
- b.addEventListener('click',()=>{oshi=1;go(to?0:1)})});
+ go=v=>{to=v;b.setAttribute('aria-pressed',!!tm);h.classList.toggle('betsu',!!v);if(R){x=v;m.style.clipPath=v?'inset(0 0 0 100%)':'none';return}if(!id){la=performance.now();id=requestAnimationFrame(e)}};
+ b.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse')go(1)});b.addEventListener('pointerleave',v=>{if(v.pointerType==='mouse')go(tm)});
+ b.addEventListener('click',()=>{tm=tm?0:1;go(tm)})});
 /* 世界のつくりかた：四つの項を替えると、紙の上の世界が替わる */
 {const c=$('.c-sengen'),osu={},fu={},K=[...'PMRE'],e=()=>{for(const k of K){c.classList.toggle('w'+k,!!(osu[k]||fu[k]))}c.classList.toggle('w',K.some(k=>c.classList.contains('w'+k)));A('.shiki button').forEach(b=>b.setAttribute('aria-pressed',c.classList.contains('w'+b.dataset.p)))};
  A('.c-sengen [data-p]').forEach(b=>{const k=b.dataset.p;b.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse'){fu[k]=1;e()}});b.addEventListener('pointerleave',()=>{fu[k]=0;e()});b.addEventListener('click',()=>{osu[k]=!osu[k];if(!osu[k])fu[k]=0;e()})})}

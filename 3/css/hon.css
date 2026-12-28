@@ -385,3 +385,29 @@ table{margin-top:32px}th,td{font-size:13.5px;padding:12px 2px}th b{font-size:16p
 .h4_ .betu br{display:none}@media(max-width:760px){.h4_ .betu{font-size:16px}}
 .s-map .ga{background:none;-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
 @media(min-width:761px) and (max-width:1360px){.dan .de{margin-top:4px;width:7px;height:7px}.dan .de+.ten{margin:2px 0}}
+/* 五回目 ---- 止まって見られる間：中身が下まで来たら、つぎの紙が重なる前に、もうひと画面ぶん止める */
+.ma{display:block;height:0}
+.js .tomeru .hashira{position:sticky;top:min(0px,calc(100vh - var(--hh,100vh)))}.js .tomeru .han{position:sticky;top:calc(min(0px,100vh - var(--hh,100vh)) + 64px)}
+.js .tomeru .ma{height:50vh}.js .c-sengen .ma{height:100vh}.js .c-workshop .ma{height:70vh}
+@media(max-width:760px){.js .tomeru .hashira{top:min(0px,calc(100svh - var(--hh,100vh)))}.js .tomeru .han{top:calc(min(0px,100svh - var(--hh,100vh)) + 56px)}}
+@media(prefers-reduced-motion:reduce){.js .tomeru .hashira,.js .tomeru .han{position:relative;top:auto}.js .tomeru .ma{height:0}}
+.ugoku.n3{height:300vh}@media(max-width:760px){.ugoku.n3{height:262vh}}
+/* 目次：題と番号は本の中へ、↗ は外の頁へ */
+@media(min-width:761px){.ko{display:flex;flex-direction:column}.soto .g{height:auto;flex:none}.dl{flex:none;width:100%;height:44px;display:grid;place-items:center}.dl .de{margin:0;width:10px;height:10px;transition:transform .15s}.dl:hover .de,.dl:focus-visible .de{transform:translate(2px,-2px);border-color:var(--shuji)}.dl:hover .de::after{background:var(--shuji)}.gn{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center}.gn .ten{margin:0 0 12px!important}.zb .de{display:none}}
+@media(min-width:761px) and (max-width:1360px){.moku{--dh:max(280px,calc((100vh - 336px)/2))}.gn .ten{margin:0 0 6px!important}}
+@media(max-width:760px){.dl,.gn{display:none}.zb .de{display:block;margin:16px 0 4px 2px;width:10px;height:10px;border-color:var(--shuji)}.zb .de::after{width:13px;top:4px;background:var(--shuji)}}
+/* 右の目次：頼む人の行き先三つは、いつも名を出す。いまの章の名は、その左 */
+.tsume a.na_ span,.tsume a.na_.ima:not(:hover):not(:focus-visible) span{opacity:1;background:none;color:var(--tj,var(--sumi));font-size:13px;line-height:18px;letter-spacing:0;padding:0;right:45px;z-index:1;pointer-events:auto}
+.tsume a.na_:hover span,.tsume a.na_:focus-visible span{color:var(--tj,var(--shuji));background:none}
+.tsume a.ima:not(.na_):not(:hover):not(:focus-visible) span{right:58px;font-size:13px}
+/* 終わり：冒頭の影を受ける */
+.owari{display:block;width:100%;height:auto;margin-top:56px;overflow:visible}.c-contact .han{grid-template-rows:auto}.c-contact .oku{margin-top:8px}
+@media(max-width:760px){.owari{margin-top:72px}}
+.tsume a.na_[data-c=workshop] span{top:calc(50% - 11px)}.tsume a.na_[data-c=contact] span{top:calc(50% + 11px)}
+@media(min-width:761px){.n3 .na b{font-size:clamp(46px,4.4vw,66px)}.n3 .mai p::before{inset:-120px -210px -190px -110px}.kob.aru{left:50%}.owari{width:calc(100% - 24px)}}
+.kob.aru{left:50%!important}
+@media(min-width:761px) and (max-width:1200px){.tsume a.ima:not(.na_):not(:hover):not(:focus-visible) span{opacity:0}.c-mokuji .han{padding-left:32px;padding-right:66px}}
+/* 押して止めた時：右上の角がめくれて見える（もう一度押すと戻る） */
+.futa[aria-pressed=true] .kado{opacity:1;left:auto;right:0;bottom:auto;top:0;transform:rotate(180deg);transform-origin:50% 50%}
+.c-machi_ .h2_{--r:2/1;--op:50% 50%}
+@media(min-width:761px){.js .n3 .mo_{text-shadow:0 0 3px rgba(20,16,10,.95),0 0 8px rgba(20,16,10,.9),0 0 18px rgba(20,16,10,.85),0 0 30px rgba(20,16,10,.7)}}

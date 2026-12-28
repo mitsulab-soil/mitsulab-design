@@ -3,10 +3,12 @@
 紙の本・図録の静けさで読む HP。字の組みが主役で、写真と動画は図版として置く。
 紙は灰みの緑、墨は青みの黒、差し色は鳥居の朱だけ。
 
-- 冒頭：紙の上に立つ「Hello world!」。光がゆっくり回り、影が動く（WebGL2。使えない時・JS なしでは朱の字だけ）
-- 目次：項目にふれる（スマホは押す）と、その場で図版と説明が開く。もう一手で行き先へ
+- 冒頭：紙の上に立つ「Hello world!」。光がゆっくり回り、字の影が、鳥居・けやき・犬・人の影にかわり、また字の影へ戻る（WebGL2。使えない時・JS なしでは朱の字だけ）
+- 目次：項目にふれると、行は動かずに、決まった場所へ図版と説明が出る。押すと行き先へ（スマホは押すとその場で開き、もう一手で行き先へ）
+- 大宮：読み進めると頁がめくれ、同じ橋の上が、ミツバチの目・コウモリの声・大正八年より前へかわる（動きを減らす設定・JS なしでは四枚を並べる）
+- こびっと：奥・中・手前に立つ。粒はみな同じで、近い子ほど大きく見える。ふれるとふり向く
 - 章：一枚の紙が前の紙の上に重なる。扉と宣言は縦書き、本文は横書き
-- 動きは三つだけ：章の移り変わり・線が引かれる・図版が開く。動きを減らす設定では止まる
+- ほかの動きは三つだけ：章の移り変わり・線が引かれる・図版が開く。動きを減らす設定では止まる
 
 ## 作り直し方
 `mitsulab-design/3` で `python _dev/tsukuru.py`（文字を足した時は、元の書体を置いたフォルダを `FONT=` で渡す）。
@@ -19,7 +21,10 @@
 | しっぽり明朝 Regular・Medium | github.com/fontdasu/ShipporiMincho（google/fonts から） | SIL OFL 1.1（`font/shipporimincho_OFL.txt`）。使う字だけにしぼり、字間の情報を足した |
 | Spectral ExtraLight・Light・Regular | github.com/productiontype/Spectral（google/fonts から） | SIL OFL 1.1（`font/spectral_OFL.txt`）。使う字だけにしぼった |
 | 紙の質感 `img/kami.webp` | 自作（計算で作成） | © mitsulab |
-| こびっと `img/ko/` | `buhin_kobito` の形を、変えずに静止画へ | © mitsulab |
+| こびっと `img/ko/` | `buhin_kobito` の形を、変えずに向きだけ替えた八こまへ（`_dev/ko.py`）。`img/kage.webp` はその影絵 | © mitsulab |
+| 大宮の四枚 `img/omiya/` | 公開中の氷川参道（mitsulab.jp/x/09）の同じ地点を写した物（`_dev/omiya_utsusu.py`）。二〜四枚目のことばも、そこにある文のまま | © mitsulab |
+| 港 `img/ooki/listen_*` | 公開中の「世界を聴く。」の函館の画。山・町・岸は国土地理院の標高タイル・全国最新写真・最適化ベクトルタイルを加工、空・床は Poly Haven（CC0） | © mitsulab（元の画の出典は「世界を聴く。」の出典の欄） |
+| 案内マップ `img/ooki/map_*` | `/mitsulab/shina/omiya.html` の昼の画 | © mitsulab（地図は © OpenStreetMap contributors、頁内に表示） |
 | 研究の図形 `img/kenkyu/` | `buhin_sasoi/img/kenkyu` の正。形と動きは同じ、色だけ朱と墨に | © mitsulab |
 | 制作の動画 | `/mitsulab/img/fuda_v/jitsu_*`（`buhin_doga/v` の新しい版と同じ）。`img/koma/` はその中の一こま | © mitsulab（地図は © OpenStreetMap contributors、頁内に表示） |
 

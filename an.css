@@ -1,0 +1,2 @@
+/* まだ無い案へのリンクは出さない。出来たら、その行を消す */
+a[href="../1/"],a[href="../2/"],a[href="../4/"],a[href="../5/"],a[href="../6/"]{display:none!important}

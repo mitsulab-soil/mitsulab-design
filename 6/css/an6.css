@@ -1,6 +1,6 @@
 /* © mitsulab. 案6 溶け合う街 */
-@font-face{font-family:M;src:url(../font/mincho.woff2?v=13a69e) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:M;src:url(../font/mincho-l.woff2?v=13a69e) format("woff2");font-weight:200;font-display:swap}
+@font-face{font-family:M;src:url(../font/mincho.woff2?v=f34384) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:M;src:url(../font/mincho-l.woff2?v=f34384) format("woff2");font-weight:200;font-display:swap}
 :root{--ji:#f7f1e6;--usu:#e3dace;--shu:#f0835c;--yo:clamp(72px,8.4vw,168px);--maku:1440px;--ue:0px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#2b2c38;color:var(--ji);-webkit-text-size-adjust:100%;scrollbar-color:#8d8790 #2b2c38}
@@ -248,3 +248,26 @@ body{font-size:16.5px}.jo,.ji .bun,.koma .ji .bun,#kobitto header p,#hajime p{fo
 .osu{white-space:nowrap;gap:14px;letter-spacing:.06em;font-size:17.5px!important;min-height:54px!important;padding:8px 26px!important}.lead header .osu{margin-top:16px}#profile h2,#member h2{font-size:10vw}#contact .ba>.tsugi{top:316px;gap:8px}#contact .jo{font-size:15.5px}.s8-tb th{font-size:13px;letter-spacing:0}.s8-tb th small{font-size:11.5px;letter-spacing:0}.koma-d .tsugi{font-weight:400;font-size:19px}
 }
 @media(max-width:599px) and (max-height:700px){.jo,.koma .ji .bun,#hajime p,.lead .jo,.koma-d .jo{font-size:14.8px;line-height:1.62}#kobitto header p{font-size:13.8px;line-height:1.6}.lead header .osu{display:none!important}.kobi .kan{min-height:3.2em;font-size:15px;line-height:1.6}#contact .ba>.tsugi{top:318px;gap:2px}#contact .jo{line-height:1.6}}
+
+/* ── 四回目（12-29）：式を押せるように・冒頭の入口・章の名 */
+.shiki button{all:unset;cursor:pointer;position:relative;display:inline-block;text-align:center;-webkit-tap-highlight-color:transparent}
+.shiki button::after{content:"";position:absolute;background:currentColor;opacity:.75;transition:.2s}
+.shiki button[aria-pressed=true]{color:#ffb08d}.shiki button[aria-pressed=true]::after{opacity:1}.shiki button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.kina{font-weight:400;letter-spacing:.14em;opacity:0;transition:opacity .12s;white-space:nowrap}.kina.on{opacity:1}
+.koma-d header .osu{margin-top:26px}
+.iri{display:none}.nogl .shiki button,html:not(.js) .shiki button{cursor:auto;pointer-events:none}.nogl .shiki button::after,html:not(.js) .shiki button::after{display:none}
+@media(min-width:841px){
+.shiki button{writing-mode:vertical-rl;min-height:46px;min-width:46px;line-height:46px}.shiki button::after{left:4px;top:9px;bottom:9px;width:1.5px}.shiki button:hover::after,.shiki button[aria-pressed=true]::after{width:3px}
+.kina{writing-mode:vertical-rl;text-orientation:mixed;font-size:.82em;margin-top:.7em}
+#sengen .mf .shiki{white-space:nowrap;font-size:min(clamp(23px,2.3vw,40px),4vh)}#sengen .mf .shiki>*{flex:none}
+.iri{display:flex;gap:30px;position:absolute;left:var(--yo);bottom:clamp(20px,3.6vh,38px);font-size:16px}.iri a{min-height:44px;padding-top:8px;display:inline-block}.iri .ya{width:100%;margin-top:3px}
+#workshop .koma:last-child .ji{bottom:clamp(64px,11vh,124px)}
+.mono a{text-shadow:0 0 3px rgba(18,18,28,.95),0 0 12px rgba(18,18,28,.9),0 0 22px rgba(18,18,28,.7)}
+}
+@media(min-width:841px){#sakuhin .tsugi,#ongaku .tsugi{width:min(504px,34vw)}}
+@media(min-width:841px) and (max-width:1200px){#sakuhin .tsugi,#ongaku .tsugi{width:40vw}}
+@media(max-width:840px){
+#sengen .mf .shiki{display:flex;align-items:center;gap:0;margin:-5px 0;white-space:nowrap;letter-spacing:0;line-height:44px}.shiki button{min-width:38px;min-height:44px;line-height:44px}.shiki button::after{left:9px;right:9px;bottom:5px;height:1.5px}.shiki button[aria-pressed=true]::after{height:3px}
+.shiki{position:relative}.kina{position:absolute;right:0;top:calc(100% - 3px);font-size:18px;letter-spacing:.06em;line-height:1.4}
+.koma-d header .osu{margin-top:16px}
+}

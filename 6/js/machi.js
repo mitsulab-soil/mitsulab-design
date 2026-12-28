@@ -4,7 +4,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const V=`#version 300 es
 precision highp float;precision highp sampler2D;
 uniform sampler2D uC,uD,uM;uniform vec2 uS,uGr;uniform vec4 uF;/* PH, 地平のy, 地平(0..1), 縦横比 */uniform vec3 uK;/* 目の場所 */
-uniform vec4 uH;/* 近さ N, 全体 G, 残す粒 K, 波 */uniform vec4 uP;/* 指 x,y,r,強さ */uniform float uT,uDp;uniform vec4 uTx[6];uniform float uTs[6];/* 読む字の場所と強さ */uniform float uOt;/* 音 */uniform float uTy[6];/* 字の後ろを暗くする強さ */uniform float uKa,uKo,uKt;/* かわいた地面, 声の返りで見る 0..1, その時 */uniform float uMe,uBk,uOb;/* 蜂の色への組みかわり 0..1, 面のぼけ, 上の帯の高さ */
+uniform vec4 uH;/* 近さ N, 全体 G, 残す粒 K, 波 */uniform vec4 uP;/* 指 x,y,r,強さ */uniform float uT,uDp;uniform vec4 uTx[6];uniform float uTs[6];/* 読む字の場所と強さ */uniform float uOt;/* 音 */uniform float uTy[6];/* 字の後ろを暗くする強さ */uniform float uKa,uKo,uKt;/* かわいた地面, 声の返りで見る 0..1, その時 */uniform float uWi,uIs;/* 境の広がり, 一色へ */uniform float uMe,uBk,uOb;/* 蜂の色への組みかわり 0..1, 面のぼけ, 上の帯の高さ */
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec3 h3(vec2 p){return vec3(h1(p+3.1),h1(p+17.7),h1(p+41.3));}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
@@ -13,7 +13,9 @@ vec3 wo(vec2 u,float z){return vec3((u.x-.5)*uF.w*z,(u.y-uF.z)*z,z)-uK;}
 vec2 sc(vec3 p){return vec2(uS.x*.5+p.x/p.z*uF.x,uF.y+p.y/p.z*uF.x);}
 /* 字のまわりは静かに：0＝字の上 */
 float shizu(vec2 s){float m=0.,y=(ns(s*.035)-.5)*46.;for(int i=0;i<6;i++){if(uTs[i]<.01)break;vec4 b=uTx[i];vec2 d=max(b.xy-s,s-b.zw);m=max(m,uTs[i]*(1.-smoothstep(0.,130.,length(max(d,0.))+y)));}return 1.-m;}
-float gY=-1.;float yom(vec2 s){if(gY>=0.)return gY;float m=0.;for(int i=0;i<6;i++){if(uTs[i]<.01)break;vec4 b=uTx[i];vec2 d=max(b.xy-s,s-b.zw);float x=length(max(d,0.));m=max(m,uTy[i]*(1.-smoothstep(-20.,210.,x)));}gY=m;return m;}
+float gY=-1.;float yom(vec2 s){if(gY>=0.)return gY;float m=0.;for(int i=0;i<6;i++){if(uTs[i]<.01)break;vec4 b=uTx[i];vec2 d=max(b.xy-s,s-b.zw);float x=length(max(d,0.));m=max(m,uTy[i]*(1.-smoothstep(-20.,mix(210.,mix(uS.x*.24,210.,step(uS.x,840.)),max(uIs,uKa*.6)),x)));}gY=m;return m;}
+/* 章の境：次の景色が、道の奥からひらく。境の細い帯だけが粒になる */
+float wf(vec2 s){vec2 d=(s-vec2(uS.x*.5,uS.y*.54))/(uS*.5);return length(d)+(ns(s*.011+3.)-.5)*.20+(ns(s*.045)-.5)*.06;}
 /* 画の一ますが、画面で何px か */
 float ceru(float z){return uF.x/uGr.y*min(z/max(z-uK.z,.10),12.);}
 /* 蜂の色へ：奥へ走る波の、手前側が組みかわっている */
@@ -33,6 +35,7 @@ float hod(vec2 c,vec3 p,float ed,vec4 r,out float hn){
  float d=length(s-uP.xy)/uP.z;float q=uP.w*(1.-smoothstep(.12,1.,d));h=max(h,smoothstep(r.y*.62,r.y*.62+.4,q*1.02)*.62*si);
  float wa=abs(fract(uT*.045)*46.-3.-Z);h=max(h,uH.w*(1.-smoothstep(0.,1.1+Z*.12,wa))*smoothstep(.30,1.,r.x)*.17*si);h=max(h,oto(p)*.55*step(.22,r.z)*si);
  if(uMe>.002&&uMe<.998){float m=mef(Z);h=max(h,m*(1.-m)*4.*.62*step(.12,r.x));}
+ if(uWi>-1.)h=max(h,1.-smoothstep(0.,.12,wf(s)-uWi+(r.y-.5)*.06));
  float w=smoothstep(4.6,7.5,ceru(z0));hn=max(hn,h*w);return h*(1.-w);}
 /* ぬれた地面。水たまりには、同じ景色が粒の並びで映る */
 vec3 iro(vec2 u,vec4 d,float z,float bk){
@@ -53,13 +56,14 @@ const FC=`uniform vec4 uE;/* 明るさ, 影の向き, 影の強さ, 霞 */unifor
 vec3 shi(vec3 c,vec2 s){vec2 q=s/uS;float a=0.;int k=int(uE.y+.5);
  if(k==1)a=smoothstep(.72,.05,q.x);else if(k==2)a=smoothstep(.28,.95,q.x);else if(k==3)a=smoothstep(.38,.92,q.y);else if(k==4)a=smoothstep(.62,.08,q.y);
  else if(k==5)a=1.-smoothstep(.10,.62,length((q-.5)*vec2(1.,.9)));else if(k==6)a=1.;else if(k==7)a=max(smoothstep(.42,.86,q.y),.55*smoothstep(.4,.05,q.y));
+ if(uIs>.002){vec3 W=vec3(.3,.6,.1),av=textureLod(uC,mix(vec2(.5),q,.6),8.).rgb;c=mix(c,av*mix(1.,clamp(dot(c,W)/max(dot(av,W),.03),.4,1.8),.16),uIs*.93);}
  c=mix(c,uB,uE.w);return c*uE.x*(1.-uE.z*a)*(1.-.58*yom(s))*(1.-.97*uKo);}`;
 const VM=V+`layout(location=0)in vec2 a;out vec2 v;void main(){vec4 d=textureLod(uD,a,0.);float z=zz(d.r);vec3 p=wo(a,z);v=a;vec2 s=sc(p);
  float Z=p.z;gl_Position=vec4((s.x/uS.x*2.-1.)*Z,(1.-s.y/uS.y*2.)*Z,(Z*1.0007-.06),Z);if(Z<.03)gl_Position=vec4(0.,0.,-Z-1.,Z);}`;
-const FM=V+FC+`in vec2 v;out vec4 o;void main(){vec2 c=floor(v*uGr),u=(c+.5)/uGr;vec4 d=textureLod(uD,u,0.);float z=zz(d.r);vec4 r=vec4(h3(c),h1(c+71.));
+const FM=V+FC+`in vec2 v;out vec4 o;void main(){vec2 s=vec2(gl_FragCoord.x,uS.y*uDp-gl_FragCoord.y)/uDp;if(uWi>-1.&&wf(s)<uWi)discard;vec2 c=floor(v*uGr),u=(c+.5)/uGr;vec4 d=textureLod(uD,u,0.);float z=zz(d.r);vec4 r=vec4(h3(c),h1(c+71.));
  float hn;float h=hod(c,wo(u,z),d.b,r,hn);if(h>.02)discard;/* 引きのばされた所は、細かな粒にすれて消える */vec2 jx=dFdx(v)*uGr,jy=dFdy(v)*uGr;float J=abs(jx.x*jy.y-jx.y*jy.x),ex=uF.x*uDp/uGr.y*z/max(z-uK.z,.12);if(d.g<.5)hn=max(hn,1.-smoothstep(.16,.62,J*ex*ex));
  float cp=ceru(z),k=exp2(floor(log2(max(cp*uDp/1.7,1.))));if(hn>.01&&hn>h1(floor(v*uGr*k)+3.)*.97+.015)discard;
- vec4 e=texture(uD,v);vec2 s=vec2(gl_FragCoord.x,uS.y*uDp-gl_FragCoord.y)/uDp;float ze=zz(e.r),bk=max(uBk,hn*3.4)+1.6*yom(s)*(1.-e.g);
+ vec4 e=texture(uD,v);float ze=zz(e.r),bk=max(uBk,hn*3.4)+1.6*yom(s)*(1.-e.g);
  vec3 co=iro(v,e,ze,bk);float m=mef(z-uK.z);if(m>.01){vec2 q=c/3.;vec2 cc=(floor(q)+.5)*3./uGr;vec4 ee=textureLod(uD,cc,0.);vec2 fr=abs(fract(v*uGr/3.)-.5);float mi=1.-.09*smoothstep(.36,.5,max(fr.x,fr.y));co=mix(co,hachi(textureLod(uC,cc,2.6).rgb,ee.r,cc)*mi,m);}
  vec3 oc=shi(co,s);if(uKo>.002){vec3 W=vec3(.3,.6,.1);float a=dot(texture(uC,v).rgb,W),b=dot(textureLod(uC,v,4.).rgb,W);oc+=kodama(z-uK.z,clamp(max(e.b*.9,abs(a-b)*5.5),0.,1.))*(1.-.6*yom(s));}o=vec4(oc,1.);}`;
 const VP=V+FC+`uniform float uNx;flat out vec3 c0;flat out mat3 R;flat out vec2 q;
@@ -83,7 +87,7 @@ void main(){if(q.x<2.2){o=vec4(c0,1.);return;}o=vec4(cube(gl_PointCoord,R,c0,q.y
 const VQ=`#version 300 es
 out vec2 v;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;v=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
 /* うしろの、ぼけた空気 */
-const FB=V+FC+`uniform float uAl;in vec2 v;out vec4 o;void main(){vec2 s=vec2(v.x,1.-v.y)*uS;vec2 u=vec2(.5+(s.x-uS.x*.5)/uF.x/uF.w,uF.z+(s.y-uF.y)/uF.x);u=clamp(u,vec2(.03),vec2(.97));
+const FB=V+FC+`uniform float uAl;in vec2 v;out vec4 o;void main(){vec2 s=vec2(v.x,1.-v.y)*uS;if(uWi>-1.&&wf(s)<uWi+.03)discard;vec2 u=vec2(.5+(s.x-uS.x*.5)/uF.x/uF.w,uF.z+(s.y-uF.y)/uF.x);u=clamp(u,vec2(.03),vec2(.97));
  vec3 c=textureLod(uC,u,5.).rgb*.42+textureLod(uC,u,6.).rgb*.34+textureLod(uC,mix(u,vec2(.5,uF.z),.35),6.).rgb*.24;c*=.86+.02*h1(s);c=mix(c,hachi(c,u.y<uF.z?.05:.6,u),smoothstep(.2,.9,uMe));o=vec4(shi(c,s)+(h1(s+uT)-.5)/200.,1.)*uAl;}`;
 /* 窓：動画を粒から組む。uR＝画面の四角 uO＝組み上がり 0..1 */
 const WH=`float wh(vec2 c,vec4 r,vec2 gr,vec4 O){float od=mix(r.x,ns(c*.06+O.w),.6);float h=1.-smoothstep(od*.68,od*.68+.32,O.x);vec2 b=min(c,gr-1.-c);float ed=min(b.x,b.y);return max(h,(1.-smoothstep(0.,O.z,ed))*step(.38,r.y)*.55);}`;
@@ -93,7 +97,7 @@ const VW=V+FC+WH+`uniform vec4 uR;uniform vec4 uO;/* 組み上がり, 映り込�
 void main(){float i=float(gl_VertexID);vec2 c=vec2(mod(i,uGr.x),floor(i/uGr.x)),u=(c+.5)/uGr;vec4 r=vec4(h3(c+5.),h1(c+77.));
  float h=wh(c,r,uGr,uO);float fl=uO.y;if(fl<.5&&h<=.02){gl_Position=vec4(9.);gl_PointSize=1.;return;}
  vec2 s=uR.xy+u*uR.zw,g=uR.zw/uGr;float e=h*h*(3.-2.*h);vec3 w=vec3(ns(c*.03+uT*.09)-.5,ns(c*.027+7.-uT*.07)-.6,0.);
- s+=(w.xy*1.5+(r.xy-.5)*.7)*e*vec2(min(uR.z,420.))*.62;if(fl>.5){float B=uR.y+uR.w;float dy=B-s.y;s.y=B+dy*.62+3.;s.x+=(ns(vec2(s.y*.05,uT*.5))-.5)*(6.+dy*.05);}
+ s+=(w.xy*1.5+(r.xy-.5)*.7)*e*vec2(min(uR.z,420.))*.30;if(fl>.5){float B=uR.y+uR.w;float dy=B-s.y;s.y=B+dy*.62+3.;s.x+=(ns(vec2(s.y*.05,uT*.5))-.5)*(6.+dy*.05);}
  vec2 tu=uCr.xy+u*uCr.zw;vec4 kk=texture(uC,tu);vec3 k=kk.rgb;float a=kk.a;if(fl>.5){float t=clamp((s.y-uR.y-uR.w)/(uR.w*.42),0.,1.);a*=(1.-t)*(1.-t)*.5*step(.35,r.z);}
  a*=smoothstep(uOb*.62,uOb*1.05,s.y);float px=min(g.x,g.y)*(1.-.30*smoothstep(0.,.3,h))*(1.-smoothstep(.72,1.,h));if(fl>.5)px*=.8;
  vec3 an=(r.xyz-.5)*6.*e+uT*(r.zxy-.5)*.5*e,S=sin(an),C=cos(an);R=mat3(C.y*C.z,C.y*S.z,-S.y,S.x*S.y*C.z-C.x*S.z,S.x*S.y*S.z+C.x*C.z,S.x*C.y,C.x*S.y*C.z+S.x*S.z,C.x*S.y*S.z-S.x*C.z,C.x*C.y);
@@ -123,7 +127,7 @@ precision highp float;in vec4 c0;in vec3 no;out vec4 o;void main(){vec3 N=normal
 const VG=V+FC+`uniform vec4 uZ;out vec2 v;void main(){vec2 p=vec2[6](vec2(-1,-1),vec2(1,-1),vec2(1,1),vec2(-1,-1),vec2(1,1),vec2(-1,1))[gl_VertexID];v=p;vec3 P=vec3(uZ.x+p.x*uZ.w,uZ.y,uZ.z+p.y*uZ.w*.8)-uK;P.z=max(P.z,.05);vec2 s=sc(P);gl_Position=vec4(s.x/uS.x*2.-1.,1.-s.y/uS.y*2.,0.,1.);}`;
 const FG=`#version 300 es
 precision highp float;in vec2 v;uniform float uA;out vec4 o;void main(){float a=1.-smoothstep(.1,1.,length(v));a*=a*uA;o=vec4(vec3(.05,.05,.09)*a,a);}`;
-/* 朝と昼の景色は、同じ向きの夕方の奥行きの紙を使う */const OKU={asahi:'sando',omiyaasa:'omiya',shibuyaasa:'shibuya'};
+/* 朝と昼の景色は、同じ向きの夕方の奥行きの紙を使う */const OKU={umiasa:'umi',asahi:'sando',omiyaasa:'omiya',shibuyaasa:'shibuya'};
 export class Machi{
  constructor(cv){this.cv=cv;const gl=this.gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl)throw 0;
   this.pl={};this.t=0;this.wi=new Map;const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return[x,s]};
@@ -146,7 +150,7 @@ export class Machi{
  oki(W,H,dp){this.W=W;this.H=H;this.dp=dp;const w=Math.round(W*dp),h=Math.round(H*dp);if(this.cv.width!==w||this.cv.height!==h){this.cv.width=w;this.cv.height=h}}
  waku(q,o){const{W,H}=this,as=q.as,PH=Math.max(H,W/as)*(o.zm||1.05);let hy=(o.hy??q.HO)*H;hy=Math.min(hy,q.HO*PH);hy=Math.max(hy,H-(1-q.HO)*PH);return[PH,hy,q.HO,as]}
  soroe(k,q,F,o){const gl=this.gl,p=this.q[k],u=p.u,{W,H}=this;gl.useProgram(p.p);const f=(n,...v)=>u[n]&&gl['uniform'+v.length+'f'](u[n],...v);
-  f('uS',W,H);f('uGr',...q.gr);f('uF',...F);f('uK',o.x||0,o.y||0,o.c||0);f('uH',o.n||0,o.g||0,o.k??.02,o.w||0);f('uP',...this.P);f('uT',this.t);f('uDp',this.dp);f('uE',o.e??1,o.s||0,o.sa??.6,o.ha||0);f('uB',...(o.b||[.5,.42,.42]));f('uOt',this.oto||0);f('uMe',o.me||0);f('uKa',q.ka||0);f('uKo',this.ko||0);f('uKt',this.kt||0);f('uBk',o.bk||0);f('uOb',this.ob||80);if(u['uTy[0]'])gl.uniform1fv(u['uTy[0]'],this.ty);if(u['uTx[0]']){gl.uniform4fv(u['uTx[0]'],this.tx);gl.uniform1fv(u['uTs[0]'],this.ts)}
+  f('uS',W,H);f('uGr',...q.gr);f('uF',...F);f('uK',o.x||0,o.y||0,o.c||0);f('uH',o.n||0,o.g||0,o.k??.02,o.w||0);f('uP',...this.P);f('uT',this.t);f('uDp',this.dp);f('uE',o.e??1,o.s||0,o.sa??.6,o.ha||0);f('uB',...(o.b||[.5,.42,.42]));f('uOt',this.oto||0);f('uMe',o.me||0);f('uWi',o.wi??-9);f('uIs',o.is||0);f('uKa',q.ka||0);f('uKo',this.ko||0);f('uKt',this.kt||0);f('uBk',o.bk||0);f('uOb',this.ob||80);if(u['uTy[0]'])gl.uniform1fv(u['uTy[0]'],this.ty);if(u['uTx[0]']){gl.uniform4fv(u['uTx[0]'],this.tx);gl.uniform1fv(u['uTs[0]'],this.ts)}
   if(q.c){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,q.m);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,q.d);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,q.c)}return p}
  hajime(){this.ta=[];const gl=this.gl;gl.viewport(0,0,this.cv.width,this.cv.height);gl.clearColor(.13,.13,.16,1);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
  /* 景色を一枚。ushiro＝うしろの空気も描く */

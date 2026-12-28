@@ -1,6 +1,6 @@
 # mitsulab｜デザイン案 6「溶け合う街」
 
-写実の氷川参道と町が、近づくと小さな粒にほどけ、離れると写実に戻る。章ごとに場所が変わる。宣言の前に一度、参道が蜂の色へ組みかわる。終わりの四章は、昼と朝の光へ向かう。こびっとは本人を押しても話す（ブンは花と蜂の色、コウは声の返りだけで見える参道）。
+写実の氷川参道と町が、近づくと小さな粒にほどけ、離れると写実に戻る。章ごとに場所が変わる。宣言の前に一度、参道が蜂の色へ組みかわる。終わりの四章は、昼と朝の光へ向かう。こびっとは本人を押しても話す（ブンは花と蜂の色、コウは声の返りだけで見える参道）。章の境は、次の景色が道の奥からひらき、境の細い帯だけが粒になる。札の出ている間は、うしろを一色近くまで落とす。宣言の式の P・M・R・E を押すと、うしろの参道が、蜂の色／声の返り／こびっとたち／朝の光に替わる。
 
 - `index.html` は `_dev/tsukuru.py` が作る。直接は直さない。文を直したら、もう一度 `tsukuru.py` を動かす。
 - `js/machi.js` 景色・粒・字・こびっとの描画（自作。外の部品なし）／`js/an6.js` 道のりと操作／`css/an6.css` 組み。
@@ -11,7 +11,7 @@
 |---|---|---|
 | 景色の画 | mitsulab の元の画を切り出したもの | © mitsulab |
 | 寄席・音の間・海峡・博物館・土と根・脇道・森の画 | `mitsulab/img/doga/`・`mitsulab/hp/img/kenkyu/`・`mitsulab/sankaku/media/` の公開ずみの画を切り出したもの | © mitsulab |
-| 朝と昼の画 `img/asahi_*`・`omiyaasa_*`・`shibuyaasa_*`・`michi_*` | `mitsulab/img/hare_*`・`ba_omiya_*`・`ba_shibuya_*`・脇道の公開ずみの昼の画の、色と明るさを `_dev/asa.py` で整えたもの（奥行きは夕方の画の物を使う） | © mitsulab |
+| 朝と昼の画 `img/asahi_*`・`omiyaasa_*`・`shibuyaasa_*`・`umiasa_*`・`michi_*`・`tsuchi_*`・`kan_*` | `mitsulab/img/hare_*`・`ba_omiya_*`・`ba_shibuya_*`・`ba_kochojima_*`・脇道・土と根・博物館の公開ずみの画の、色と明るさを `_dev/asa.py` で整えたもの（奥行きは夕方の画の物を使う） | © mitsulab |
 | ブンの花 | `js/machi.js` の中で、こびっとと同じ粒で組んだもの | © mitsulab |
 | 奥行きの画 | 上の画から推定（Depth-Anything-V2-Small） | 道具は Apache-2.0 |
 | 町の模型 `img/machi.webp` | `mitsulab/shina/town.png` の切り抜き | © mitsulab |

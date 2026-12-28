@@ -1,6 +1,6 @@
 /* © mitsulab. 案6 溶け合う街 */
-@font-face{font-family:M;src:url(../font/mincho.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:M;src:url(../font/mincho-l.woff2) format("woff2");font-weight:200;font-display:swap}
+@font-face{font-family:M;src:url(../font/mincho.woff2?v=93e0f9) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:M;src:url(../font/mincho-l.woff2?v=93e0f9) format("woff2");font-weight:200;font-display:swap}
 :root{--ji:#f7f1e6;--usu:#e3dace;--shu:#f0835c;--yo:clamp(72px,8.4vw,168px);--maku:1440px;--ue:0px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#2b2c38;color:var(--ji);-webkit-text-size-adjust:100%;scrollbar-color:#8d8790 #2b2c38}
@@ -182,3 +182,43 @@ html:not(.js) .dan,html:not(.js) .ba{height:auto;position:static;overflow:visibl
 /* 目次をひらいた時は、景色を暗くして目次だけを見せる */
 #machi{transition:filter .2s}.menu-on #machi{filter:brightness(.5) saturate(.85)}.menu-on #menu a{text-shadow:0 0 14px rgba(20,20,30,.7),0 1px 2px rgba(20,20,30,.6)}
 #contact .jo,#workshop .bun,#contact .tsugi a{text-shadow:0 0 5px rgba(20,20,30,.85),0 0 18px rgba(20,20,30,.85),0 0 34px rgba(20,20,30,.6)}
+
+/* ── 二回目（12-29）：短く、字ははっきり、章の名を添える */
+.dan+.dan,.naga+.dan{margin-top:-40vh;margin-top:-40svh}.dan+.naga{margin-top:-26vh;margin-top:-26svh}.dan,.naga{pointer-events:none}.naga>*{pointer-events:auto}.dan .ba>*{pointer-events:auto}.koma-d ul{pointer-events:none}
+.naga{padding-top:clamp(84px,12vh,130px);padding-bottom:clamp(110px,18vh,190px)}
+body{font-size:17px;text-shadow:0 0 3px rgba(20,20,30,.5),0 0 16px rgba(20,20,30,.6),0 1px 2px rgba(20,20,30,.5)}
+.jo,.ji .bun,#kobitto header p,#hajime p{font-size:17px}.hon .bun,.sei .bun{font-size:16px}.nen{font-size:15px}.en{font-size:13.5px}
+.iku{display:inline-flex;flex-direction:column;margin-top:20px;font-size:18px;line-height:1.5;letter-spacing:.1em;min-width:76px}.iku .ya{width:100%;margin-top:3px}a:hover .iku{color:#fff}a:hover .iku .ya{width:calc(100% + 26px);color:inherit}
+.bk{display:inline-block}
+/* 蜂の色へ組みかわる場面 */
+#hachi .ba{display:grid;align-items:end;justify-items:center;padding:0 var(--yo) clamp(72px,12vh,130px)}.ha{text-align:center;max-width:40em}.ha b{display:block;font-weight:200;font-size:clamp(26px,2.7vw,46px);line-height:1.6;letter-spacing:.1em}.ha>span{display:block;margin-top:10px;font-size:16px}
+/* 上の帯：とじる */
+.men{min-width:112px;justify-content:flex-end!important}.men i{position:relative;border:0;height:10px;width:28px;transform:none!important}.men i::before,.men i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .2s,top .2s}.men i::before{top:0}.men i::after{top:9px}[aria-expanded=true] i::before{top:4.5px;transform:rotate(38deg)}[aria-expanded=true] i::after{top:4.5px;transform:rotate(-38deg)}
+/* 右の道のり：いまの章の名と数字だけを字に。ほかは短い線 */
+.mono a{color:#fff;gap:10px;font-size:15px;height:44px}.mono i{opacity:0;transition:.2s}.mono span{font-size:15px;letter-spacing:.08em}.mono a::after,.mono [aria-current]::after{background:#fff;opacity:.85;width:16px;height:1.5px}
+.mono [aria-current] i,.mono a:hover i,.mono a:focus-visible i{opacity:1;color:#fff}.mono [aria-current] span{opacity:1;transform:none}.mono [aria-current]::after{width:30px;opacity:1}
+.mono a{text-shadow:0 0 4px rgba(20,20,30,.9),0 0 14px rgba(20,20,30,.9)}.mono:hover [aria-current] span{opacity:1}
+/* 町と作品の画を大きく */
+@media(min-width:841px){.koma .mado{height:min(76vh,60vw*4/3,900px);right:clamp(150px,13.5vw,250px);transform:translateY(-49%)}.koma .zuk{height:min(60vh,38vw,640px)}.migi .mado,#kaihatsu .koma:nth-child(2) .mado{right:auto;left:var(--yo)}#kaihatsu .koma:nth-child(2) .ji{right:clamp(150px,13.5vw,250px)}.koma .ji{width:min(28em,34vw)}#sakuhin .koma:nth-child(even) .mado,#ongaku .koma:nth-child(even) .mado,#workshop .koma:nth-child(even) .mado{right:auto;left:var(--yo)}#sakuhin .koma:nth-child(even) .ji,#ongaku .koma:nth-child(even) .ji,#workshop .koma:nth-child(even) .ji{left:auto;right:clamp(150px,13.5vw,250px)}}
+@media(min-width:841px) and (max-width:1200px){.koma .mado{height:min(70vh,56vw)}}
+@media(max-width:1023px) and (min-width:841px){.koma .mado{right:var(--yo)}#kaihatsu .koma:nth-child(2) .ji,#sakuhin .koma:nth-child(even) .ji{right:var(--yo)}}
+@media(max-width:840px){body{font-size:16px}.jo,.ji .bun,.koma .ji .bun,#kobitto header p,#hajime p{font-size:15.5px;line-height:1.8}.hon .bun,.sei .bun{font-size:15.5px}.koma .mado{height:min(52svh,470px);top:68px}.koma .ji{bottom:30px}.iku{font-size:17px;margin-top:10px}.naga{padding-top:96px;padding-bottom:110px}.ha b{font-size:24px;letter-spacing:.04em}.ha>span{font-size:15px;line-height:1.8;text-align:left}.ha{text-align:left}#hachi .ba{padding-bottom:64px;justify-items:start}.men{min-width:104px}#kenkyu .koma:last-child .ji{bottom:104px}#kenkyu .mi{bottom:32px}}
+@media(max-width:599px) and (max-height:700px){.koma .ji .bun,#hajime p,.lead .jo,.koma-d .jo{font-size:14px;line-height:1.7}.koma .mado{top:60px;height:42svh}.koma .ji{bottom:18px}.iku{margin-top:6px}#kobitto header p{font-size:13.5px}#kenkyu .koma:last-child .ji{bottom:84px}#kenkyu .mi{bottom:20px}}
+/* 立体が使えない時の、上の帯 */
+.nogl .obi::before{content:"";position:absolute;inset:0 0 -10px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(30,30,42,.42),rgba(30,30,42,.62)) fixed,url(../img/yoake_pc.webp) 50% 50%/cover fixed;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+@media(max-width:840px){.nogl .obi::before{background:linear-gradient(rgba(30,30,42,.42),rgba(30,30,42,.62)) fixed,url(../img/yoake_sp.webp) 50% 50%/cover fixed}}
+.ha{max-width:none}@media(min-width:841px){.ha b{white-space:nowrap}#hajime .ba{padding-right:clamp(170px,15vw,290px)}#sengen .ba{padding-right:clamp(150px,13vw,240px)}}
+/* いまの章の名は、縦に */
+.mono a{position:relative;width:44px}.mono i{display:none}.mono span{position:absolute;right:42px;top:50%;transform:translateY(-50%)!important;writing-mode:vertical-rl;letter-spacing:.14em;line-height:1.2}.mono:hover [aria-current]:not(:hover) span{opacity:0}
+@media(max-width:1200px){.mono{right:10px}.mono span{right:36px;font-size:14px}}
+.naga+.dan{margin-top:-8vh;margin-top:-8svh}
+@media(min-width:841px){.koma .mado{right:clamp(110px,11vw,220px)}}
+@media(max-width:840px){#contact header{top:76px}#contact h2{font-size:44px}#contact .ban{margin-bottom:8px}#contact .jo{top:92px;font-size:15px;line-height:1.75}#contact .ba>.tsugi{bottom:auto;top:308px;gap:2px}}
+@media(max-width:840px){.koma .zuk{height:min(37svh,310px);top:92px}#kobitto header p{font-size:14.6px;line-height:1.75}#hajime.dan{height:150svh}#hachi.dan{height:160svh}#sengen.dan{height:160svh}#kobitto.dan{height:165svh}.sei>li+li{margin-top:54px}.hon{gap:48px}.naga{padding-top:80px;padding-bottom:88px}.nen div{padding:9px 0}.rya{margin-top:44px}}
+/* 立体が使えない時の、こびっとの姿 */
+:is(.nogl,html:not(.js)) .kobi li::before{content:"";display:block;width:129px;height:136px;margin:0 auto 6px;background:url(../img/sugata.webp) 0 0/2064px 230px no-repeat;background-position-x:calc(var(--i)*-129px)}
+.kobi li:nth-child(1){--i:0}.kobi li:nth-child(2){--i:1}.kobi li:nth-child(3){--i:2}.kobi li:nth-child(4){--i:3}.kobi li:nth-child(5){--i:4}.kobi li:nth-child(6){--i:5}.kobi li:nth-child(7){--i:6}.kobi li:nth-child(8){--i:7}.kobi li:nth-child(9){--i:8}.kobi li:nth-child(10){--i:9}.kobi li:nth-child(11){--i:10}.kobi li:nth-child(12){--i:11}.kobi li:nth-child(13){--i:12}.kobi li:nth-child(14){--i:13}.kobi li:nth-child(15){--i:14}.kobi li:nth-child(16){--i:15}
+.nogl #hachi .ba::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(transparent 45%,rgba(30,30,20,.6)),url(../img/hachi_pc.webp) 50% 50%/cover;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 86%,transparent)}
+@media(max-width:840px){.nogl #hachi .ba::before{background-image:linear-gradient(transparent 45%,rgba(30,30,20,.6)),url(../img/hachi_sp.webp)}}
+.dan+.naga{margin-top:0}
+@media(max-width:840px){.hon .ji b{font-size:19px;letter-spacing:.02em;white-space:nowrap}}

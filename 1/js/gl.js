@@ -35,10 +35,14 @@ float rit(vec3 p){vec3 q=sm*(p-so.xyz)/so.w;float y=q.y/1.4142;return min(min(1.
 float kag(vec3 p,vec3 l,float b){vec3 c=so.xyz-p;float s=dot(c,l);if(length(c-l*s)>so.w*1.8)return 0.;float r=-1.;for(int i=0;i<28;i++){float t=s+(float(i)/27.-.5)*3.5*so.w;r=max(r,rit(p+l*t));}return smoothstep(-b,0.,r);}
 vec3 kabeiro(vec3 p){vec3 c=kabe*lk(p.x,p.y);return c;}
 bool katachi(vec2 q,vec4 r,out float e){vec2 d=abs(q-r.xy);if(mk==1){vec2 n=(q-r.xy)/r.zw;float l=length(n)+1e-5;e=(1.-l)*l/length(n/r.zw);return l<1.;}e=min(r.z-d.x,r.w-d.y);return e>0.;}
+uniform sampler2D OK;uniform vec4 mv;/* ブンの窓の番号・濃さ、コウの窓の番号・濃さ */
+float ml(vec2 q){return dot(textureLod(M2,q,1.).rgb,vec3(.33));}
+vec3 hachi(vec3 c){vec3 k=pow(c,vec3(1.25));c=vec3(k.g*.52+k.b*.05,k.g*.30+k.b*.62,k.r*.18+k.g*.26+k.b*.86);c=mix(vec3(dot(c,vec3(.33))),c,1.35);return clamp(c*1.22,0.,1.);}
+vec3 koum(vec2 t,vec3 z){vec2 e=vec2(.0011,.0018);float d=textureLod(OK,t,0.).r,l=ml(t),g=length(vec2(ml(t+vec2(e.x,0.))-ml(t-vec2(e.x,0.)),ml(t+vec2(0.,e.y))-ml(t-vec2(0.,e.y))))/(.22+l),li=smoothstep(.05,.32,g),p=fract(T*.16)*1.5,f=1.-d;float w=exp(-pow((p-f)*9.,2.))*step(f,p+.3)+.38*exp(-max(0.,p-f)*3.2)*step(f,p);vec3 c=vec3(1.,.93,.80)*(.12+.55*l*(.45+d)+w*(.24+.6*l)*(.40+d)*1.2+li*(.62+.40*w));return c/(1.+c*.22);}
 vec3 mado(vec3 p,vec3 v,int i,vec4 r,vec3 L,float px){/* 目の線が、厚みの面にあたる所を式で出す（ふちがなめらか） */vec2 g=v.xy/-v.z,d=p.xy-r.xy,n;g+=vec2(1e-6);float s0,e;
  if(mk==1){vec2 a=g/r.zw,b=d/r.zw;float A=dot(a,a),B=dot(a,b),C=min(dot(b,b)-1.,0.);s0=(-B+sqrt(max(0.,B*B-A*C)))/A;n=-normalize((d+g*s0)/(r.zw*r.zw)+1e-6);}else{vec2 t=(sign(g)*r.zw-d)/g;s0=min(t.x,t.y);n=t.x<t.y?vec2(-sign(g.x),0):vec2(0,-sign(g.y));}
  float t=clamp(s0/mp.x,0.,1.);vec3 me=kabe*L*(.62+.33*n.y+.12*n.x)*(1.-.35*t)+vec3(.05,.05,.045)*t;katachi(p.xy+g*mp.x,r,e);
- vec2 w=p.xy+g*mp.y,c=mp.z>0.?mc:r.xy+vec2(0.,mc.y),s=mp.w==0.?vec2(1.,1.3333)*max(r.z*2.,r.w*1.5)*-mp.z:vec2(abs(mp.z),mp.w);if(mp.w==0.)c=r.xy-vec2(i==0?mc.x*s.x:0.,mc.y*s.x);vec2 u=(w-c)/s+.5;u.y=1.-u.y;u=clamp(1.-abs(1.-abs(u)),.002,.998);/* 画の外は、折り返して続ける */vec2 k=px*(1.+mp.y/ca.z)/s,dx=vec2(k.x,0.),dy=vec2(0.,k.y);int j=mk==2?0:i%3;vec3 z=j==0?textureGrad(M0,u,dx,dy).rgb:j==1?textureGrad(M1,u,dx,dy).rgb:textureGrad(M2,u,dx,dy).rgb;return mix(me,li(z),smoothstep(-px*.8,px*.8,e));}
+ vec2 w=p.xy+g*mp.y,c=mp.z>0.?mc:r.xy+vec2(0.,mc.y),s=mp.w==0.?vec2(1.,1.3333)*max(r.z*2.,r.w*1.5)*-mp.z:vec2(abs(mp.z),mp.w);if(mp.w==0.)c=r.xy-vec2(i==0?mc.x*s.x:0.,mc.y*s.x);vec2 u=(w-c)/s+.5;u.y=1.-u.y;u=clamp(1.-abs(1.-abs(u)),.002,.998);/* 画の外は、折り返して続ける */vec2 k=px*(1.+mp.y/ca.z)/s,dx=vec2(k.x,0.),dy=vec2(0.,k.y);int j=mk==2?0:i%3;vec3 z=j==0?textureGrad(M0,u,dx,dy).rgb:j==1?textureGrad(M1,u,dx,dy).rgb:textureGrad(M2,u,dx,dy).rgb;if(mv.y>.003&&i==int(mv.x))z=mix(z,hachi(z),mv.y);if(mv.w>.003&&i==int(mv.z))z=mix(z,koum(u,z),mv.w);return mix(me,li(z),smoothstep(-px*.8,px*.8,e));}
 void main(){float px=fwidth(P.x)+1e-5;vec3 c,v=normalize(P-vec3(ca.xyz));vec2 q;
 if(m==0){vec3 L=lk(P.x,P.y);float n=fb(P.xy*vec2(1.7,1.9))-.5,s=no(P.xy*vec2(150.,170.))-.5;c=kabe*L*(1.+n*.012+s*.012);
  c*=1.-.5*exp(-P.y/.012);
@@ -117,7 +121,7 @@ size(w,h){if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}g.viewport(0,0,
 hajime(c,s){C=c;Sc=s;g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.disable(g.BLEND);g.depthMask(true);g.clearColor(.1,.1,.1,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)},
 /* 一部屋。J＝{k, yo, ar, au, at, aw, ma, mk, mp, mc, mt, dr, so, sm} */
 heya(i,J){const r=K.R[i],p=mise(heya),q=(m,O,U,V,w=0)=>{p.i('m',m).i('wi',w).v('O',3,O).v('Ua',3,U).v('Va',3,V);g.drawArrays(g.TRIANGLE_STRIP,0,4)};g.bindVertexArray(kara);
- bind(0,lm);bind(1,J.at&&J.at[0]);bind(2,J.at&&J.at[1]);bind(3,J.mt&&J.mt[0]);bind(4,J.mt&&J.mt[1]);bind(5,J.mt&&J.mt[2]);['LM','A0','A1','M0','M1','M2'].forEach((n,i)=>p.i(n,i));
+ bind(0,lm);bind(1,J.at&&J.at[0]);bind(2,J.at&&J.at[1]);bind(3,J.mt&&J.mt[0]);bind(4,J.mt&&J.mt[1]);bind(5,J.mt&&J.mt[2]);bind(6,J.ok);p.v('mv',4,J.mv||[-1,0,-1,0]);['LM','A0','A1','M0','M1','M2','OK'].forEach((n,i)=>p.i(n,i));
  p.f('lt',W,K.HT||hB*2+hF*2,hB,hF).f('dn',K.dn).i('k',i).i('lay',r.hi[0]==='lay'?1:0).v('kabe',3,r.kabe).v('yuka',3,r.yuka).v('ten',3,r.ten).f('xr',r.x0,r.x1).f('tsuya',r.tsuya).f('T',J.T).f('yo',J.yo||0).f('HH',r.h).f('lz',r.hi[3]||0,r.hi[4]||0);
  const n=Math.min(MAX,(J.ma||[]).length/4);p.i('nm',n).i('mk',J.mk||0);if(n)p.v('ma',4,J.ma).v('mp',4,J.mp).v('mc',2,J.mc);
  p.v('ar',4,J.ar||[0,0,1,1,0,0,1,1]).v('au',4,J.au||[0,0,1,1,0,0,1,1]).v('aw',3,J.aw||[0,0,0]).v('dr',4,J.dr||new Array(12).fill(-99)).v('so',4,J.so||[0,-9,0,.1]);g.uniformMatrix3fv(p.u('sm'),false,J.sm||[1,0,0,0,1,0,0,0,1]);

@@ -36,7 +36,7 @@ float kag(vec3 p,vec3 l,float b){vec3 c=so.xyz-p;float s=dot(c,l);if(length(c-l*
 vec3 kabeiro(vec3 p){vec3 c=kabe*lk(p.x,p.y);return c;}
 bool katachi(vec2 q,vec4 r,out float e){vec2 d=abs(q-r.xy);if(mk==1){vec2 n=(q-r.xy)/r.zw;float l=length(n);e=(1.-l)*min(r.z,r.w);return l<1.;}e=min(r.z-d.x,r.w-d.y);return e>0.;}
 vec3 mado(vec3 p,vec3 v,int i,vec4 r,vec3 L){vec3 q=p+v*(mp.x/-v.z);float e;if(!katachi(q.xy,r,e)){/* 厚みの面 */float t=0.;vec3 a=p;for(int j=0;j<14;j++){a=p+v*(mp.x*float(j+1)/14./-v.z);if(!katachi(a.xy,r,e)){t=float(j)/14.;break;}}vec2 n=normalize(r.xy-a.xy+1e-4);if(mk==0){vec2 d=(a.xy-r.xy)/r.zw;n=abs(d.x)>abs(d.y)?vec2(-sign(d.x),0):vec2(0,-sign(d.y));}return kabe*L*(.62+.33*n.y+.12*n.x)*(1.-.35*t)+vec3(.05,.05,.045)*t;}
- vec3 w=p+v*(mp.y/-v.z);vec2 c=mp.z>0.?vec2(mc.x,mc.y):r.xy+vec2(0.,mc.y);vec2 s=vec2(abs(mp.z),mp.w);vec2 u=(w.xy-c)/s+.5;u.y=1.-u.y;u=clamp(u,.002,.998);int j=mk==2?0:i%3;vec3 z=j==0?texture(M0,u).rgb:j==1?texture(M1,u).rgb:texture(M2,u).rgb;return li(z);}
+ vec3 w=p+v*(mp.y/-v.z);vec2 c=mp.z>0.?vec2(mc.x,mc.y):r.xy+vec2(0.,mc.y);vec2 s=mp.w==0.?vec2(1.,1.3333)*max(r.z*2.,r.w*1.5)*-mp.z:vec2(abs(mp.z),mp.w);if(mp.w==0.)c=r.xy-vec2(0.,mc.y*s.x);vec2 u=(w.xy-c)/s+.5;u.y=1.-u.y;u=clamp(u,.002,.998);int j=mk==2?0:i%3;vec3 z=j==0?texture(M0,u).rgb:j==1?texture(M1,u).rgb:texture(M2,u).rgb;return li(z);}
 void main(){vec3 c,v=normalize(P-vec3(ca.xyz));vec2 q;
 if(m==0){vec3 L=lk(P.x,P.y);float n=fb(P.xy*vec2(1.7,1.9))-.5,s=no(P.xy*vec2(150.,170.))-.5;c=kabe*L*(1.+n*.012+s*.012);
  c*=1.-.5*exp(-P.y/.012);
@@ -62,7 +62,7 @@ if(m==0){vec3 L=lk(P.x,P.y);float n=fb(P.xy*vec2(1.7,1.9))-.5,s=no(P.xy*vec2(150
 else if(m==3){c=kabe*lp(P.z,P.y);c*=1.+(fb(P.zy*1.8)-.5)*.03;c*=1.-.45*exp(-P.y/.012);}
 else if(m==4){/* 壁の小口と、まぐさ */c=mix(kabe,ten,.5)*lp(D1,P.y)*.8;}
 else c=kabe*lc(P.x,clamp(P.z,0.,ZF))*.5;
-if(yo>0.){c=mix(c,c*vec3(.16,.13,.30)+vec3(.95,.34,.03)*.42*kabe.r*smoothstep(.55,0.,abs(P.y-.9-(P.x-xr.x)*.06-P.z*.1)/ (1.4)+.12*fb(P.xy*2.))*(m==0?1.:.12),yo);}
+if(yo>0.){c=mix(c,c*vec3(.115,.10,.25)+vec3(.95,.34,.03)*${K.sp?'.12':'.24'}*kabe.r*smoothstep(.62,0.,max(0.,P.y-.05-P.z*.1)/1.25+.12*fb(P.xy*2.))*(m==0?1.:.12),yo);}
 o=vec4(dasu_(c),1);}`.replace('void main(){vec3 c,v',TON+'\nvec3 dasu_(vec3 c){return dasu(c,gl_FragCoord.xy);}\nvoid main(){vec3 c,v'));
 /* ---- 箱と玉（たくさん） */
 const mono=pr(`layout(location=0)in vec3 a;layout(location=1)in vec3 n;layout(location=2)in vec3 ip;layout(location=3)in vec3 is;layout(location=4)in vec4 ic;out vec3 N,V;out vec4 C;out float Y;void main(){vec3 p=ip+a*is;N=n;C=ic;V=p-vec3(ca.xyz);Y=a.y;gl_Position=utsusu(p);}`,`uniform float yo,tama;in vec3 N,V;in vec4 C;in float Y;out vec4 o;${TON}void main(){vec3 n=normalize(N),v=normalize(V);float u=n.y*.5+.5;vec3 l=mix(vec3(.30,.29,.285),vec3(1.12,1.10,1.06),u*u)+vec3(.12)*max(0.,n.z);l*=mix(1.,.28,yo);vec3 c=C.rgb*l;vec3 r=reflect(v,n);float f=.03+.5*pow(1.-max(0.,dot(-v,n)),5.);c+=f*mix(.2,1.5,smoothstep(.2,.9,r.y))*(1.-yo*.8);if(tama>0.)c+=smoothstep(.985,.995,dot(r,normalize(vec3(-.25,.85,.45))))*.5*(1.-yo*.6);c+=C.rgb*C.a*1.3;o=vec4(dasu(c,gl_FragCoord.xy),1);}`);
@@ -74,11 +74,19 @@ const simi=pr(`layout(location=0)in vec3 ip;layout(location=1)in vec4 is;/* 横 
 const sen=pr(`layout(location=0)in vec3 a;layout(location=1)in vec3 b;layout(location=2)in vec4 c;layout(location=3)in float w;out vec4 C;out float e;void main(){float t=float(gl_VertexID&1),s=float(gl_VertexID>>1)*2.-1.;vec4 A=utsusu(a),B=utsusu(b);vec2 d=normalize((B.xy/B.w-A.xy/A.w)*sc.xy+1e-5),n=vec2(-d.y,d.x);vec4 p=t<.5?A:B;p.xy+=n*s*(w+1.)/sc.xy*p.w;C=c;e=s*(w+1.)*.5;C.a*=1.;gl_Position=p;}`,`in vec4 C;in float e;out vec4 o;void main(){o=vec4(C.rgb,C.a*smoothstep(1.,0.,abs(e)-.35*max(.6,abs(dFdx(e))+abs(dFdy(e)))));}`);
 /* ---- 画を貼った面（板・細い帯） */
 const ita=pr(`uniform vec3 O,Ua,Va;uniform vec4 uv;out vec2 t,s;out vec3 P;void main(){vec2 a=vec2(gl_VertexID&1,gl_VertexID>>1);s=a;t=vec2(mix(uv.x,uv.z,a.x),1.-mix(uv.y,uv.w,a.y));P=O+Ua*a.x+Va*a.y;gl_Position=utsusu(P);}`,`uniform sampler2D A,Z;uniform int uk;uniform float hi,al,T,by,ku;uniform vec3 iro;in vec2 t,s;in vec3 P;out vec4 o;${TON}
-void main(){vec3 c;if(uk==9)c=pow(iro*hi,vec3(1./2.2));else{c=texture(A,t,by).rgb;
+uniform vec4 pl[4];uniform vec4 yr;/* 画の下・画の上（面の中の高さ）・弦の数・画の幅の画素 */uniform vec4 uv4;
+vec4 ito(){/* 弦のすだれ：画の一列ずつが、一本の弦。はじくと、となりへ伝わる */
+ float N=yr.z,w=.37,aa=fwidth(s.x)*N*.8+.02;vec3 c=vec3(0);float al_=0.;float v=clamp((s.y-yr.x)/(yr.y-yr.x),0.,1.),so=max(yr.x-s.y,s.y-yr.y);
+ for(int i=-3;i<=3;i++){float n=floor(s.x*N)+float(i);if(n<0.||n>=N)continue;float cx=(n+.5)/N,d=0.;for(int j=0;j<4;j++){float dn=abs(cx-pl[j].x)*N,a=pl[j].y-dn*.014;if(a>0.&&a<6.)d+=pl[j].z*exp(-dn*.075)*exp(-a*1.25)*sin(3.14159*s.y)*cos(a*(17.+mod(n,5.)*1.1));}
+  float e=abs(s.x-cx-d)*N,k=smoothstep(w+aa,w-aa,e);if(k<=0.)continue;vec3 z=textureLod(A,vec2(mix(uv4.x,uv4.z,cx),1.-mix(uv4.y,uv4.w,v)),yr.w+(so>0.?3.5:0.)).rgb;
+  if(so>0.)z=z*.75*exp(-so*7.)+vec3(.30,.235,.15)*(.30+.35*exp(-so*3.));z*=1.-.30*e*e/(w*w);c=mix(c,z*1.16,k);al_=max(al_,k);}
+ return vec4(c,al_);}
+void main(){if(uk==4){o=ito();return;}if(uk==5){o=vec4(vec3(1.-al*texture(A,t,1.).a),1.);return;}
+ vec3 c;float a_=al;if(uk==9)c=pow(iro*hi,vec3(1./2.2));else{vec2 t_=t;if(uk==3){float f=1.-s.y;t_.x+=(sin(P.y*19.+T*1.5+P.x*2.1)*.0075+sin(P.y*43.-T*2.3+P.x*5.)*.0032)*(.3+f*1.6);t_.y+=sin(P.y*31.+T*1.9)*.004*f;a_*=mix(.62,.16,f);}c=texture(A,t_,uk==3?1.6:by).rgb;
  if(uk==1){/* 蜂の色（模式）：赤を外し、青と紫外の側へずらす */float r=c.r,g=c.g,b=c.b;vec3 k=pow(c,vec3(1.25));c=vec3(k.g*.52+k.b*.05,k.g*.30+k.b*.62,k.r*.18+k.g*.26+k.b*.86);c=mix(vec3(dot(c,vec3(.33))),c,1.35);c=clamp(c*1.22,0.,1.);}
  if(uk==2){/* 声のはね返り（模式）：近い物から順に、返ってくる */float d=texture(Z,t).r;vec2 e=vec2(.0022,.0036);float ed=abs(texture(Z,t+vec2(e.x,0)).r-texture(Z,t-vec2(e.x,0)).r)+abs(texture(Z,t+vec2(0,e.y)).r-texture(Z,t-vec2(0,e.y)).r);float far=1.-d,p=fract(T*.16)*1.5;float w=exp(-pow((p-far)*9.,2.))*step(far,p+.3)+.38*exp(-max(0.,p-far)*3.2)*step(far,p);float tx=dot(c,vec3(.33));c=vec3(1.,.93,.80)*(.05+.20*tx*(.3+d)+w*(.22+.55*tx)*(.35+d)*1.35+min(ed*4.5,.75)*(.42+w*.9));}
  c*=hi*mix(1.,mix(.10,1.,smoothstep(0.,.17,1.-s.y)),ku);}
- o=vec4(c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.,al);}`);
+ o=vec4(c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.,a_);}`);
 /* ---- 弦 */
 const gen=pr(`uniform vec4 gx;/* x z 幅 */out vec2 q;void main(){vec2 a=vec2(gl_VertexID&1,gl_VertexID>>1);q=vec2((a.x*2.-1.)*gx.z,a.y);gl_Position=utsusu(vec3(gx.x+q.x,a.y*${F(K.R[9].h)},gx.y));}`,`uniform vec4 gx,ga;uniform vec3 iro;uniform float T,ft;in vec2 q;out vec4 o;void main(){/* ga＝ふるえの大きさ・はじいた高さ・たってからの秒・高さ */float y=q.y,t=ga.z,s=0.,e=0.;for(int n=1;n<8;n++){float f=float(n),a=ga.x*2.2*sin(f*3.14159*ga.y)/(f*f)*exp(-t*(.55+.16*f*f*.35));float m=a*sin(f*3.14159*y);s+=m*cos(t*f*ft);e+=m*m;}
  float w=fwidth(q.x)*.75+gx.w,env=sqrt(e)*1.25;float l=exp(-pow((q.x-s)/w,2.));float b=smoothstep(env+w*1.5,env*.72,abs(q.x))*env/(env+w*3.)*.42;float edge=exp(-pow((abs(q.x)-env)/(w*1.8),2.))*smoothstep(0.,w*2.,env)*.45;float i=l*.95+b+edge;float sh=.55+.45*smoothstep(0.,.5,y);o=vec4(iro*i*sh,1);}`);
@@ -91,7 +99,7 @@ const flat=(L,st)=>{const v=g.createVertexArray(),b=g.createBuffer();g.bindVerte
 const rm=(()=>{const o=[],N=96,pt=(a,y)=>[Math.cos(a),y,Math.sin(a)*(1-y)/2],nr=(a,y)=>{const e=.002,p=pt(a,y),q=pt(a+e,y),r=pt(a,y-e),u=q.map((v,i)=>v-p[i]),w=r.map((v,i)=>v-p[i]);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(v=>v/l);return n[0]*p[0]+n[2]*p[2]<0?n.map(v=>-v):n};
  for(let i=0;i<N;i++)for(let j=0;j<10;j++){const a=i/N*6.28318,b=(i+1)/N*6.28318,y0=-1+j*.1998,y1=y0+.1998;for(const[u,y]of[[a,y0],[b,y0],[b,y1],[a,y0],[b,y1],[a,y1]])o.push(...pt(u,y),...nr(u,Math.min(y,.99)))}for(let i=0;i<N;i++){const a=i/N*6.28318,b=(i+1)/N*6.28318;for(const u of[null,a,b])o.push(...(u===null?[0,-1,0]:pt(u,-1)),0,-1,0)}
  const[v]=vb(o,()=>{g.enableVertexAttribArray(0);g.vertexAttribPointer(0,3,g.FLOAT,false,24,0);g.enableVertexAttribArray(1);g.vertexAttribPointer(1,3,g.FLOAT,false,24,12)});return[v,o.length/6]})();
-const kara=g.createVertexArray();
+const kara=g.createVertexArray(),P0=new Array(16).fill(-9);
 /* ---- 画 */
 const an=g.getExtension('EXT_texture_filter_anisotropic');
 const tx=(iro=[128,128,128])=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([...iro,255]));return{t,w:1,h:1,ok:0,ire(e,mip=1){g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,e);this.w=e.videoWidth||e.naturalWidth||e.width;this.h=e.videoHeight||e.naturalHeight||e.height;if(mip)g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,mip?g.LINEAR_MIPMAP_LINEAR:g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);if(mip&&an)g.texParameterf(g.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);this.ok=1}}};
@@ -118,5 +126,5 @@ simi(b){if(!b.N)return;mise(simi);g.enable(g.BLEND);g.blendFunc(g.DST_COLOR,g.ZE
 mono(b,yo=0,tm=0){if(!b.N)return;mise(mono).f('yo',yo).f('tama',tm);g.bindVertexArray(b.v);g.drawArraysInstanced(g.TRIANGLES,0,b.n,b.N)},
 rittai(so,sm,iro){const p=mise(ritt).v('so',4,so).v('iro',3,iro);g.uniformMatrix3fv(p.u('sm'),false,sm);g.bindVertexArray(rm[0]);g.drawArrays(g.TRIANGLES,0,rm[1])},
 sen(b){if(!b.N)return;mise(sen);g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.depthMask(false);g.bindVertexArray(b.v);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,b.N);g.depthMask(true);g.disable(g.BLEND)},
-ita(O,U,V,uv,t,o={}){const p=mise(ita);bind(0,t);bind(1,o.z);p.i('A',0).i('Z',1).i('uk',o.uk||0).f('hi',o.hi??1).f('al',o.al??1).f('T',o.T||0).f('by',o.by??-.4).f('ku',o.ku||0).v('iro',3,o.iro||[1,1,1]).v('uv',4,uv).v('O',3,O).v('Ua',3,U).v('Va',3,V);g.bindVertexArray(kara);if(o.al<1){g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA)}g.drawArrays(g.TRIANGLE_STRIP,0,4);if(o.al<1)g.disable(g.BLEND)},
+ita(O,U,V,uv,t,o={}){const p=mise(ita);bind(0,t);bind(1,o.z);p.i('A',0).i('Z',1).v('pl',4,o.pl||P0).v('yr',4,o.yr||[0,1,1,0]).v('uv4',4,uv).i('uk',o.uk||0).f('hi',o.hi??1).f('al',o.al??1).f('T',o.T||0).f('by',o.by??-.4).f('ku',o.ku||0).v('iro',3,o.iro||[1,1,1]).v('uv',4,uv).v('O',3,O).v('Ua',3,U).v('Va',3,V);g.bindVertexArray(kara);const m=o.uk===5,q=m||o.uk===3||o.uk===4||o.al<1;if(q){g.enable(g.BLEND);m?g.blendFunc(g.DST_COLOR,g.ZERO):g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.depthMask(false);if(o.uk===3)g.disable(g.DEPTH_TEST)}g.drawArrays(g.TRIANGLE_STRIP,0,4);if(q){g.disable(g.BLEND);g.depthMask(true);g.enable(g.DEPTH_TEST)}},
 gen(L,T){const p=mise(gen).f('T',T);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.depthMask(false);g.bindVertexArray(kara);for(const s of L){p.f('gx',s.x,s.z,.2,s.f).f('ga',s.a,s.y,s.t,1).v('iro',3,s.iro).f('ft',s.ft);g.drawArrays(g.TRIANGLE_STRIP,0,4)}g.depthMask(true);g.disable(g.BLEND)}}};

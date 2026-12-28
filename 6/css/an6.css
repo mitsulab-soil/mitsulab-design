@@ -271,3 +271,7 @@ body{font-size:16.5px}.jo,.ji .bun,.koma .ji .bun,#kobitto header p,#hajime p{fo
 .shiki{position:relative}.kina{position:absolute;right:0;top:calc(100% - 3px);font-size:18px;letter-spacing:.06em;line-height:1.4}
 .koma-d header .osu{margin-top:16px}
 }
+/* 上の帯：明るい景色の上でも、ロゴとメニューが読めるように、上だけ静かに落とす */
+.obi::before{content:"";position:absolute;left:0;right:0;top:0;height:132px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(18,17,26,.62),rgba(18,17,26,.34) 45%,transparent)}
+.obi .na,.obi .men{text-shadow:0 0 10px rgba(16,15,24,.75),0 1px 2px rgba(16,15,24,.6)}
+.obi .men i::before,.obi .men i::after{box-shadow:0 0 6px rgba(16,15,24,.7)}

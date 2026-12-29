@@ -22,7 +22,7 @@ for(const k of $$('.kyu')){
  const yobu=i=>{const m=L[w(i)].querySelector('img');if(m.dataset.g){m.src=m.dataset.g;m.removeAttribute('data-g')}},oku=(e,o)=>{e.style.setProperty('--o',o);e.classList.add('tonari')};
  const katazuke=()=>{clearTimeout(t);t=0;k.classList.remove('suberu');k.style.setProperty('--dx','0px');L.forEach((e,i)=>{e.classList.toggle('ima',i===c);e.classList.remove('tonari');e.style.setProperty('--o',0)})};
  const okuru=(d,dx=0)=>{if(t)katazuke();const m=L[c],s=L[w(c+d)];if(k._v)k._v.pause();yobu(c+d);yobu(c+2*d);oku(m,0);oku(s,d);k.style.setProperty('--dx',dx+'px');s.offsetWidth;k.classList.add('suberu');k.style.setProperty('--dx','0px');m.style.setProperty('--o',-d);s.style.setProperty('--o',0);
-  c=w(c+d);const {na,ne}=s.dataset;em.innerHTML=`${na}\u3000${ne}<small>円</small>`;yo.textContent=`${na}、${ne}円。九冊のうち${c+1}冊目`;a.classList.toggle('sumi','sumi' in s.dataset);k._v=s.querySelector('video');
+  c=w(c+d);const {na,ne}=s.dataset;if(em)em.innerHTML=`${na}\u3000${ne}<small>円</small>`;yo.textContent=`${na}、${ne}円。九冊のうち${c+1}冊目`;a.classList.toggle('sumi','sumi' in s.dataset);k._v=s.querySelector('video');
   t=setTimeout(()=>{katazuke();if(!RM&&k._m&&!okuri)yomu(k,1)},RM?0:380)};
  k._v=L[0].querySelector('video');
  for(const [q,d] of [['.hd',-1],['.mg',1]]){const b=li.querySelector('.fya'+q);b.classList.add('ugoku_');b.addEventListener('click',()=>okuru(d))}

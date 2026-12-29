@@ -57,3 +57,5 @@
 .fuda:has(img[src*="fuda_t/ws_"]){color:#f7f1e6;text-shadow:0 0 1px rgba(10,12,18,1),0 0 2px rgba(10,12,18,1),0 1px 2px rgba(10,12,18,1),0 0 4px rgba(10,12,18,.9),0 0 7px rgba(10,12,18,.75)}
 .fuda:has(img[src*="fuda_t/ws_"]) .fga{filter:brightness(.7) contrast(.92)}
 /* 題が長く、矢印が入りきらない一枚 */a.fuda:has(img[src*="fuda_t/video."]) b::after{content:none}
+/* 論考の表紙：まん中の穴から、コウが顔を出す。表紙の絵には触れない（2026-12-29 本人「可愛かった」） */.ana{position:absolute;left:38.1%;top:51.9%;width:23.8%;height:15%;border-radius:50%;overflow:hidden}.ana i{position:absolute;left:-22%;width:144%;aspect-ratio:108/102;bottom:-28%;background:url(/mitsulab/img/fuchi/nozoku_koumori.webp) 0 0/2400% 100% no-repeat;--n:24;animation:fko 4s steps(24) infinite,ana 12s ease-in-out infinite}@keyframes ana{0%,8%{transform:translateY(105%)}16%,84%{transform:none}92%,100%{transform:translateY(105%)}}@media(prefers-reduced-motion:reduce){.ana i{animation:none;background-position-x:52.17%}}
+/* 制作の注意書きも、左右のまん中へ */@media(min-width:841px){#seisaku.sho>.hoka{margin:40px auto 0;max-width:52em}}

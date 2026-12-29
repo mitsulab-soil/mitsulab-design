@@ -1,0 +1,46 @@
+/* 足りない字（千・編・池・居）*/
+@font-face{font-family:M;src:url(../font/fudas.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+5343,U+7DE8,U+6C60,U+5C45}
+/* © mitsulab. 札：全部の章で、この一つの形だけ。大きさ・角・字の場所・字の色は、ここでだけ決める（章ごとの上書きを足さない） */
+.fudas{--fw:min(301px,(100vw - 136px)/4);--fh:448px;--fg:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--fg) + 60px) var(--fg);max-width:calc(301px*4 + var(--fg)*3);margin:0 auto;list-style:none}
+.fudas.go{max-width:calc(301px*3 + var(--fg)*2)}
+.fd{pointer-events:auto;position:relative;flex:none;width:var(--fw);height:var(--fh)}
+.fuda{position:absolute;inset:0;display:block;overflow:hidden;border-radius:3px;color:#f7f1e6;background:#2b2c38;text-shadow:0 0 1px rgba(10,12,18,1),0 0 2px rgba(10,12,18,1),0 1px 2px rgba(10,12,18,1),0 0 4px rgba(10,12,18,.9),0 0 7px rgba(10,12,18,.75)}
+/* 字の色は二つだけ：地が暗い札は生成り、地が明るい札は墨。字の後ろに、板もぼかしも置かない */
+.fuda.sumi{color:#23211e;text-shadow:0 0 1px rgba(255,250,240,1),0 0 2px rgba(255,250,240,1),0 0 3px rgba(255,250,240,1),0 0 5px rgba(255,250,240,.9),0 0 8px rgba(255,250,240,.7)}
+.fga,.fga img,.fga video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
+/* 足もとが字にかかる画は、下の端をそのままに、少し寄る */.fga.yoru img,.fga.yoru video{transform:scale(1.13);transform-origin:50% 100%}
+.fga video{opacity:0;transition:opacity .3s}.fga.on video{opacity:1}
+/* 字：英語 → 題 →（値段）→ 説明。左の線・題の高さは全部おなじ */
+.fj{position:absolute;z-index:1;left:18px;right:14px;top:250px;display:block}
+.fj small.fe{display:block;font-size:14px;line-height:18px;letter-spacing:.1em;white-space:nowrap}
+.fj b{display:block;font-size:24px;line-height:30px;letter-spacing:.02em;font-weight:400;white-space:nowrap}a.fuda b::after{content:"→";font-size:.62em;margin-left:.6em;letter-spacing:0}
+.fj em{display:block;font-size:15px;line-height:21px;letter-spacing:.03em}.fj em small{font-size:14px;margin-left:.1em}
+.fj .fs{display:block;margin-top:2px;font-size:14.5px;line-height:22.5px;letter-spacing:0;line-break:strict}
+.fj .fm{display:flex;gap:0 14px;font-size:14px}.fj .fm a{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+/* 本の表紙と研究の図形：切らずに、全部見せる */
+.fga.zen{background:var(--ji_) 50% 0/100% 100% no-repeat}.fga.zen img,.fga.zen video{inset:7px auto auto 25.25%;width:49.5%;height:auto;aspect-ratio:960/1536;object-fit:fill}
+/* 地の色の余白は、札の地と続く。題・形・種類の字は、全部見せる */.fga.moji img,.fga.moji video{top:-12px;left:21.5%;width:57%;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+.fga.zu{background:#bfb7a5}.fga.zu img{inset:-3px auto auto 4%;width:92%;height:auto;aspect-ratio:300/500;object-fit:fill}
+.fga{transition:filter .25s}a.fuda:hover .fga{filter:brightness(1.1)}a.fuda:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}a.fuda:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+/* 現れ方：静かに浮かぶだけ */
+.fd.mae_{opacity:0;transform:translateY(12px)}.fd.deta_{transition:opacity .4s ease-out,transform .4s ease-out}
+/* 札のふちのこびっと：すわる・のぞく。章に一人か二人 */
+.fko{--t:2px;position:absolute;z-index:2;left:calc(var(--p) - var(--x)*var(--w)*var(--t));top:calc(-1*var(--y)*var(--h)*var(--t));width:calc(var(--w)*var(--t));height:calc(var(--h)*var(--t));padding:0}
+.fko::before{content:"";position:absolute;left:50%;bottom:20%;width:max(44px,100%);height:max(44px,90%);transform:translateX(-50%)}
+.fko i{position:absolute;inset:0;background-repeat:no-repeat;background-size:calc(var(--n)*100%) 100%;image-rendering:auto}.fko.iru_ i{animation:fko var(--T) steps(var(--n)) infinite}@keyframes fko{to{background-position-x:calc(var(--n)/(var(--n) - 1)*100%)}}
+/* 章の題と前書き：札の左の線にそろえる */
+.sho{display:block;padding-left:0;padding-right:0}
+.sho>header,.sho>.yori,.sho>.hoka{width:min(1240px,100% - 100px);margin-left:auto;margin-right:auto}
+.sho>header{display:grid!important;grid-template-columns:auto minmax(0,46em)!important;justify-content:space-between;column-gap:56px;align-items:end;margin-top:0!important;margin-bottom:52px!important}
+.sho>header h2{grid-column:1!important;grid-row:1/3}.sho>header .jo{grid-column:2!important;font-size:16px;line-height:1.75;margin:0 0 .3em;max-width:none;text-wrap:pretty}.sho>header .jo:last-child{grid-row:1/3}.sho>.osu{display:flex!important;width:fit-content;margin:34px auto 0;pointer-events:auto}
+.sho>.yori{margin-top:30px;justify-content:center}.sho>.hoka{margin-top:40px;max-width:52em}
+@media(min-width:841px){.sho{padding-top:96px!important}.sho h2:not(.nn){font-size:min(9.6vw,14vh,150px)}.sho h2.nn{font-size:min(5.7vw,9.6vh,96px)}}
+@media(min-width:841px) and (max-width:1339px){.fudas{--fw:301px;max-width:calc(301px*2 + var(--fg))}.fudas.go{max-width:calc(301px*2 + var(--fg))}}
+@media(max-width:840px){
+.fudas,.fudas.go{--fw:min(301px,100vw - 44px);max-width:none;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:48px var(--yo) 4px;scroll-padding:0 var(--yo)}.fudas::-webkit-scrollbar{display:none}.fd{scroll-snap-align:start}.sho{padding-top:78px}.sho h2{font-size:16.4vw;line-height:1.1}.sho h2.nn{font-size:11.6vw}
+.sho>header{display:block!important;width:auto;margin:0!important;padding:0 var(--yo)}.sho>header .jo{margin-top:8px;font-size:15px;line-height:1.7}.sho>.osu{margin-top:26px}.sho>.yori,.sho>.hoka{width:auto;margin:26px var(--yo) 0}
+}
+@media(prefers-reduced-motion:reduce){.fd.mae_{opacity:1;transform:none}.fd.deta_,.fga,.fga video{transition:none}.fko.iru_ i{animation:none}}
+/* 落ち葉と影で字が読みにくい二枚：板は敷かず、画の全体を落ち着かせて白い字に */
+.fuda:has(img[src*="ws_otona"]),.fuda:has(img[src*="ws_oyako"]){color:#f7f1e6;text-shadow:0 0 1px rgba(10,12,18,1),0 0 2px rgba(10,12,18,1),0 1px 2px rgba(10,12,18,1),0 0 4px rgba(10,12,18,.9),0 0 7px rgba(10,12,18,.75)}
+.fuda:has(img[src*="ws_otona"]) .fga,.fuda:has(img[src*="ws_oyako"]) .fga{filter:brightness(.7) contrast(.92)}

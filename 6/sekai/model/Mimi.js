@@ -1,5 +1,5 @@
-import { Model } from './Model.js';
-import { abs, clamp, cos, exp, fract, max, mix, sin, smoothstep, step } from '../js/kotowari.js';
+import { Model } from './Model.js?v=be21cb8';
+import { abs, clamp, cos, exp, fract, max, mix, sin, smoothstep, step } from '../js/kotowari.js?v=be21cb8';
 
 export class Mimi extends Model {
   // ── 研究で分かっていること ──

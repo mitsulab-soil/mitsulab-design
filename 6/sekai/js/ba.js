@@ -137,11 +137,11 @@ export const RYO = {
 
 export class Ba {
   constructor(sp) { this.sp = sp; this.cam = CAM[sp ? 'sp' : 'pc']; this.kiku = []; }
-  async yomu(ne) {
-    const t = this.sp ? 'sp' : 'pc', g = async n => createImageBitmap(await (await fetch(`${ne}ba/${n}_${t}.webp?v=1`)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  async yomu(ne, v = '') {
+    const t = this.sp ? 'sp' : 'pc', g = async n => createImageBitmap(await (await fetch(`${ne}ba/${n}_${t}.webp?v=${v}`)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
     this.im = await Promise.all(['kaesu', 'hikari', 'mono', 'tsunagi', 'katachi'].map(g)); return this; }
   /* 菜の花は、はじまったあとで読む */
-  async hana(ne) { const t = this.sp ? 'sp' : 'pc', J = await (await fetch(`${ne}ba/nanohana.json?v=1`)).json(), j = J[t], c = this.cam, g = async n => createImageBitmap(await (await fetch(`${ne}ba/nanohana_${n}_${t}.webp?v=1`)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); this.jm = await Promise.all(['kaesu', 'hikari'].map(g)); this.jb = [c.hx + j.x0 * c.f / c.as, c.hy - j.y1 * c.f, c.hx + j.x1 * c.f / c.as, c.hy - j.y0 * c.f]; this.jz = j.Z; this.jd = null; }
+  async hana(ne, v = '') { const t = this.sp ? 'sp' : 'pc', J = await (await fetch(`${ne}ba/nanohana.json?v=${v}`)).json(), j = J[t], c = this.cam, g = async n => createImageBitmap(await (await fetch(`${ne}ba/nanohana_${n}_${t}.webp?v=${v}`)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); this.jm = await Promise.all(['kaesu', 'hikari'].map(g)); this.jb = [c.hx + j.x0 * c.f / c.as, c.hy - j.y1 * c.f, c.hx + j.x1 * c.f / c.as, c.hy - j.y0 * c.f]; this.jz = j.Z; this.jd = null; }
   /* 触れた一点を読むための、小さな写し */
   tame() { if (this.dt) return; const [k, h, m, ts] = this.im, w = this.w = k.width >> 1, y = this.h = k.height >> 1, r = (im, W, H, s) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = s; x.drawImage(im, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
     this.dt = [r(k, w, y, true), r(h, w * 2, y * 2, true), r(m, w, y, false), r(ts, this.tw = ts.width, this.th = ts.height, false)]; }

@@ -1,5 +1,5 @@
-import { Model } from './Model.js';
-import { clamp, exp, fract, log, max, mix, smoothstep, step } from '../js/kotowari.js';
+import { Model } from './Model.js?v=be21cb8';
+import { clamp, exp, fract, log, max, mix, smoothstep, step } from '../js/kotowari.js?v=be21cb8';
 
 export class Kou extends Model {
   // ── 研究で分かっている数 ──

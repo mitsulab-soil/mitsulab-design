@@ -1,5 +1,5 @@
-import { Model } from './Model.js';
-import { clamp, cos, exp, floor, max, mix, smoothstep, step } from '../js/kotowari.js';
+import { Model } from './Model.js?v=be21cb8';
+import { clamp, cos, exp, floor, max, mix, smoothstep, step } from '../js/kotowari.js?v=be21cb8';
 
 export class Aoi extends Model {
   // ── 決まりと、計算で分かっている数 ──

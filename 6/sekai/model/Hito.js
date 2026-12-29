@@ -1,5 +1,5 @@
-import { Model } from './Model.js';
-import { exp, max, smoothstep, yama } from '../js/kotowari.js';
+import { Model } from './Model.js?v=be21cb8';
+import { exp, max, smoothstep, yama } from '../js/kotowari.js?v=be21cb8';
 
 export class Hito extends Model {
   // ── 研究で分かっている数 ──

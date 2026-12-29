@@ -5,8 +5,8 @@ let W=innerWidth,H=innerHeight,SP=W<=840;
 /* 道のり：[段, その段の中の場所, 景色, 目の進み c, n と g は使わない, 明るさ e, 影の向き s, 影の強さ sa, ほか {y:目の高さ,bk:ぼけ,me:蜂の色}]。目はあまり寄らない（寄りすぎると面が裂ける） */
 const MI=()=>{const S=SP,AK=S?.60:.60,L=S?3:1,T=S?7:3,r=(p,c,e=1,k)=>[p,c,e,S?3:1,S?.62:.5,k];return[
  ['towa',0,'sando',0,0,0,S?1.04:1.05,T,S?.42:.5],['towa',1,'sando',.05,0,0,1,T,.5],
- /* 文の一画面：字のまわりだけを暗くせず、画ぜんたいの明るさで読めるように */['sengen',0,'sando',.12,0,0,AK,3,.10,{bk:.35}],['kobitto',0,'sando',.17,0,0,AK,3,.10,{bk:.35}],
- /* 紹介の画面が全部を覆っているあいだに、つぎの景色へ */['kobitto',1,'omiya',-.02,0,0,.96,L,.2],
+ /* 文の一画面：字のまわりだけを暗くせず、画ぜんたいの明るさで読めるように */['sengen',0,'sando',0,0,0,AK,3,.10,{bk:.35}],
+ /* こびっとの紹介：うしろは、元の参道のまま（触れると、その子の世界が上に広がる）。置き方は sekai/ とそろえてあるので、目は進めない（c は 0） */['kobitto',0,'sando',0,0,0,1,T,.5],['kobitto',1,'sando',0,0,0,1,T,.5],
  /* 札の章：画のうしろの景色は、形の分かる明るさのまま。y＝字の所だけ落ち着かせる強さは jiba で */
  ['kaihatsu',0,'omiya',0,0,0,.96,L,.2],['kaihatsu',.40,'omiya',.04,0,0,.96,L,.2],['kaihatsu',.72,'omiya',.07,0,0,.96,L,.2,{v:1}],['kaihatsu',1,'omiya',.09,0,0,.96,L,.2,{v:1}],
  ['sakuhin',0,'kaikyo',.02,0,0,1,L,.2],['sakuhin',1,'kaikyo',.12,0,0,1,L,.2],
@@ -64,9 +64,9 @@ let hk=0,sumi=null;/* 大きさを変えるのは描く前に（描いた後だ�
 const kh=M.KB&&menu.hidden&&hito(L);if(kh&&kh.length)M.kobito(L[0].p,{...L[0],x:hx},kh);
  {const h=obi.height/dp,/* 紹介の画面の上では、すっと引く */ng=my>H*.04&&menu.hidden?Math.max(cl(skT/H*4,0,1),cl((.92-skB/H)*4.5,0,1)):0;if(ng!==obiO){obiO=ng;obi.style.opacity=ng.toFixed(3)}if(ng>0)obx.drawImage(cv,0,0,cv.width,obi.height,0,0,obi.width,obi.height);void h}
  if(n-t0>4000&&dt<50){oso=oso*.96+dt*.04;if(oso>21&&n-osoi>1500&&M.sitsu>.66&&ura<2){if(maeo&&oso>maeo*.93)ura++;maeo=oso;/* 細かさを下げても速くならない時は、もとへ戻す */M.sitsu=ura>1?1:M.sitsu*.84;osoi=n;oso=16;hk=1}else if(oso<17.6&&oso>0&&M.sitsu<1&&n-osoi>9000&&modo<2){modo++;M.sitsu=Math.min(1,M.sitsu*1.19);osoi=n;hk=1}}};
-/* 紹介の画面（一画面ぶん。中身は sekai/ の部品）：境は、送っているあいだだけ、光がにじむように。全部を覆っているあいだは、こちらの景色を描かない（二つ同時に描かない） */
+/* 紹介の画面（一画面ぶん。中身は sekai/ の部品）：境は、送っているあいだだけ、光がにじむように。触れる前は、こちらの参道がうしろに見えている。その子の世界が全部を覆ったら、こちらの景色は描かない（二つ同時に描かない） */
 const skE=$('#shokai');let skT=1e5,skB=1e5,skM='',skY=null,skO=0,skS=false;const shokai=()=>{const r=skE.getBoundingClientRect(),h=innerHeight,z=h*.24,a=Math.round(cl(r.top,0,z)),b=Math.round(cl(h-r.bottom,0,z)),q=r.bottom<=0||r.top>=h?'':a+' '+b;skT=r.top;skB=r.bottom;if(q!==skM){skM=q;const g=a||b?`linear-gradient(transparent,#000 ${a}px,#000 calc(100% - ${b}px),transparent)`:'none';skE.style.webkitMaskImage=g;skE.style.maskImage=g}
- const y=r.bottom<=-h*.1||r.top>=h*1.1;if(skO>1&&y!==skY){skY=y;SEKAI.yasumi=y}if(!skO&&window.SEKAI?.oku&&(r.top<h*1.6||performance.now()-t0>1800)){skO=1;SEKAI.oku(skE,{hajime:'bun',zukan:skE.dataset.zukan}).then(()=>{skO=2;skE.classList.add('dekita')}).catch(e=>console.warn('紹介の画面が開けない',e))}/* 明るい世界（ブンと人の目のほか）の上では、右の目盛りを墨に */skS=r.top<h*.4&&r.bottom>h*.6&&skE.firstElementChild?.nextElementSibling?.dataset.dai==='sumi'&&window.SEKAI?.ima!=='bun';const oou=M&&!a&&!b&&r.top<=0&&r.bottom>=h;if(oou&&hiM!==skS){hiM=skS;R.classList.toggle('hi-mo',skS)}if(oou&&obiO){obiO=0;obi.style.opacity=0}return!oou};
+ const y=r.bottom<=-h*.1||r.top>=h*1.1;if(skO>1&&y!==skY){skY=y;SEKAI.yasumi=y}if(!skO&&window.SEKAI?.oku&&(r.top<h*1.6||performance.now()-t0>1800)){skO=1;SEKAI.oku(skE,{hajime:'bun',zukan:skE.dataset.zukan,takasa:()=>H}).then(()=>{skO=2;skE.classList.add('dekita')}).catch(e=>console.warn('紹介の画面が開けない',e))}/* 明るい世界（ブンと人の目のほか）の上では、右の目盛りを墨に */skS=r.top<h*.4&&r.bottom>h*.6&&skE.firstElementChild?.nextElementSibling?.dataset.dai==='sumi'&&window.SEKAI?.ima!=='bun';const oou=M&&!a&&!b&&r.top<=0&&r.bottom>=h&&window.SEKAI?.ooi;if(oou&&hiM!==skS){hiM=skS;R.classList.toggle('hi-mo',skS)}if(oou&&obiO){obiO=0;obi.style.opacity=0}return!oou};
 /* 冒頭の題 */
 /* 内部モデル（別の部品）とのつなぎ：冒頭のこびっとに触れると、紹介の画面へ進み、その子が出る（window.SEKAI.enter(名)） */
 const NAE={ブン:'bun',ナエ:'nae',コウ:'kou',メガネ:'megane',ケロ:'kero',ミミ:'mimi',トキ:'toki',碧:'aoi',クン:'kun',フウ:'fuu',キノコ:'kinoko',アカリ:'akari',ゆー:'yuu',アメ:'ame',ノコ:'noko'};

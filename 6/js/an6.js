@@ -1,5 +1,5 @@
 /* © mitsulab. 案6：縦の動きを、街の奥への歩みに変える */
-import{Machi,RM}from'./machi.js?v=f38a077';
+import{Machi,RM}from'./machi.js?v=45804b8';
 const R=document.documentElement,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,t)=>a+(b-a)*t;
 let W=innerWidth,H=innerHeight,SP=W<=840;
 /* 道のり：[段, その段の中の場所, 景色, 目の進み c, n と g は使わない, 明るさ e, 影の向き s, 影の強さ sa, ほか {y:目の高さ,bk:ぼけ,me:蜂の色}]。目はあまり寄らない（寄りすぎると面が裂ける） */
@@ -8,7 +8,7 @@ const MI=()=>{const S=SP,AK=S?.60:.60,L=S?3:1,T=S?7:3,r=(p,c,e=1,k)=>[p,c,e,S?3:
  /* 文の一画面：字のまわりだけを暗くせず、画ぜんたいの明るさで読めるように */['sengen',0,'sando',0,0,0,AK,3,.10,{bk:.35}],
  /* こびっとの紹介：うしろは、元の参道のまま（触れると、その子の世界が上に広がる）。置き方は sekai/ とそろえてあるので、目は進めない（c は 0） */['kobitto',0,'sando',0,0,0,1,T,.5],['kobitto',1,'sando',0,0,0,1,T,.5],
  /* 札の章：画のうしろの景色は、形の分かる明るさのまま。y＝字の所だけ落ち着かせる強さは jiba で */
- ['kaihatsu',0,'omiya',0,0,0,.96,L,.2],['kaihatsu',.40,'omiya',.04,0,0,.96,L,.2],['kaihatsu',.72,'omiya',.07,0,0,.96,L,.2,{v:1}],['kaihatsu',1,'omiya',.09,0,0,.96,L,.2,{v:1}],
+ ['kaihatsu',0,'omiya',0,0,0,.96,L,.2],['kaihatsu',.40,'omiya',.04,0,0,.96,L,.2],['kaihatsu',.72,'omiya',.07,0,0,.96,L,.2],['kaihatsu',1,'omiya',.09,0,0,.96,L,.2],
  ['sakuhin',0,'kaikyo',.02,0,0,1,L,.2],['sakuhin',1,'kaikyo',.12,0,0,1,L,.2],
  ['shippitsu',0,'umiasa',.02,0,0,1.02,L,.2],['shippitsu',1,'umiasa',.12,0,0,1.02,L,.2],
  ['kenkyu',0,'kiri',.02,0,0,1.04,L,0,{hk:1}],['kenkyu',1,'kiri',.09,0,0,1.04,L,0,{hk:1}],
@@ -40,7 +40,7 @@ const ld=$$('#towa .ba>*').filter(e=>!e.matches('h1')&&!e.querySelector('h1'));l
 /* 字の場所を、粒に知らせる */
 const NA=$$('.naga');const jiba=()=>{const X=M.tx,S=M.ts,Y=M.ty;let i=0;S.fill(0);Y.fill(0);const put=(l,t,r,b,s,y=s)=>{if(i<6&&s>.01&&b>0&&t<H){X.set([l,t,r,b],i*4);Y[i]=y;S[i++]=s}};
  put(-99,-90,W+99,SP?8:16,.6,.85);/* 上の帯 */if(moh)put(W-190,H*.2,W+99,H*.8,.8,.95);else if(!SP&&cur>=0){const r=$('span',mo[cur]).getBoundingClientRect();if(r.width)put(r.left-2,r.top-6,r.right+2,r.bottom+6,.7,.40)}
- for(const e of NA){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H){const h=window.HAIKEI?.tsuyo||0;/* その子の世界が出ている間は、暗くするのを字のまわりだけにして、世界を明るく見せる */put(-99,r.top+H*.10,W+99,r.bottom-H*.14,1,(SP?.80:.62)*(1-h*.72));if(h>.01)for(const q of e.querySelectorAll(':scope>h2,:scope>p,:scope>header>*,.atama>*')){const b=q.getBoundingClientRect();if(b.width&&b.bottom>0&&b.top<H)put(b.left-6,b.top-6,b.right+6,b.bottom+6,h,h*.9)}}}
+ for(const e of NA){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H){const h=window.HAIKEI?.tsuyo||0;/* その子の世界が出ている間は、暗くするのを字のまわりだけにして、世界を明るく見せる */put(-99,r.top+H*.10,W+99,r.bottom-H*.14,1,(SP?.80:.62)*(1-h*.72));const k=window.HAIKEI?.moji||0;if(k>.01)for(const q of[...document.querySelectorAll('.hkt'),...e.querySelectorAll(':scope>h2,:scope>p,:scope>header>*,.atama>*')]){const b=q.getBoundingClientRect();if(b.width&&b.bottom>0&&b.top<H)put(b.left-6,b.top-6,b.right+6,b.bottom+6,k,k*.9)}}}
  for(const k of KM)if(k.on)for(const e of k.tx){const r=e.getBoundingClientRect();if(r.width)put(r.left-8,r.top-4,r.right+8,r.bottom+4,k.o*(e.o??1),k.o*(e.o??1)*(k.id==='contact'?.74:1))}};
 /* 動画：画面に入る直前に読み、出たら止める */
 const doga=(m,on)=>{const v=$('video',m);if(!v)return;if(on&&!RM){if(!v.src){v.src=SP&&v.dataset.vs||v.dataset.v;v.addEventListener('playing',()=>m.classList.add('on'),{once:true})}if(v.paused&&!v._p){v._p=1;v.play().catch(()=>{}).finally(()=>v._p=0)}}else if(!v.paused)v.pause()};

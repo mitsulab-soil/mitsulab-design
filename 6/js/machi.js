@@ -4,6 +4,7 @@ const V=`#version 300 es
 precision highp float;precision highp sampler2D;
 uniform sampler2D uC,uD,uM;uniform vec2 uS,uGr;uniform vec4 uF;/* PH, 地平のy, 地平(0..1), 縦横比 */uniform vec3 uK;/* 目の場所 */
 uniform float uT,uDp;uniform vec4 uTx[6];uniform float uTs[6];/* 読む字の場所と強さ */uniform float uTy[6];/* 字の後ろを暗くする強さ */uniform float uKa;/* かわいた地面 */uniform float uWi,uWb,uIs,uHk;/* 場所の替わり（前の景色, つぎの景色）, 一色へ, 白い紙のような明るさへ */uniform float uBk,uOb;/* 面のぼけ, 上の帯の高さ */uniform sampler2D uHa,uKo,uMe;/* 同じ構図の、蜂・声の画と、影・木の面 */uniform vec3 uSo;/* 届いているか */uniform vec3 uFu;/* 声を出した所と、たった秒 */uniform float uHi;/* 空の明るい向き */uniform vec4 uIt[9],uKg[9];/* 影を落としている木 x と強さ、影の点と木の根もと */uniform float uRm;uniform float uVa,uVb,uWv;/* いまの見え方, つぎの見え方（0 写実 1 蜂 2 こだま 3 数）, 波の進み（0より下＝波なし） */
+uniform sampler2D uS1,uS2;uniform vec4 uOr;uniform vec2 uIro;/* 焼き紙（その子の世界）と、触れた所 x,y,使うか、重ね方 */vec3 kami(float m,vec2 u,float l){return m<5.5?textureLod(uS1,u,l).rgb:textureLod(uS2,u,l).rgb;}
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec3 h3(vec2 p){return vec3(h1(p+3.1),h1(p+17.7),h1(p+41.3));}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
@@ -31,7 +32,22 @@ vec3 kaeri(vec2 u,vec4 e,float z,float l){float d=dn(z);vec3 k=textureLod(uKo,u,
 /* つながり：景色を静かに落とし、影と、その影を落としている木だけが、写実のまま明るむ */
 vec3 tsuna(vec2 u,vec3 c,float l){float L=dot(c,vec3(.3,.6,.1));vec3 o=c*.46+L*vec3(.080,.082,.086);if(uSo.z<.5)return o;vec3 m=textureLod(uMe,u,l).rgb;float g=0.,h=0.;for(int i=0;i<9;i++){if(uIt[i].w<=0.)continue;float x=(u.x-uIt[i].x)*uF.w;g+=uIt[i].w*exp(-x*x*uIt[i].y);vec2 K=vec2(uF.w,1.),a=uKg[i].xy*K,b=uKg[i].zw*K-a,p=u*K-a;float t=clamp(dot(p,b)/max(dot(b,b),1e-5),-.25,1.),r=mix(.075,.030,clamp(t,0.,1.));p-=b*t;h+=uIt[i].w*exp(-dot(p,p)/(r*r));}h=clamp(h,0.,1.)*step(uF.z,u.y)*(1.-m.g);
  return mix(o,c*(1.14+.30*h),max(m.g*clamp(g,0.,1.),h*mix(.80,1.,m.r)));}
-vec3 mi(float m,vec2 u,vec4 e,float z,vec3 c,float l){if(m<.5)return c;
+float iromi(vec3 p){float a=max(p.r,max(p.g,p.b));return(a-min(p.r,min(p.g,p.b)))/max(a,.02);}
+/* その子の世界の重ね方。写真の明るい・暗いは残し、受けとる所にだけ色を出す。k：0 ブン（色ごと）1 コウ 2 クン 3 碧 4 ミミ */
+vec3 nuru(float m,vec2 u,float l,vec3 c){float k=m<5.5?uIro.x:uIro.y;vec3 p=kami(m,u,l);if(k<.5)return p;
+ const vec3 W=vec3(.3,.59,.11);p=max(p,vec3(.01));float L=dot(c,W),P=dot(p,W),a=max(p.r,max(p.g,p.b)),ch=iromi(p),fu=abs(P-dot(kami(m,u,l+3.),W));vec3 h=p/P;
+ /* コウ：声の返る面だけ、近い所は赤い土、遠い所は青。ふちは強く返る。近い地面の色の境は、ぼかす */
+ if(k<1.5){vec3 q=kami(m,u,l+5.);float w=mix(smoothstep(.09,.30,ch),smoothstep(.10,.34,iromi(q))*.8,smoothstep(-.02,.08,q.r-q.b));vec3 b=mix(c,vec3(L)*vec3(.93,.98,1.07),.82)*.86;return b*mix(vec3(1.),h*1.32,w)+h*w*(fu*.8+.03*P);}
+ /* クン：地面の匂いの筋だけ */
+ if(k<2.5){float w=smoothstep(.045,.20,iromi(kami(m,u,l+1.)));vec3 b=mix(c,vec3(L)*vec3(1.02,1.,.96),.5),n=p/a;return b*mix(vec3(1.),n*n*sqrt(n)*1.03,w);}
+ /* 碧：木と、その影が、おなじ色。日なたの幹はうすく、影と輪郭は濃く。あいだに、明るさのおなじ所をつなぐ数の線。ミミ：たどる一本だけ */
+ if(k<3.5){float g=2.6+l,y=dot(textureLod(uC,u,g).rgb,W),q=y*16.,v=abs(dot(textureLod(uC,u+vec2(1./1500.,0.),g).rgb,W)*16.-q)+abs(dot(textureLod(uC,u+vec2(0.,1./900.),g).rgb,W)*16.-q),n=(1.-smoothstep(.6,1.5,abs(fract(q)-.5)/max(v,1e-3)))*smoothstep(.02,.06,v),w=smoothstep(.05,.13,ch);
+  vec3 j=pow(h,vec3(2.2));j=min(j/dot(j,W),vec3(2.4));vec3 b=mix(c,vec3(L)*vec3(.98,1.,1.02),.70)*.94;return b*mix(vec3(1.),j*1.12,w*mix(.72,.34,smoothstep(.18,.35,y)))+j*w*(min(fu,.13)*1.5+.016+.047*n);}
+ float w=smoothstep(.09,.30,ch);vec3 r=mix(c,vec3(L)*vec3(.98,1.,1.02),.70)*.94;r=r*mix(vec3(1.),h*1.3,w)+h*w*(fu*.6+.02);
+ return r;}
+/* 触れた子の足もとから、近い物が先、遠い物と空があと。境は、光がにじむように広い */
+float hiro(vec2 s,float d){return smoothstep(0.,.34,mix(-.02,1.30,uWv)-(length((s-uOr.xy)*vec2(1.,1.12))/length(uS)*.60+d*.28+(ns(s/uS.y*3.6)-.5)*.07));}
+vec3 mi(float m,vec2 u,vec4 e,float z,vec3 c,float l){if(m>4.5)return nuru(m,u,l*.38,c);/* 形が分かるように、字の後ろのぼけは浅く */if(m<.5)return c;
  if(m<1.5){if(uSo.x<.5)return hachi(c,e.r,u);vec3 k=textureLod(uHa,u,l).rgb;float so=uSo.z>.5?textureLod(uMe,u,l).b:0.;return k*(1.+so*uHi*(-.34+1.05*smoothstep(.30,1.,u.x)));}
  if(m<2.5)return uSo.y<.5?koe(u,e,z):kaeri(u,e,z,l);if(m<3.5)return tsuna(u,c,l);return c;}
 /* 場所の替わり目：足もとから上へ、広くやわらかい境。章の境といっしょに動くので、字はいつも、その章の景色の上にある */
@@ -54,17 +70,17 @@ vec3 shi(vec3 c,vec2 s){vec2 q=s/uS;float a=0.;int k=int(uE.y+.5);
  if(k==1)a=smoothstep(.72,.05,q.x);else if(k==2)a=smoothstep(.28,.95,q.x);else if(k==3)a=smoothstep(.38,.92,q.y);else if(k==4)a=smoothstep(.62,.08,q.y);
  else if(k==5)a=1.-smoothstep(.10,.62,length((q-.5)*vec2(1.,.9)));else if(k==6)a=1.;else if(k==7)a=max(smoothstep(.42,.86,q.y),.55*smoothstep(.4,.05,q.y));
  if(uIs>.002){vec3 W=vec3(.3,.6,.1),av=textureLod(uC,mix(vec2(.5),q,.6),8.).rgb;c=mix(c,av*mix(1.,clamp(dot(c,W)/max(dot(av,W),.03),.4,1.8),.16),uIs*.93);}
- c=mix(c,uB,uE.w);vec3 r=c*uE.x*(1.-uE.z*a)*(1.-.58*yom(s));return uHk<.01?r:mix(r,mix(c*uE.x,vec3(.965,.957,.94),.30+.44*yom(s)),uHk);}`;
+ c=mix(c,uB,uE.w);vec3 r=c*uE.x*(1.-uE.z*a)*(1.-.58*yom(s)*(1.-min(1.,uHk*2.)));return uHk<.01?r:mix(r,mix(c*uE.x,vec3(.965,.957,.94),.30+.44*yom(s)),uHk);}`;
 const VM=V+`layout(location=0)in vec2 a;out vec3 va;void main(){vec4 d=textureLod(uD,a,0.);float z=zz(d.r);vec3 p=wo(a,z);vec2 s=sc(p);
  float Z=p.z;va=vec3(a,1.)*Z;gl_Position=vec4((s.x/uS.x*2.-1.)*Z,(1.-s.y/uS.y*2.)*Z,(Z*1.0007-.06),Z);if(Z<.03)gl_Position=vec4(0.,0.,-Z-1.,Z);}`;
 /* うしろの、ぼけた空気 */
 const KU=`vec3 kuki(vec2 s){vec2 u=vec2(.5+(s.x-uS.x*.5)/uF.x/uF.w,uF.z+(s.y-uF.y)/uF.x);u=clamp(u,vec2(.03),vec2(.97));
  vec3 g_=vec3(-1.);{float de=(s.y-uF.y)/uF.x;if(de>.001&&uKa<.5){float Z=(1.-uF.z-uK.y)/de,w=Z+uK.z;if(w<1.03){float m=2.-w,X=(s.x-uS.x*.5)/uF.x*Z+uK.x;vec2 k=vec2(.5+X/(uF.w*m),uF.z+(1.-uF.z)/m);k.x=abs(k.x);k.x=1.-abs(1.-k.x);g_=textureLod(uC,k,1.2).rgb*.62;}}}
- vec3 c=textureLod(uC,u,5.).rgb*.42+textureLod(uC,u,6.).rgb*.34+textureLod(uC,mix(u,vec2(.5,uF.z),.35),6.).rgb*.24;c*=.87;if(g_.x>=0.)c=g_;{float x=uWv<0.?0.:smoothstep(.1,.9,uWv+(u.y-.5)*.3);float r=u.y<uF.z?.05:.5;vec3 h_=uSo.x>.5?textureLod(uHa,u,4.).rgb:hachi(c,r,u);vec3 A=uVa<.5||uVa>3.5?c:uVa<1.5?h_:uVa<2.5?vec3(.02,.02,.026):c*.5,B=uVb<.5||uVb>3.5?c:uVb<1.5?h_:uVb<2.5?vec3(.02,.02,.026):c*.5;c=mix(A,B,x);}return shi(c,s);}
+ vec3 c=textureLod(uC,u,5.).rgb*.42+textureLod(uC,u,6.).rgb*.34+textureLod(uC,mix(u,vec2(.5,uF.z),.35),6.).rgb*.24;c*=.87;if(g_.x>=0.)c=g_;{float x=uWv<0.?0.:uOr.w>.5?hiro(s,u.y<uF.z?1.:.4):smoothstep(.1,.9,uWv+(u.y-.5)*.3);float r=u.y<uF.z?.05:.5;vec3 h_=uSo.x>.5?textureLod(uHa,u,4.).rgb:hachi(c,r,u);vec3 A=uVa>4.5?nuru(uVa,u,4.,c):uVa<.5||uVa>3.5?c:uVa<1.5?h_:uVa<2.5?vec3(.02,.02,.026):c*.5,B=uVb>4.5?nuru(uVb,u,4.,c):uVb<.5||uVb>3.5?c:uVb<1.5?h_:uVb<2.5?vec3(.02,.02,.026):c*.5;c=mix(A,B,x);}return shi(c,s);}
 `;
 const FM=V+FC+KU+`uniform float uPz;in vec3 va;out vec4 o;void main(){if(uPz>.5){o=vec4(0.);return;}vec2 v=va.xy/va.z;/* 画は、紙の上のまっすぐな目盛りで読む（奥行きの段で、ふちがぎざつかない） */vec2 s=vec2(gl_FragCoord.x,uS.y*uDp-gl_FragCoord.y)/uDp;vec4 e=textureLod(uD,v,0.);float z=zz(e.r);
  float al=1.,w=0.;if(uWi>-1.){al=1.-tsugi(s,uWi);w=4.*al*(1.-al);}else if(uWb>-1.){float t=tsugi(s,uWb);w=4.*t*(1.-t);}if(uRm>.5)w=0.;
- float t=0.;if(uWv>=0.)t=uRm>.5?uWv:smoothstep(-.02,.20,mae_()-nami(v,textureLod(uD,v,4.)));float q=uRm>.5?0.:4.*t*(1.-t);
+ float t=0.;if(uWv>=0.)t=uRm>.5?uWv:uOr.w>.5?hiro(s,dn(zz(textureLod(uD,v,4.5).r))):smoothstep(-.02,.20,mae_()-nami(v,textureLod(uD,v,4.)));float q=uRm>.5?0.:4.*t*(1.-t);
  float bk=uBk+1.6*yom(s)*(1.-e.g)+3.2*w+1.1*q;vec3 c=iro(v,e,z,bk),co=t<.001?mi(uVa,v,e,z,c,bk):t>.999?mi(uVb,v,e,z,c,bk):mix(mi(uVa,v,e,z,c,bk),mi(uVb,v,e,z,c,bk),t);
  co=co*(1.+.10*q+.10*w)+vec3(1.,.86,.68)*.045*q;vec3 r=shi(co,s);o=vec4(r,al);}`;
 const VQ=`#version 300 es
@@ -91,7 +107,7 @@ export class Machi{
   const nul=gl.createVertexArray();this.nul=nul;gl.bindTexture(gl.TEXTURE_2D,this.kuro=gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
   this.tx=new Float32Array(24);this.ts=new Float32Array(6);this.ty=new Float32Array(6);this.dp=1;this.sitsu=1}
  owari(){const gl=this.gl;for(const k in this.q){const q=this.q[k];if(!gl.getProgramParameter(q.p,gl.LINK_STATUS)){throw new Error(k+': '+gl.getShaderInfoLog(q.a[0])+gl.getShaderInfoLog(q.b[0])+gl.getProgramInfoLog(q.p))}
-   q.u={};const n=gl.getProgramParameter(q.p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const u=gl.getActiveUniform(q.p,i).name;q.u[u]=gl.getUniformLocation(q.p,u)}gl.useProgram(q.p);if(q.u.uC)gl.uniform1i(q.u.uC,0);if(q.u.uD)gl.uniform1i(q.u.uD,1);if(q.u.uM)gl.uniform1i(q.u.uM,2);['uHa','uKo','uMe'].forEach((n,i)=>q.u[n]&&gl.uniform1i(q.u[n],3+i))}}
+   q.u={};const n=gl.getProgramParameter(q.p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const u=gl.getActiveUniform(q.p,i).name;q.u[u]=gl.getUniformLocation(q.p,u)}gl.useProgram(q.p);if(q.u.uC)gl.uniform1i(q.u.uC,0);if(q.u.uD)gl.uniform1i(q.u.uD,1);if(q.u.uM)gl.uniform1i(q.u.uM,2);['uHa','uKo','uMe','uS1','uS2'].forEach((n,i)=>q.u[n]&&gl.uniform1i(q.u[n],3+i))}}
  tex(im,o={}){const gl=this.gl,t=o.t||gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
   if(!o.t){if(o.mip)gl.generateMipmap(gl.TEXTURE_2D);const f=o.near?gl.NEAREST:gl.LINEAR;for(const[a,v]of[[gl.TEXTURE_MIN_FILTER,o.mip?gl.LINEAR_MIPMAP_LINEAR:f],[gl.TEXTURE_MAG_FILTER,f],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,v)}return t}
  async yomu(n,sp,HO){const k=n+(sp?'_sp':'_pc');if(this.pl[n])return this.pl[n].machi;const q=this.pl[n]={ok:0,HO,ka:OKU[n]?1:0},ko=(OKU[n]||n)+(sp?'_sp':'_pc');
@@ -106,7 +122,7 @@ export class Machi{
  oki(W,H,dp){this.W=W;this.H=H;this.dp=dp;const w=Math.round(W*dp),h=Math.round(H*dp);if(this.cv.width!==w||this.cv.height!==h){this.cv.width=w;this.cv.height=h}}
  waku(q,o){const{W,H}=this,as=q.as,PH=Math.max(H,W/as)*(o.zm||1.05);let hy=(o.hy??q.HO)*H;hy=Math.min(hy,q.HO*PH);hy=Math.max(hy,H-(1-q.HO)*PH);return[PH,hy,q.HO,as]}
  soroe(k,q,F,o){const gl=this.gl,p=this.q[k],u=p.u,{W,H}=this;gl.useProgram(p.p);const f=(n,...v)=>u[n]&&gl['uniform'+v.length+'f'](u[n],...v);
-  f('uS',W,H);f('uGr',...q.gr);f('uF',...F);f('uK',o.x||0,o.y||0,o.c||0);f('uT',this.t);f('uDp',this.dp);f('uE',o.e??1,o.s||0,o.sa??.6,o.ha||0);f('uB',...(o.b||[.5,.42,.42]));f('uVa',o.va||0);f('uVb',o.vb||0);f('uWv',o.wv??-1);f('uWi',o.wi??-9);f('uWb',o.wb??-9);f('uIs',o.is||0);f('uHk',o.hk||0);f('uRm',RM?1:0);f('uHi',o.hi||0);f('uFu',...(this.fu||[0,0,-1]));if(u['uIt[0]'])gl.uniform4fv(u['uIt[0]'],this.it||(this.it=new Float32Array(36)));if(u['uKg[0]'])gl.uniform4fv(u['uKg[0]'],this.kg||(this.kg=new Float32Array(36)));if(u.uSo){const s=q.so||{};f('uSo',s.hachi?1:0,s.koe?1:0,s.men?1:0);[s.hachi,s.koe,s.men].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE3+i);gl.bindTexture(gl.TEXTURE_2D,t||this.kuro)})}f('uKa',q.ka||0);f('uBk',o.bk||0);f('uOb',this.ob||80);if(u['uTy[0]'])gl.uniform1fv(u['uTy[0]'],this.ty);if(u['uTx[0]']){gl.uniform4fv(u['uTx[0]'],this.tx);gl.uniform1fv(u['uTs[0]'],this.ts)}
+  f('uS',W,H);f('uGr',...q.gr);f('uF',...F);f('uK',o.x||0,o.y||0,o.c||0);f('uT',this.t);f('uDp',this.dp);f('uE',o.e??1,o.s||0,o.sa??.6,o.ha||0);f('uB',...(o.b||[.5,.42,.42]));f('uVa',o.va||0);f('uVb',o.vb||0);f('uWv',o.wv??-1);f('uWi',o.wi??-9);f('uWb',o.wb??-9);f('uIs',o.is||0);f('uHk',o.hk||0);f('uRm',RM?1:0);f('uHi',o.hi||0);f('uFu',...(this.fu||[0,0,-1]));if(u['uIt[0]'])gl.uniform4fv(u['uIt[0]'],this.it||(this.it=new Float32Array(36)));if(u['uKg[0]'])gl.uniform4fv(u['uKg[0]'],this.kg||(this.kg=new Float32Array(36)));if(u.uSo){const s=q.so||{};f('uSo',s.hachi?1:0,s.koe?1:0,s.men?1:0);[s.hachi,s.koe,s.men].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE3+i);gl.bindTexture(gl.TEXTURE_2D,t||this.kuro)})}f('uKa',q.ka||0);f('uOr',...(o.or||[0,0,0,0]));f('uIro',...(this.iro||[0,0]));if(u.uS1||u.uS2)for(let i=0;i<2;i++){gl.activeTexture(gl.TEXTURE6+i);gl.bindTexture(gl.TEXTURE_2D,this.kami?.[i]||this.kuro)}f('uBk',o.bk||0);f('uOb',this.ob||80);if(u['uTy[0]'])gl.uniform1fv(u['uTy[0]'],this.ty);if(u['uTx[0]']){gl.uniform4fv(u['uTx[0]'],this.tx);gl.uniform1fv(u['uTs[0]'],this.ts)}
   if(q.c){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,q.m);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,q.d);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,q.c)}return p}
  hajime(){this.ta=[];const gl=this.gl;gl.viewport(0,0,this.cv.width,this.cv.height);gl.clearColor(.13,.13,.16,1);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
  /* 景色を一枚。ushiro＝うしろの空気も描く */

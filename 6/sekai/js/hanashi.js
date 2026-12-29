@@ -36,7 +36,9 @@ export class Hanashi {
   ima() { const w = SEKAI.yomitoru(SEKAI.fu); w.mae = this.mae; return w; }
   /* 同じ言い方は、つづけて使わない。いちばん前に使った物から */
   erabu(k, L, t) { let i = 0, b = 1e9; L.forEach((f, j) => { const x = this.tk.get(k + j) || 0; if (x < b) { b = x; i = j; } }); this.tk.set(k + i, ++this.ks); return L[i](this.v, t); }
-  gyo(na, t, c) { const p = el('p', c); p.append(el('b', '', na), el('span', '', t)); this.log.append(p); while (this.log.children.length > 40) this.log.firstChild.remove(); this.log.scrollTop = this.log.scrollHeight; }
+  gyo(na, t, c) { const p = el('p', c); p.append(el('b', '', na), el('span', '', t)); this.log.append(p); while (this.log.children.length > 40) this.log.firstChild.remove(); this.naka ? this.soroeru() : this.log.scrollTop = this.log.scrollHeight; }
+  /* いま入る分だけを、話の切れ目から見せる（行の途中で切れないように） */
+  soroeru() { const L = [...this.log.children], g = this.log, q = getComputedStyle(g); if (g.hidden) return; g.style.flex = g.style.marginBottom = ''; if (this.sp) { const l = parseFloat(q.lineHeight), n = Math.max(1, Math.floor((g.clientHeight + 1) / l)); g.style.flex = `0 0 ${n * l}px`; g.style.marginBottom = 'auto'; } const h = g.clientHeight - parseFloat(q.paddingTop) - parseFloat(q.paddingBottom), z = L.at(-1); if (!z || !h) return; for (const p of L) p.style.minHeight = ''; const so = p => p.offsetTop - L[0].offsetTop, e = so(z) + z.offsetHeight; let i = L.length - 1; while (i > 0 && e - so(L[i - 1]) <= h + 1) i--; z.style.minHeight = Math.max(0, h - so(z) + so(L[i])) + 'px'; g.scrollTop = so(L[i]); }
   iu(t) { this.gyo(SHU[this.n].na, t); }
   fureta() { if (!this.n || !this.k) return; clearTimeout(this.ot); this.mae = this.v; this.v = this.ima(); if (!(this.k.ashi && SEKAI.tdT && performance.now() - SEKAI.tdT < 300)) this.iu(this.bashoBun()); this.kakikae(); }
   /* 大きなその子に触れた時：ひとこと、話す */
@@ -44,7 +46,7 @@ export class Hanashi {
   /* クン：足あとを、一つずつたどりながら話す */
   ashi(n) { const L = this.k?.ashi?.[n]; if (!L) return; this.v = this.ima(); this.iu(this.erabu('ashi' + n, L)); this.kakikae(); }
   bashoBun() { const k = this.k, b = k.basho.map(b => [b.w(this.v) - (this.bk === b.k ? .35 : 0), b]).sort((a, b) => b[0] - a[0])[0][1], onaji = this.bk === b.k; this.bk = b.k; this.fk = (this.fk || 0) + 1; const t = this.erabu(b.k, b.b); return this.mae && (onaji || this.fk % 3 === 0) && k.kuraberu ? (k.kuraberu(this.v) || '') + t : t; }
-  toiire() { const L = this.k.toi; this.ti = (this.ti || 0) % L.length; this.toi.textContent = ''; for (let i = 0; i < 3; i++) { const j = (this.ti + i) % L.length, q = L[j], b = el('button', '', q[0]); b.type = 'button'; b.onclick = () => { this.ti = j + 1; this.gyo('あなた', q[0], 'hn-a'); this.kotaeru(q[1], q[0]); this.toiire(); }; this.toi.append(b); } this.toi.scrollLeft = 0; }
+  toiire() { const L = this.k.toi; this.ti = (this.ti || 0) % L.length; this.toi.textContent = ''; for (let i = 0; i < 3; i++) { const j = (this.ti + i) % L.length, q = L[j], b = el('button', '', q[0]); b.type = 'button'; b.onclick = () => { this.ti = j + 1; this.gyo('あなた', q[0], 'hn-a'); this.kotaeru(q[1], q[0]); this.toiire(); }; this.toi.append(b); } this.toi.scrollLeft = 0; if (this.naka) this.soroeru(); }
   kiku(t) { if (!this.k) return; this.gyo('あなた', t, 'hn-a'); const m = [...(this.k.kotoba || []), ...KOTOBA].find(([r, k]) => r.test(t) && (k[0] === '@' || this.k.kotae[k])); this.kotaeru(m ? m[1] : 'wakaranai', t.length > 14 ? t.slice(0, 14) + '…' : t); }
   kotaeru(k, t) { clearTimeout(this.ot); this.ot = setTimeout(() => { if (!this.n) return; if (k[0] === '@') { const p = this.sagasu(k.slice(1)); if (p) { this.mae = this.v; if (k !== '@花' && SEKAI.yoM > 1) SEKAI.chikazuku(false); SEKAI.fu = SEKAI.ba.koko(...p, k === '@花' ? 7 : 1); SEKAI.hikaru(); if (k !== '@花') SEKAI.sawari(SEKAI.fu); this.v = this.ima(); this.kakikae(); return this.iu(this.bashoBun()); } k = 'wakaranai'; } this.iu(this.erabu(k, this.k.kotae[k] || this.k.kotae.wakaranai, t)); }, 260); }
   /* 景色の中で、ことばの指す所をさがす */
@@ -59,7 +61,7 @@ export class Hanashi {
     return r; }
 
   /* ── code ── 動いている class の字そのもの。朱の数は、いま触れた場所の値 */
-  code(on) { this.co.hidden = !on; for (const e of [this.log, this.toi, this.fo]) e.hidden = on; this.cb.textContent = on ? '話にもどる' : 'code'; this.cb.lang = on ? 'ja' : 'en'; this.cb.setAttribute('aria-expanded', on); this.r.classList.toggle('code', on); if (this.n) this.yoko(); if (on) this.kakikae(1); }
+  code(on) { this.co.hidden = !on; for (const e of [this.log, this.toi, this.fo]) e.hidden = on; this.cb.textContent = on ? '話にもどる' : 'code'; this.cb.lang = on ? 'ja' : 'en'; this.cb.setAttribute('aria-expanded', on); this.r.classList.toggle('code', on); if (this.n) this.yoko(); if (this.naka && !on) this.soroeru(); if (on) this.kakikae(1); }
   kakikae(hajime) { if (this.co.hidden) return; const s = SEKAI.S.find(s => s.n === this.n), src = s.R.src, tr = SEKAI.tadoru(), T = new Map, kz = Object.entries(s.R.kazu), y = this.co.scrollTop, gy = i => src.slice(0, i).split('\n').length - 1;
     const f = v => Array.isArray(v) ? v.map(f).join('  ') : typeof v === 'boolean' ? (v ? 'はい' : 'いいえ') : Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2); tr.L.forEach(l => T.set(gy(l.i), f(l.v)));
     this.co.textContent = ''; const a = el('p', 'hn-n'); a.append(el('b', '', NAMAE), el('span', '', '右の数は、いま触れた場所の値。下線の数は、替えられます。')); this.co.append(a); const pre = el('div', 'hn-p'); let p = 0;

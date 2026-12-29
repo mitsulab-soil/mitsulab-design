@@ -75,3 +75,4 @@ export const hajimeru = ba => {
   world = new Bun(ba);
   return world;
 };
+export const dai = 'sumi';   // 空が明るいので、字は墨

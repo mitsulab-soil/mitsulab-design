@@ -55,3 +55,4 @@ export const hajimeru = ba => {
   world = new Hito(ba);
   return world;
 };
+export const dai = 'shiro';   // 人の景色は、木立が暗いので、白い字

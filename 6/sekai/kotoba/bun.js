@@ -3,6 +3,7 @@
 import { bai } from './_.js';
 const sora = v => v.ba.空 > .5, tsuyoi = v => v.p.かたより > .45;
 export default {
+  hitokoto: '赤が沈み、空の紫外線が光りだす。',
   hajime: [
     v => '空が、いちばんにぎやか。紫外の光が、たくさん来てるよ。',
     v => 'ほら、空の色がひとつじゃない。あっちとこっちで、ちがうでしょ。',

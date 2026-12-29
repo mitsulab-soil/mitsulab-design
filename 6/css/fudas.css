@@ -19,8 +19,15 @@
 .fj .fs{display:block;margin-top:2px;font-size:14px;line-height:21px;letter-spacing:0;line-break:strict}
 .fj .fm{display:flex;gap:0 14px;font-size:14px}.fj .fm a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
 /* 本の表紙と研究の図形：切らずに、全部見せる */
-.fga.zen{background:var(--ji_) 50% 0/100% 100% no-repeat}.fga.zen img,.fga.zen video{inset:9px auto auto 33.1%;width:33.93%;height:auto;aspect-ratio:960/1536;object-fit:fill}
-/* 地の色の余白は、札の地と続く。題・形・種類の字は、全部見せる */.fga.moji img,.fga.moji video{top:-7px;left:29.45%;width:41.1%;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+/* 表紙は大きく。題と形が窓に入り、形の下は地の色だけに */.fga.zen{background:var(--ji_)}.fga.zen img,.fga.zen video{inset:var(--ky) auto auto calc(50% - var(--kw)/2);width:var(--kw);height:auto;aspect-ratio:960/1536;object-fit:fill;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#000 var(--km),#0000 calc(var(--km) + 2%));-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#000 var(--km),#0000 calc(var(--km) + 2%));mask-composite:intersect}
+/* 図鑑：一枚の枠の中で、九冊を左右に送る */
+.fsa{position:absolute;inset:0;visibility:hidden;transform:translateX(calc(var(--o,0)*100% + var(--dx,0px)))}.fsa.ima,.fsa.tonari{visibility:visible}.kyu.suberu .fsa{transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.fsv{position:absolute;inset:0 0 auto;height:165px;overflow:hidden}.fga .fsv video{inset:-18px auto auto calc(50% - 84px);width:168px;height:237px;object-fit:fill;-webkit-mask:linear-gradient(90deg,#0000,#000 11%,#000 89%,#0000);mask:linear-gradient(90deg,#0000,#000 11%,#000 89%,#0000)}.fsv.on video{opacity:1}
+.fd:has(.kyu) .fuda{touch-action:pan-y;transition:color .35s,text-shadow .35s;-webkit-user-drag:none}
+.fya{position:absolute;z-index:2;top:46px;width:44px;height:72px;padding:0;display:none;place-items:center;color:#f7f1e6}.fya.ugoku_{display:grid}.fya.hd{left:0}.fya.mg{right:0}
+.fya svg{overflow:visible;filter:drop-shadow(0 0 1px rgba(10,12,18,.9)) drop-shadow(0 1px 3px rgba(10,12,18,.7));transition:transform .25s cubic-bezier(.3,.7,.2,1)}.fya path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fya.hd:is(:hover,:focus-visible) svg{transform:translateX(-4px)}.fya.mg:is(:hover,:focus-visible) svg{transform:translateX(4px)}.fya.hd:active svg{transform:translateX(-8px)}.fya.mg:active svg{transform:translateX(8px)}.fya:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+.fyo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fga.zk{background:#bfb7a5}.fga.zk img{inset:-6px auto auto 14.6%;width:70.8%;height:auto;aspect-ratio:300/500;object-fit:fill}
 .fga{transition:filter .25s}a.fuda:hover .fga{filter:brightness(1.1)}a.fuda:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}a.fuda:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
 /* 現れ方：静かに浮かぶだけ */
@@ -43,7 +50,7 @@
 /* スマホは縦に並べる。横には送らない（2026-12-29 本人） */.sho{--ma:max(var(--yo),(100vw - 280px)/2)}@media(min-width:641px){.sho{--ma:calc((100vw - 572px)/2)}}.sho{--fw:min(280px,100vw - 40px)}.fudas,.fudas.go{max-width:572px;gap:20px 12px;padding:28px 0 0}.fd:has(.fko){margin-top:34px}.sho{padding-top:78px}.sho h2{font-size:16.4vw;line-height:1.1}.sho h2.nn{font-size:min(10.6vw,39.7px)}
 .sho>header{display:block!important;width:auto;margin:0!important;padding:0 var(--ma)}.sho>header .jo{margin-top:8px;font-size:15px;line-height:1.7}.sho>.osu{margin-top:26px}.sho>.yori,.sho>.hoka{width:auto;margin:26px var(--ma) 0}
 }
-@media(prefers-reduced-motion:reduce){.fd.mae_{opacity:1;transform:none}.fd.deta_,.fga,.fga video{transition:none}.fko.iru_ i{animation:none}}
+@media(prefers-reduced-motion:reduce){.fd.mae_{opacity:1;transform:none}.fd.deta_,.fga,.fga video,.kyu.suberu .fsa,.fya svg,.fd .fuda{transition:none}.fko.iru_ i{animation:none}}
 /* 落ち葉と影で字が読みにくい、ワークショップの三枚：板は敷かず、画の全体を落ち着かせて白い字に */
 .fuda:has(img[src*="fuda_t/ws_"]){color:#f7f1e6;text-shadow:0 0 1px rgba(10,12,18,1),0 0 2px rgba(10,12,18,1),0 1px 2px rgba(10,12,18,1),0 0 4px rgba(10,12,18,.9),0 0 7px rgba(10,12,18,.75)}
 .fuda:has(img[src*="fuda_t/ws_"]) .fga{filter:brightness(.7) contrast(.92)}

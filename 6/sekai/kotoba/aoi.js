@@ -1,6 +1,7 @@
 /* 碧のことば */
 const nushi = v => v.ba._.ts[0], mieru = v => nushi(v) > 15 && nushi(v) < 32, kage = v => v.m.影 > .5, tree = v => v.ba.木の番号 > 0;
 export default {
+  hitokoto: '影と枝。離れたものが、つながって見える。',
   hajime: [
     v => '木と、その木が落とした影を、おなじ色にしました。離れていても、ひと組です。',
     v => '影にふれてみてください。光をさかのぼって、枝をさがします。',

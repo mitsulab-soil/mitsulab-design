@@ -28,7 +28,7 @@ const hakaru=()=>{W=R.clientWidth;H=cv.clientHeight||innerHeight;SP=W<=840;const
  KM=[];for(const d of DA){if(d.e.id!=='towa')KM.push({e:$('.ba',d.e),a:d.t+d.h*.5,r:Math.max(d.h,H*.2),ho:.5+.22*H/Math.max(d.h,H*.2),hk:.16*H/Math.max(d.h,H*.2),i:0,n:1,id:d.e.id})}
  for(let i=0;i<DA.length-1;i++){const a=DA[i].e,b=DA[i+1].e;if(a.nextElementSibling!==b)continue;const X=DA[i+1].t-H*.34;for(const k of KM){if(k.id===a.id)k.hi=X;if(k.id===b.id&&k.i===0)k.lo=X}}/* 境：前の章の字が消えきってから、次を出す */
  for(const k of KM){const s=k.e.parentElement?.nextElementSibling;if(k.e.matches('.ba')&&s?.matches('.naga'))k.nx=s.offsetTop+(SP?0:24)}
- FU=$$('.sho .mado').map(e=>{const r=e.getBoundingClientRect();return{e,t:r.top+scrollY,h:r.height}});HE=$$('.naga h2>span').map(e=>{const r=e.parentElement.getBoundingClientRect();return{e,t:r.top+scrollY}});
+ FU=$$('.sho .mado').map(e=>{const r=e.getBoundingClientRect();return{e,t:r.top+scrollY,h:r.height}});
  for(const k of KM)k.tx=k.e.matches('.ba')?$$('header,h2,.tsugi,.jo',k.e).filter(e=>!e.parentElement.closest('header')||e.matches('.jo')&&k.id==='contact'):[k.e];
  /* 縦の短いスマホ（帯の出ている時をふくむ）：文を句ごとに折らず、続けて流して一画面に。開いた時の高さで決め、途中では変えない */R.classList.toggle('hiku',SP&&$('#kobitto').offsetHeight<790);
  NG=$$('.naga').map(e=>[e.offsetTop,e.offsetTop+e.offsetHeight]);if(M){dp=Math.min(devicePixelRatio||1,SP?2:1.5)*M.sitsu;{yk=SP?1:Math.max(1,W/1.6/H);const f={offsetTop:$('.fuku').offsetTop-75};zk=SP?cl(.56*W/Math.max(60,f.offsetTop-30-.52*H),1,2.2):1}M.ob=SP?68:92;M.oki(W,H,dp);obi.width=cv.width;obi.height=Math.round((SP?84:112)*dp)}};
@@ -36,8 +36,7 @@ const hakaru=()=>{W=R.clientWidth;H=cv.clientHeight||innerHeight;SP=W<=840;const
 const ld=$$('#towa .ba>*').filter(e=>!e.matches('h1')&&!e.querySelector('h1'));let ldo=1;const koma=()=>{{const o=1-ss(.02,.15,my/H);if(ldo!==o){ldo=o;ld.forEach(e=>{e.style.opacity=o;if(e.matches('.iri'))e.style.visibility=o<.05?'hidden':''})}}for(const k of KM){const u=(my-k.a)/k.r,ho=k.ho||.36,o=ss(ho+(k.hk||.13),ho,Math.abs(u))*(k.i===0&&k.n>1&&u<0?ss(-.75,-.35,u):1)*(k.nx?ss(H*.90,H*1.08,k.nx-my):1)*(k.hi?1-ss(k.hi-H*.25,k.hi,my):1)*(k.lo?ss(k.lo,k.lo+H*.25,my):1),on=o>.01;k.o=o;k.u=u;
   if(k.on!==on){k.on=on;k.e.style.visibility=on?'visible':'hidden';if(!on){k.e.style.opacity=0;k.q=''}}
   if(on){const s=RM||k.id==='contact'?1:1+cl(u,-2,2)*(u<0?.10:SP?0:.07);const q=o.toFixed(3)+s.toFixed(4);if(k.q!==q){k.q=q;k.e.style.opacity=o;k.e.style.transform=s===1?'none':`scale(${s})`;k.e.style.pointerEvents=o>.5?'auto':'none'}}}/* 札の画は、送りにあわせて、上から粒でひらく。ひらききったら、縁は静か */
- if(!RM&&M)for(const f of FU){const p=cl((y+H-f.t-Math.min(f.h,H)*.06)/(H*.32)),i=Math.floor(p*24);if(f.i!==i){f.i=i;f.e.classList.toggle('ake',i<24);if(i<24)f.e.style.setProperty('--k',i/23*100+'%')}}
- if(!RM)for(const h of HE){const p=ss(0,1,(y+H-h.t-H*.04)/(H*.36));if(h.p!==p){h.p=p;h.e.style.transform=p<1?`translateY(${((1-p)*.9).toFixed(3)}em)`:'';h.e.style.opacity=p}}};
+ if(!RM&&M)for(const f of FU){const p=cl((y+H-f.t-Math.min(f.h,H)*.06)/(H*.32)),i=Math.floor(p*24);if(f.i!==i){f.i=i;f.e.classList.toggle('ake',i<24);if(i<24)f.e.style.setProperty('--k',i/23*100+'%')}}};
 /* 字の場所を、粒に知らせる */
 const NA=$$('.naga');const jiba=()=>{const X=M.tx,S=M.ts,Y=M.ty;let i=0;S.fill(0);Y.fill(0);const put=(l,t,r,b,s,y=s)=>{if(i<6&&s>.01&&b>0&&t<H){X.set([l,t,r,b],i*4);Y[i]=y;S[i++]=s}};
  put(-99,-90,W+99,SP?8:16,.6,.85);/* 上の帯 */if(moh)put(W-190,H*.2,W+99,H*.8,.8,.95);else if(!SP&&cur>=0){const r=$('span',mo[cur]).getBoundingClientRect();if(r.width)put(r.left-2,r.top-6,r.right+2,r.bottom+6,.7,.40)}

@@ -179,7 +179,7 @@ body{font-size:16.5px}.jo{font-size:16px;line-height:1.75}.men{font-size:15px}fo
 /* ── 札 ── 全部の章で同じ作法：画は静かに切り、ひらく時だけ粒が動く。題は大きく細い明朝。章ごとに組みだけ替える */
 .sho{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(24px,2.6vw,48px);align-items:start;padding-top:clamp(108px,15vh,160px);padding-bottom:clamp(60px,9vh,110px)}
 .narabi{display:contents}.sho>header{display:block;margin:0;pointer-events:auto}.sho .fu{pointer-events:auto}
-.naga h2>span{display:inline-block;will-change:transform}.sho h2,.sho h2.nn{font-size:clamp(76px,9.6vw,176px);line-height:1.1;letter-spacing:.04em;margin-left:-.05em;white-space:nowrap}.sho h2.nn{font-size:clamp(50px,5.7vw,104px)}
+.naga h2>span{display:inline-block}.sho h2,.sho h2.nn{font-size:clamp(76px,9.6vw,176px);line-height:1.1;letter-spacing:.04em;margin-left:-.05em;white-space:nowrap}.sho h2.nn{font-size:clamp(50px,5.7vw,104px)}
 .sho .jo{margin:26px 0 0;max-width:33em}.sho header .osu{margin-top:26px}
 .fu>a,.fu>div{display:block}.mado{display:block;position:relative;overflow:hidden;background:none}.mado img,.mado video,.mado .mie{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 32%)}.mado video{opacity:0}.mado.on video{opacity:1}
 .mado .mie{pointer-events:none}
@@ -327,7 +327,7 @@ html:not(.js) .kobi{position:static}html:not(.js) #kobitto{height:auto}html:not(
 /* 5 案内マップ：動画の下の、ぼけた帯が入らない所まで */
 #seisaku .f1 .mado{aspect-ratio:4/3!important}
 /* 6 章の題は、自分の枠の中から出る。前書きの上には出ない */
-.naga h2{clip-path:inset(-.35em -1em -.1em -1em)}
+
 @media(max-width:840px){
 .sho .fu .ji .en{margin-top:12px}.sho .fu .ji b,#seisaku .fu .ji b,#shippitsu .fu .ji b,:is(#kenkyu,#ongaku,#workshop) .fu .ji b{margin:3px 0 0 -.03em}
 :is(#kaihatsu,#sakuhin) .fu.f0 .mado{height:39svh}

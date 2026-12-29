@@ -29,7 +29,7 @@
 .fya svg{overflow:visible;filter:drop-shadow(0 0 1px rgba(10,12,18,.9)) drop-shadow(0 1px 3px rgba(10,12,18,.7));transition:transform .25s cubic-bezier(.3,.7,.2,1)}.fya path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .fya.hd:is(:hover,:focus-visible) svg{transform:translateX(-4px)}.fya.mg:is(:hover,:focus-visible) svg{transform:translateX(4px)}.fya.hd:active svg{transform:translateX(-8px)}.fya.mg:active svg{transform:translateX(8px)}.fya:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
 .fyo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.fga.zk{background:#bfb7a5}.fga.zk img{inset:-6px auto auto 14.6%;width:70.8%;height:auto;aspect-ratio:300/500;object-fit:fill}
+/* 研究：夕方の壁に、図形を刷った形。地は写実の画、図形は乗算で重ねて地の凹凸と影を受ける */.fga.zk{background:#bfb7a5}.fga.zk img:last-child{inset:-6px auto auto 14.6%;width:70.8%;height:auto;aspect-ratio:300/500;object-fit:fill}.fuda:has(.zk img+img),.fga.zk:has(img+img){background:#d9d0c1;isolation:isolate}.fga.zk img+img{mix-blend-mode:multiply}
 .fga{transition:filter .25s}a.fuda:hover .fga{filter:brightness(1.1)}a.fuda:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}a.fuda:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
 /* 現れ方：静かに浮かぶだけ */
 .fd.mae_{opacity:0;transform:translateY(12px)}.fd.deta_{transition:opacity .4s ease-out,transform .4s ease-out}

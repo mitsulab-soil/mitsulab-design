@@ -37,10 +37,11 @@
 @media(min-width:841px){.sho{padding-top:96px!important}.sho h2:not(.nn){font-size:min(9.6vw,14vh,150px)}.sho h2.nn{font-size:min(5.7vw,9.6vh,96px)}}
 @media(min-width:841px) and (max-width:1339px){.fudas{--fw:301px;max-width:calc(301px*2 + var(--fg))}.fudas.go{max-width:calc(301px*2 + var(--fg))}}
 @media(max-width:840px){
-.fudas,.fudas.go{--fw:min(301px,100vw - 44px);max-width:none;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:48px var(--yo) 4px;scroll-padding:0 var(--yo)}.fudas::-webkit-scrollbar{display:none}.fd{scroll-snap-align:start}.sho{padding-top:78px}.sho h2{font-size:16.4vw;line-height:1.1}.sho h2.nn{font-size:11.6vw}
-.sho>header{display:block!important;width:auto;margin:0!important;padding:0 var(--yo)}.sho>header .jo{margin-top:8px;font-size:15px;line-height:1.7}.sho>.osu{margin-top:26px}.sho>.yori,.sho>.hoka{width:auto;margin:26px var(--yo) 0}
+/* スマホは縦に並べる。横には送らない（2026-12-29 本人） */.sho{--ma:max(var(--yo),(100vw - 301px)/2)}@media(min-width:641px){.sho{--ma:calc((100vw - 614px)/2)}}.fudas,.fudas.go{--fw:min(301px,100vw - 44px);max-width:calc(301px*2 + var(--fg));gap:18px var(--fg);padding:28px 0 0}.fd:has(.fko){margin-top:34px}.sho{padding-top:78px}.sho h2{font-size:16.4vw;line-height:1.1}.sho h2.nn{font-size:min(10.9vw,41px)}
+.sho>header{display:block!important;width:auto;margin:0!important;padding:0 var(--ma)}.sho>header .jo{margin-top:8px;font-size:15px;line-height:1.7}.sho>.osu{margin-top:26px}.sho>.yori,.sho>.hoka{width:auto;margin:26px var(--ma) 0}
 }
 @media(prefers-reduced-motion:reduce){.fd.mae_{opacity:1;transform:none}.fd.deta_,.fga,.fga video{transition:none}.fko.iru_ i{animation:none}}
 /* 落ち葉と影で字が読みにくい二枚：板は敷かず、画の全体を落ち着かせて白い字に */
 .fuda:has(img[src*="ws_otona"]),.fuda:has(img[src*="ws_oyako"]){color:#f7f1e6;text-shadow:0 0 1px rgba(10,12,18,1),0 0 2px rgba(10,12,18,1),0 1px 2px rgba(10,12,18,1),0 0 4px rgba(10,12,18,.9),0 0 7px rgba(10,12,18,.75)}
 .fuda:has(img[src*="ws_otona"]) .fga,.fuda:has(img[src*="ws_oyako"]) .fga{filter:brightness(.7) contrast(.92)}
+/* 題が長く、矢印が入りきらない一枚 */a.fuda:has(img[src*="fuda_t/video."]) b::after{content:none}

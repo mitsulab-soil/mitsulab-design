@@ -1,9 +1,9 @@
 /* © mitsulab. 札：現れ方・動画・ふちのこびっと。背景の見え方（SEKAI）とは切り離してあり、札の中は変わらない */
 const $$=(s,e=document)=>[...e.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches,SP=innerWidth<=840;
-/* 静かに浮かぶ。スマホの横に送る並びは、まとめて一度に */
+/* 静かに浮かぶ */
 if(!RM){
- const io=new IntersectionObserver(L=>L.forEach(({target:e,isIntersecting:s})=>{if(!s)return;io.unobserve(e);for(const l of e.matches('.fudas')?e.children:[e]){l.classList.add('deta_');l.offsetWidth;l.classList.remove('mae_')}}),{rootMargin:'0px 0px -12%'});
- for(const u of $$('.fudas')){if(u.getBoundingClientRect().top<innerHeight)continue;const L=[...u.children];L.forEach(l=>l.classList.add('mae_'));if(SP)io.observe(u);else L.forEach(l=>io.observe(l))}
+ const io=new IntersectionObserver(L=>L.forEach(({target:e,isIntersecting:s})=>{if(!s)return;io.unobserve(e);e.classList.add('deta_');e.offsetWidth;e.classList.remove('mae_')}),{rootMargin:'0px 0px -12%'});
+ for(const u of $$('.fudas')){if(u.getBoundingClientRect().top<innerHeight)continue;const L=[...u.children];L.forEach(l=>l.classList.add('mae_'));L.forEach(l=>io.observe(l))}
 }
 /* 動画：見えている札は全部動く。送っている間は休み、止まったら続きから */
 let okuri=0;

@@ -139,7 +139,7 @@ precision highp float;in vec4 c0;in vec3 no;out vec4 o;void main(){vec3 N=normal
 const VG=V+FC+`uniform vec4 uZ;out vec2 v;void main(){vec2 p=vec2[6](vec2(-1,-1),vec2(1,-1),vec2(1,1),vec2(-1,-1),vec2(1,1),vec2(-1,1))[gl_VertexID];v=p;vec3 P=vec3(uZ.x+p.x*uZ.w,uZ.y,uZ.z+p.y*uZ.w*.8)-uK;P.z=max(P.z,.05);vec2 s=sc(P);gl_Position=vec4(s.x/uS.x*2.-1.,1.-s.y/uS.y*2.,0.,1.);}`;
 const FG=`#version 300 es
 precision highp float;in vec2 v;uniform float uA;out vec4 o;void main(){float a=1.-smoothstep(.1,1.,length(v));a*=a*uA;o=vec4(vec3(.05,.05,.09)*a,a);}`;
-/* 朝と昼の景色は、同じ向きの夕方の奥行きの紙を使う */const OKU={umiasa:'umi',asahi:'sando',omiyaasa:'omiya',shibuyaasa:'shibuya',kiri:'sando'};
+/* 朝と昼の景色は、同じ向きの夕方の奥行きの紙を使う */const OKU={kawagoeasa:'kawagoe',umiasa:'umi',asahi:'sando',omiyaasa:'omiya',shibuyaasa:'shibuya',kiri:'sando'};
 export class Machi{
  constructor(cv){this.cv=cv;const gl=this.gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl)throw 0;
   this.pl={};this.t=0;this.wi=new Map;const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return[x,s]};

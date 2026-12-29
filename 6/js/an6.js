@@ -1,5 +1,5 @@
 /* © mitsulab. 案6：縦の動きを、街の奥への歩みに変える */
-import{Machi,RM}from'./machi.js';
+import{Machi,RM}from'./machi.js?v=36a31ef';
 const R=document.documentElement,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,t)=>a+(b-a)*t;
 let W=innerWidth,H=innerHeight,SP=W<=840;
 /* 道のり：[段, その段の中の場所, 景色, 目の進み c, 近さ n, ほどけ g, 明るさ e, 影の向き s, 影の強さ sa, ほか {y:目の高さ,bk:ぼけ,me:蜂の色}]。目はあまり寄らない（寄りすぎると面が裂ける） */
@@ -15,12 +15,12 @@ const MI=()=>{const S=SP,L=S?3:1,T=S?7:3,r=(p,c,e=1,k)=>[p,c,e,S?3:1,S?.62:.5,k]
  ['shippitsu',0,'umiasa',.02,0,0,1.02,L,.2],['shippitsu',1,'umiasa',.12,0,0,1.02,L,.2],
  ['kenkyu',0,'kiri',.02,0,0,1.04,L,0,{hk:1}],['kenkyu',1,'kiri',.09,0,0,1.04,L,0,{hk:1}],
  ['seisaku',0,'shibuyaasa',.02,0,0,.98,L,.2],['seisaku',1,'shibuyaasa',.12,0,0,.98,L,.2],
- ['ongaku',0,'mori',0,0,0,1,L,.2],['ongaku',1,'mori',.06,0,0,1,L,.2],
+ ['ongaku',0,'kawagoeasa',0,0,0,1,L,.2],['ongaku',1,'kawagoeasa',.06,0,0,1,L,.2],
  ['profile',0,'yoake',.02,0,0,.98,L,.2],['profile',1,'yoake',.10,0,0,.98,L,.2],
  ['workshop',0,'michi',.02,0,0,.94,L,.2],['workshop',1,'michi',.10,0,0,.94,L,.2],
  ['member',0,'omiyaasa',.02,0,0,.92,L,.2],['member',1,'omiyaasa',.09,0,0,.92,L,.2],
  ['contact',0,'asahi',.0,.3,0,.84,7,.42],['contact',1,'asahi',.10,.3,0,1.22,7,.22]]};
-const HO={kiri:[.525,.52],umiasa:[.44,.487],asahi:[.525,.52],omiyaasa:[.655,.55],shibuyaasa:[.6,.585],sando:[.525,.52],yoake:[.525,.52],omiya:[.655,.55],kawagoe:[.625,.63],shibuya:[.6,.585],umi:[.44,.487],yose:[.58,.55],oto:[.52,.5],kaikyo:[.5,.5],kan:[.6,.6],tsuchi:[.5,.45],michi:[.55,.62],mori:[.6,.62]};
+const HO={kawagoeasa:[.625,.63],kiri:[.525,.52],umiasa:[.44,.487],asahi:[.525,.52],omiyaasa:[.655,.55],shibuyaasa:[.6,.585],sando:[.525,.52],yoake:[.525,.52],omiya:[.655,.55],kawagoe:[.625,.63],shibuya:[.6,.585],umi:[.44,.487],yose:[.58,.55],oto:[.52,.5],kaikyo:[.5,.5],kan:[.6,.6],tsuchi:[.5,.45],michi:[.55,.62],mori:[.6,.62]};
 let K=[],DA=[],KM=[],FU=[],HE=[],y=scrollY,my=y,M=null,dp=1;
 const cv=$('#machi');
 const obi=$('#obi'),obx=obi.getContext('2d',{alpha:false});let NG=[],obiO=false;

@@ -302,3 +302,37 @@ html{overflow-x:clip}
 #kenkyu .fu .mado.zu{height:auto!important;aspect-ratio:300/276;background:#bfb7a5}#kenkyu .fu .mado.zu{overflow:hidden}#kenkyu .zu img{position:absolute;left:0;top:0;width:100%!important;height:auto!important;aspect-ratio:300/500;object-fit:fill;transform:none!important;filter:none!important}
 @media(min-width:1201px){#kenkyu .fu{margin-top:40px!important}}
 @media(max-width:840px){#kenkyu .fu .mado.zu{width:auto;margin:0 var(--yo)}}
+/* ── 下の章を、決まった形に（12-29）── はじめ */
+/* 1 札の字は、英語 → 題 → 説明。どれも画の下か横に。説明は三、四行 */
+.sho .ji .en{margin:0}.sho .fu .ji b{margin-top:5px}
+:is(#kaihatsu,#sakuhin) .bun{max-width:27em}:is(#kenkyu,#workshop) .bun{max-width:22em}#sakuhin .f2 .bun{max-width:20em}#seisaku .f2 .bun{max-width:24em}#seisaku .f3 .bun{max-width:10.8em;word-break:keep-all;overflow-wrap:anywhere}#ongaku .f1 .bun{max-width:14em;word-break:keep-all;overflow-wrap:anywhere}#workshop .f0 .bun{max-width:21em}
+@media(min-width:841px){
+:is(#kaihatsu,#sakuhin) .f0 .ji{padding-top:18px;grid-template-rows:auto auto 1fr}:is(#kaihatsu,#sakuhin) .f0 .en{grid-column:1;grid-row:1;margin:0}
+:is(#kaihatsu,#sakuhin) .fu.f0 .ji b{grid-column:1;grid-row:2/4;margin:6px 0 0 -.05em}:is(#kaihatsu,#sakuhin) .f0 .bun{grid-row:1/3;margin-top:0}:is(#kaihatsu,#sakuhin) .f0 .iku{grid-row:3}
+#sakuhin .f0 .ji{column-gap:26px}#sakuhin .fu.f0 .ji b{font-size:clamp(44px,4.5vw,80px)}#sakuhin .f0 .en{margin-left:calc(var(--yo)*.5)}#sakuhin .fu.f0 .ji b{margin-left:calc(var(--yo)*.5 - .05em)}
+/* 2 執筆：四枚とも同じ大きさ（リードタイム・ゼロの大きさ）。重ねない */
+#shippitsu{--hw:min(41.25vh,21.8vw,379px)}#shippitsu .hon3{width:var(--hw)}
+#shippitsu li.fu.f3{margin-top:12vh}#shippitsu .f3>a{display:grid;grid-template-columns:var(--hw) minmax(0,1fr);column-gap:clamp(48px,4.6vw,84px);align-items:end}#shippitsu .f3 .ji{display:block;padding:0}#shippitsu .f3 .ji em{margin-top:10px}#shippitsu .f3 .bun{max-width:none}
+/* 制作：札の大きさはそのまま、順だけ（マップ・LINE／案内動画・町の素材） */
+#ongaku .fu .ji b{font-size:clamp(21px,2.4vw,41px);letter-spacing:.02em}
+#seisaku .fu.f4{grid-column:6/10;margin-top:18vh}#seisaku .fu.f2{grid-column:1/8;margin-top:9vh}#seisaku .fu.f3{grid-column:8/12;margin-top:16vh}#seisaku .hoka{grid-column:1/-1;max-width:52em;margin-top:9vh}
+#shippitsu li.fu.f0>a,#shippitsu li.fu.f1>a,#shippitsu li.fu.f2>a{grid-template-columns:var(--hw) minmax(0,1fr)!important}
+}
+@media(min-width:841px) and (max-width:1200px){#shippitsu{--hw:min(41.25vh,34vw)}}
+@media(min-width:1201px){
+#shippitsu>header{grid-column:1/5}#shippitsu .f0{grid-column:5/-1}
+#shippitsu .f1{grid-column:1/5}#shippitsu .f2{grid-column:5/9}#shippitsu .f3{grid-column:9/-1}#shippitsu li.fu:is(.f1,.f2,.f3){margin-top:12vh}
+#shippitsu li.fu:is(.f1,.f2,.f3)>a{display:block}#shippitsu li.fu:is(.f1,.f2,.f3) .ji{padding-top:34px}#shippitsu :is(.f1,.f2,.f3) .bun{font-size:16px;letter-spacing:.03em}
+}
+/* 図鑑の棚：ほかの三冊と同じ向き・同じ大きさ。横は、棚の石の色 */
+#shippitsu .tana .mado{display:block;width:100%!important;height:auto!important;aspect-ratio:960/1536;margin:0!important;--op:50% 50%;backface-visibility:hidden}#shippitsu .tana .mado img{height:100%}#shippitsu .tana .hon3v i{background:#4a3d33;box-shadow:inset 0 0 12px rgba(20,14,10,.5)}
+/* 5 案内マップ：動画の下の、ぼけた帯が入らない所まで */
+#seisaku .f1 .mado{aspect-ratio:4/3!important}
+/* 6 章の題は、自分の枠の中から出る。前書きの上には出ない */
+.naga h2{clip-path:inset(-.35em -1em -.1em -1em)}
+@media(max-width:840px){
+.sho .fu .ji .en{margin-top:12px}.sho .fu .ji b,#seisaku .fu .ji b,#shippitsu .fu .ji b,:is(#kenkyu,#ongaku,#workshop) .fu .ji b{margin:3px 0 0 -.03em}
+:is(#kaihatsu,#sakuhin) .fu.f0 .mado{height:39svh}
+#shippitsu .f3 .hon3{margin:0 var(--yo) 0 auto}#shippitsu .fu .ji .en{margin-top:28px}#shippitsu .bun{font-size:15px;letter-spacing:0}
+}
+/* ── 下の章を、決まった形に（12-29）── おわり */

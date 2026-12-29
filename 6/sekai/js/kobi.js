@@ -1,15 +1,15 @@
 /* © mitsulab. こびっとを、場の中に立たせる（同じ大きさの粒でできた体。形と動きは kobi.bin のまま） */
 import { ME, HI } from './ba.js';
 const V = `#version 300 es
-precision highp float;precision highp int;layout(location=0)in vec3 a;layout(location=1)in vec4 c;uniform vec4 uBo[30],uZ;uniform vec2 uY;uniform vec4 uF;uniform vec2 uS;uniform int uKa;uniform vec3 uHi;out vec4 co;out vec3 no;
+precision highp float;precision highp int;layout(location=0)in vec3 a;layout(location=1)in vec4 c;uniform vec4 uBo[30],uZ;uniform vec2 uY;uniform vec4 uF;uniform vec2 uS;uniform int uKa;uniform vec3 uHi;out vec4 co;out vec3 no;out vec2 fu;
 const vec3 Q[6]=vec3[6](vec3(0,0,1),vec3(1,0,1),vec3(1,1,1),vec3(0,0,1),vec3(1,1,1),vec3(0,1,1));
-void main(){int f=gl_VertexID/6,b=int(c.a+.5)*3;vec3 p=Q[gl_VertexID%6],n=vec3(0,0,1);if(f==1){p=vec3(1.-p.x,p.y,1.-p.z);n=-n;}else if(f==2){p=vec3(p.z,p.y,1.-p.x);n=vec3(1,0,0);}else if(f==3){p=vec3(1.-p.z,p.y,p.x);n=vec3(-1,0,0);}else if(f==4){p=vec3(p.x,p.z,1.-p.y);n=vec3(0,1,0);}else if(f==5){p=vec3(p.x,1.-p.z,p.y);n=vec3(0,-1,0);}
+void main(){int f=gl_VertexID/6,b=int(c.a+.5)*3;vec3 p=Q[gl_VertexID%6],n=vec3(0,0,1);fu=p.xy;if(f==1){p=vec3(1.-p.x,p.y,1.-p.z);n=-n;}else if(f==2){p=vec3(p.z,p.y,1.-p.x);n=vec3(1,0,0);}else if(f==3){p=vec3(1.-p.z,p.y,p.x);n=vec3(-1,0,0);}else if(f==4){p=vec3(p.x,p.z,1.-p.y);n=vec3(0,1,0);}else if(f==5){p=vec3(p.x,1.-p.z,p.y);n=vec3(0,-1,0);}
  vec4 q=vec4(a+p,1.);vec3 w=vec3(dot(uBo[b],q),dot(uBo[b+1],q),dot(uBo[b+2],q)),m=vec3(dot(uBo[b].xyz,n),dot(uBo[b+1].xyz,n),dot(uBo[b+2].xyz,n));
  w=vec3(w.x*uY.x+w.z*uY.y,w.y,w.z*uY.x-w.x*uY.y);m=vec3(m.x*uY.x+m.z*uY.y,m.y,m.z*uY.x-m.x*uY.y);
  vec3 P=vec3(uZ.x+w.x*uZ.w,uZ.y+w.y*uZ.w,uZ.z-w.z*uZ.w);m.z=-m.z;if(uKa==1){float t=max(P.y,0.)/uHi.y;P=vec3(P.x-uHi.x*t,.002,P.z-uHi.z*t);}
  co=vec4(c.rgb/255.,1.);no=m;vec2 s=vec2(uF.x+P.x/P.z*uF.z,uF.y-(P.y-${ME})/P.z*uF.z);gl_Position=vec4((s.x/uS.x*2.-1.)*P.z,(1.-s.y/uS.y*2.)*P.z,P.z*1.0007-.06,P.z);}`;
 const F = `#version 300 es
-precision highp float;precision highp int;in vec4 co;in vec3 no;uniform int uKa;uniform vec3 uHi;out vec4 o;void main(){if(uKa==1){o=vec4(.05,.05,.09,1.)*.42;return;}vec3 N=normalize(no);float l=max(dot(N,normalize(vec3(uHi.x-.55,uHi.y+.15,uHi.z))),0.);vec3 L=vec3(1.12,1.,.86)*l*.80+vec3(.42,.46,.55)*(.72+.28*N.y);o=vec4(min(co.rgb*L*1.08,1.),1.);}`;
+precision highp float;precision highp int;in vec4 co;in vec3 no;in vec2 fu;uniform float uE;uniform int uKa;uniform vec3 uHi;out vec4 o;void main(){if(uKa==1){o=vec4(.05,.05,.09,1.)*.42;return;}vec3 N=normalize(no);float l=max(dot(N,normalize(vec3(uHi.x-.55,uHi.y+.15,uHi.z))),0.);vec3 L=vec3(1.12,1.,.86)*l*.80+vec3(.42,.46,.55)*(.72+.28*N.y);vec2 d=min(fu,1.-fu)/max(fwidth(fu),1e-4);/* 大きく見せる時だけ、粒のさかいを、うすく */float e=uE*(1.-smoothstep(.2,1.5,min(d.x,d.y)));o=vec4(min(co.rgb*L*(1.08-.13*e),1.),1.);}`;
 export class Kobi {
   constructor(gl) { this.gl = gl; const s = (t, x) => { const h = gl.createShader(t); gl.shaderSource(h, x); gl.compileShader(h); return h; }, p = this.p = gl.createProgram(); this.sh = [s(gl.VERTEX_SHADER, V), s(gl.FRAGMENT_SHADER, F)]; this.sh.forEach(x => gl.attachShader(p, x)); gl.linkProgram(p); }
   async yomu(url, tasu) { let b = await (await fetch(url)).arrayBuffer(); const h = new Uint8Array(b, 0, 2); if (h[0] === 31 && h[1] === 139) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -22,6 +22,6 @@ export class Kobi {
     for (const ka of [1, 0]) { gl.uniform1i(U.uKa, ka); if (ka) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.disable(gl.DEPTH_TEST); } else { gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.enable(gl.DEPTH_TEST); }
       for (const b of L) { const h = this.K[b.k]; if (!h) continue; const fly = b.k === 'hachi' || b.k === 'koumori'; let q = t + (b.x0 ?? b.x) * 3 + 9; let f, g, r; if (b.te) { q = q % .526 / .526 * 12; f = 8 + (q | 0); g = 8 + ((q | 0) + 1) % 12; } else { const T = fly ? (b.k === 'hachi' ? .066 : .4833) : 2; q = q % T / T * 8; f = q | 0; g = (f + 1) % 8; } r = q % 1;
         const A = new Float32Array(h.b * 12); for (let i = 0; i < A.length; i++) A[i] = (h.M[f * h.b * 12 + i] * (1 - r) + h.M[g * h.b * 12 + i] * r) / (i % 4 === 3 ? 500 : 16000);
-        gl.uniform4fv(U['uBo[0]'], A); gl.uniform4f(U.uZ, b.x, (b.y || 0) + (fly ? (.10 + .02 * Math.sin(t * 2 + (b.x0 ?? b.x) * 9)) * (b.fu ?? 1) : 0), b.z, .0126 * (b.s || 1)); gl.uniform2f(U.uY, Math.cos(b.yaw || 0), Math.sin(b.yaw || 0)); gl.bindVertexArray(h.v); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, h.n); } }
+        gl.uniform4fv(U['uBo[0]'], A); gl.uniform4f(U.uZ, b.x, (b.y || 0) + (fly ? (.10 + .02 * Math.sin(t * 2 + (b.x0 ?? b.x) * 9)) * (b.fu ?? 1) : 0), b.z, .0126 * (b.s || 1)); gl.uniform1f(U.uE, b.s > 2 ? Math.min(1, (b.s - 2) / 1.5) : 0); gl.uniform2f(U.uY, Math.cos(b.yaw || 0), Math.sin(b.yaw || 0)); gl.bindVertexArray(h.v); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, h.n); } }
     gl.bindVertexArray(null); gl.disable(gl.DEPTH_TEST); }
 }

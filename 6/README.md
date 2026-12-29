@@ -1,9 +1,9 @@
 # mitsulab｜デザイン案 6「溶け合う街」
 
-写実の氷川参道と町が、近づくと小さな粒にほどけ、離れると写実に戻る。章ごとに場所が変わる。宣言の前に一度、参道が蜂の色へ組みかわる。終わりの四章は、昼と朝の光へ向かう。こびっとは本人を押しても話す（ブンは花と蜂の色、コウは声の返りだけで見える参道）。章の境は、次の景色が道の奥からひらき、境の細い帯だけが粒になる。札の出ている間は、うしろを一色近くまで落とす。宣言の式の P・M・R・E を押すと、うしろの参道が、蜂の色／鳥居と灯籠だけが明るい参道／こびっとたち／朝の光に替わる。
+写実の氷川参道の、輪郭を動かさずに、見え方だけが足もとから奥へ、物ごとに替わっていく。章ごとに場所が変わり、次の景色は奥の空からひらく（スマホは下から上へ）。札は、画と題をいっしょに出す。画は静かに切り、ひらく時だけ粒が動く。指やマウスで触れると、触れた所から蜂の色・犬の色の見え方へ裏返る。研究の章だけは、朝の霧の並木に墨色の字。宣言の式の P・M・R・E を押すと、うしろの参道が替わる。
 
 - `index.html` は `_dev/tsukuru.py` が作る。直接は直さない。文を直したら、もう一度 `tsukuru.py` を動かす。
-- `js/machi.js` 景色・粒・字・こびっとの描画（自作。外の部品なし）／`js/an6.js` 道のりと操作／`css/an6.css` 組み。
+- `js/machi.js` 景色・粒・字・こびっとの描画（自作。外の部品なし）／`js/fuda.js` 札に触れた時の見え方（自作）／`js/an6.js` 道のりと操作／`css/an6.css` 組み。
 - 立体が動かない端末は、静止画と字だけの頁になる（`?nogl` で確かめられる）。動きを減らす設定では、カメラの揺れと動画を止める。
 
 ## 使っている物
@@ -12,10 +12,11 @@
 | 景色の画 | mitsulab の元の画を切り出したもの | © mitsulab |
 | 寄席・音の間・海峡・博物館・土と根・脇道・森の画 | `mitsulab/img/doga/`・`mitsulab/hp/img/kenkyu/`・`mitsulab/sankaku/media/` の公開ずみの画を切り出したもの | © mitsulab |
 | 朝と昼の画 `img/asahi_*`・`omiyaasa_*`・`shibuyaasa_*`・`umiasa_*`・`michi_*`・`tsuchi_*`・`kan_*` | `mitsulab/img/hare_*`・`ba_omiya_*`・`ba_shibuya_*`・`ba_kochojima_*`・脇道・土と根・博物館の公開ずみの画の、色と明るさを `_dev/asa.py` で整えたもの（奥行きは夕方の画の物を使う） | © mitsulab |
+| 研究の景色 `img/kiri_*` | `mitsulab/img/hare_*`（公開ずみの昼の参道）に、奥行きの画で霧を足したもの（`_dev/kiri2.py`） | © mitsulab |
+| 札がひらく時の粒 `img/ake.webp` | `_dev/ake.py` で計算したもの | © mitsulab |
 | ブンの花 | `js/machi.js` の中で、こびっとと同じ粒で組んだもの | © mitsulab |
 | 奥行きの画 | 上の画から推定（Depth-Anything-V2-Small） | 道具は Apache-2.0 |
 | 町の模型 `img/machi.webp` | `mitsulab/shina/town.png` の切り抜き | © mitsulab |
-| 研究の図 `img/zu/` | `buhin_sasoi/img/kenkyu/` の色を替えたもの | © mitsulab |
 | こびっと `js/kobi.bin` | 共通部品の形から `_dev/kobi.py` で書き出し | © mitsulab |
 | 立体が使えない時の画 `img/sugata.webp`・`img/hachi_*.webp` | この頁の描画を `_dev/sugata.py`・`_dev/hachie.py` で撮ったもの | © mitsulab |
 | 書体 `font/` | Noto Serif JP（使う字だけ） | SIL OFL 1.1（`font/OFL.txt`） |

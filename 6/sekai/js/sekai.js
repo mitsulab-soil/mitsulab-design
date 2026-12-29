@@ -1,12 +1,12 @@
 /* © mitsulab. 内部モデルを、景色にする。
    SEKAI.hajime({canvas, …}) → SEKAI.enter('bun', {x, y}) → SEKAI.leave()。使い方は 使い方.md */
-import { Ba, GLBA, RYO, HI, ME, rui, RUI, ASHI, mushi } from './ba.js?v=be21cb8';
-import { yomu, gpu, uketoru, tadoru } from './kumi.js?v=be21cb8';
-import * as FN from './kotowari.js?v=be21cb8';
-import { Kobi } from './kobi.js?v=be21cb8';
+import { Ba, GLBA, RYO, HI, ME, rui, RUI, ASHI, mushi } from './ba.js?v=32301e9';
+import { yomu, gpu, uketoru, tadoru } from './kumi.js?v=32301e9';
+import * as FN from './kotowari.js?v=32301e9';
+import { Kobi } from './kobi.js?v=32301e9';
 
 export const NAMAE = '内部モデル';     // 画面に出す名前は、ここだけ
-const VD = '68c0f45'; /* 画の版の印（写す時に入る） */
+const VD = 'f7c2899'; /* 画の版の印（写す時に入る） */
 const NE = new URL('..', import.meta.url).href, RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const SHU = { hito: { na: '人', f: 'Hito' }, bun: { na: 'ブン', f: 'Bun', k: 'hachi' }, kou: { na: 'コウ', f: 'Kou', k: 'koumori' }, aoi: { na: '碧', f: 'Aoi', k: 'aoi' }, mimi: { na: 'ミミ', f: 'Mimi', k: 'mimi' }, kun: { na: 'クン', f: 'Kun', k: 'inu' },
   nae: { na: 'ナエ', f: 'Nae', k: 'nae' }, megane: { na: 'メガネ', f: 'Megane', k: 'megane' }, kero: { na: 'ケロ', f: 'Kero', k: 'kaeru' }, toki: { na: 'トキ', f: 'Toki', k: 'toki' }, fuu: { na: 'フウ', f: 'Fuu', k: 'kaze' },
@@ -62,7 +62,7 @@ class Sekai {
     } catch (e) { console.warn('静かな画に替えます', e.message); this.gl = null; await im.catch(() => 0); }
     this.oki(); if (hako) new ResizeObserver(() => (hako.clientWidth !== this.W || hako.clientHeight !== this.H) && hako.clientHeight && (this.oki(), this.okuru('oki', {}))).observe(hako); else addEventListener('resize', () => this.oki()); if (this.moto) { this.ima = 'moto'; this.shizuka(); } else this.umu(hajime, null); this.mawaru(); setTimeout(() => ba.tame(), 300); if (!osoku) setTimeout(async () => { for (const s of this.S) { await this.pgMatsu(s); await this.gaTsu(s); } }, 700); ba.hana(NE, VD).then(() => this.hanaHaru()).catch(e => console.warn('花は出ません', e.message)); this.hayasa = performance.now() - k0; this.okuru('hajimatta', { ms: this.hayasa }); return this; }
   /* 子を一人、読みこむ（model/名前.js を読み、GPU の式に組む） */
-  hairu(n) { return this.hk[n] ||= import(`../model/${SHU[n].f}.js?v=be21cb8`).then(m => { const C = m[SHU[n].f], R = yomu(C.toString()); Object.assign(RYO, m.ryo || {}); const s = { n, C, R, hajimeru: m.hajimeru, ronbun: m.ronbun, dai: m.dai || '', glsl: m.glsl || '', ga: m.ga ? [m.ga].flat() : [], fureta: m.fureta, sawari: m.sawari, ku: new Float32Array(16), tx: [], im: [], bl: [], N: new Float32Array(Object.keys(R.kazu).length || 1), han: 0 };
+  hairu(n) { return this.hk[n] ||= import(`../model/${SHU[n].f}.js?v=32301e9`).then(m => { const C = m[SHU[n].f], R = yomu(C.toString()); Object.assign(RYO, m.ryo || {}); const s = { n, C, R, hajimeru: m.hajimeru, ronbun: m.ronbun, dai: m.dai || '', glsl: m.glsl || '', ga: m.ga ? [m.ga].flat() : [], fureta: m.fureta, sawari: m.sawari, ku: new Float32Array(16), tx: [], im: [], bl: [], N: new Float32Array(Object.keys(R.kazu).length || 1), han: 0 };
       m.ku?.(s.ku, this.sp); s.gl = gpu(R, 0, k => { if (!RYO[k]) throw new Error(`場に「${k}」は無い（${R.na}）`); return '(' + RYO[k][0] + ')'; }); s.uke = uketoru(R); this.kazu(s); this.S.push(s); return s; }).catch(e => { console.warn(SHU[n].na + ' は、読めない', e.message); this.hk[n] = null; return null; }); }
   /* 触れたらすぐ替われるように：式を組み、画を読み、一度だけ小さく描いておく */
   async sonaeru(n) { const s = await this.hairu(n); if (!s) return null; if (!this.gl) return s; const [p] = await Promise.all([this.pgMatsu(s), this.gaTsu(s)]); if (!p) return null; if (!s.at && this.gl) { s.at = 1; const gl = this.gl; this.mame ||= this.waku_(1, 1); this.kaku(s, this.mame, performance.now(), 1); } return s; }

@@ -1,6 +1,6 @@
 /* ブンのことば。v は、いま触れた場所で、内部モデルが受けとった値。
    k＝話の種類、w＝その場所で言いたくなる強さ、b＝言い方（v から選ぶ） */
-import { bai } from './_.js?v=be21cb8';
+import { bai } from './_.js?v=32301e9';
 const sora = v => v.ba.空 > .5, tsuyoi = v => v.p.かたより > .45;
 export default {
   hitokoto: '赤が沈み、空の紫外線が光りだす。',

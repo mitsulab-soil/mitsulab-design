@@ -1,9 +1,14 @@
 /* © mitsulab. こびっとの独り言と会話。
    独り言は kotoba/hitorigoto.js（元の参道で／その子の世界で）と、内部モデルがいま受けとった値から選ぶ kotoba/名前.js。会話は kotoba/kaiwa.js。
    しゃべり通しにしない：ひとこと → 黙って見ている → ひとこと → 黙る → 会話 → 黙る … */
-import { SEKAI } from './sekai.js?v=be21cb8';
-import HI from '../kotoba/hitorigoto.js?v=be21cb8';
-import KA from '../kotoba/kaiwa.js?v=be21cb8';
+import { SEKAI } from './sekai.js?v=32301e9';
+import H1 from '../kotoba/hitorigoto.js?v=32301e9';
+import H2 from '../kotoba/hitorigoto_b.js?v=32301e9';
+import H3 from '../kotoba/hitorigoto_c.js?v=32301e9';
+import K1 from '../kotoba/kaiwa.js?v=32301e9';
+import K2 from '../kotoba/kaiwa_b.js?v=32301e9';
+import K3 from '../kotoba/kaiwa_c.js?v=32301e9';
+const HI = { ...H1, ...H2, ...H3 }, KA = [...K1, ...K2, ...K3];
 const BASHO = { 空: () => 1, 木: g => g > 15 && g < 32, 道: g => g === 1, 鳥居: g => g === 32, 影: g => g === 1 || g === 2, 日なた: g => g === 1, 落ち葉: g => g === 7, 石: g => g === 5, 灯籠: g => g > 32 && g < 40, 葉: g => g === 8 };
 export class Kataru {
   /* dasu(だれ, ことば)＝線と字を出す、damaru()＝引く、muku(だれ, だれへ)＝体を向ける */
@@ -15,16 +20,19 @@ export class Kataru {
   /* 同じ言い方は、つづけて使わない。いちばん前に使った物から（同じ古さなら、並びの順） */
   erabu(k, L) { let i = 0, b = 1e9; k = this.n + k; L.forEach((f, j) => { const x = this.mada(k + j); if (x < b) { b = x; i = j; } }); this.T.set(k + i, ++this.ks); return typeof L[i] === 'string' ? L[i] : L[i](this.v); }
   /* 二行に入る長さに、文の切れ目で分ける */
-  kiru(t) { const O = [], M = SEKAI.semai ? 16 : 22, g = s => Math.ceil(s.length / M); for (const s of t.split(/(?<=[。？！])(?!$)/).map(s => s.trim()).filter(Boolean).flatMap(s => { if (g(s) <= 2) return s; const T = [...s.matchAll(/、/g)].map(m => m.index + 1).sort((a, b) => Math.abs(a - s.length / 2) - Math.abs(b - s.length / 2))[0]; return T ? [s.slice(0, T), s.slice(T)] : s; })) { const z = O.at(-1); if (z && ((z + s).length <= M || g(z) + g(s) <= 2)) O[O.length - 1] = z + s; else O.push(s); } return O; }
+  /* 二行に入る長さに分ける。gyou＝読点のまとまりごとに詰めた時の行の数、wari＝読点で、まん中に近い所から分ける */
+  gyou(s, M) { const tsume = (A, na) => { let g = 1, c = 0; for (const b of A) { const l = b.length; if (c + l <= M) c += l; else { g += (c ? 1 : 0) + na(b) - 1; c = l > M ? M : l; } } return g; }; return tsume(s.split(/(?<=[。？！])/), b => b.length <= M ? 1 : tsume(b.split(/(?<=、)/), q => Math.ceil(q.length / M))); }
+  wari(s, M, n) { if (this.gyou(s, M) <= n) return [s]; const T = [...s.matchAll(/、(?!$)/g)].map(m => m.index + 1), c = i => (this.gyou(s.slice(0, i), M) > n) + (this.gyou(s.slice(i), M) > n), t = T.sort((a, b) => c(a) - c(b) || Math.abs(a - s.length / 2) - Math.abs(b - s.length / 2))[0]; return t ? [...this.wari(s.slice(0, t), M, n), ...this.wari(s.slice(t), M, n)] : [s]; }
+  kiru(t) { const O = [], M = SEKAI.semai ? 16 : 22; for (const s of t.split(/(?<=[。？！])(?!$)/).map(s => s.trim()).filter(Boolean).flatMap(s => this.wari(s, M, 2))) { const z = O.at(-1); if (z && this.gyou(z + s, M) <= 2) O[O.length - 1] = z + s; else O.push(s); } return O; }
   nagasa(t) { return Math.min(5200, Math.max(2700, 1700 + t.length * 105)); }
   mato(ms, f) { clearTimeout(this.t); this.t = setTimeout(f, ms); }
   iu(t) { this.L = this.kiru(t); this.ma = 0; this.tsugi(); }
   /* 言いのこしがあれば続け、無ければ黙って見ている */
   tsugi() { const t = this.L.shift(); if (t) { this.ma = 0; this.dasu(this.n, t); return this.mato(this.nagasa(t), () => this.tsugi()); } this.shizuka(); }
-  shizuka(ms = 3200 + Math.random() * 3000) { this.ma = 1; this.damaru(); this.muku(null, Math.random() < .5 ? -1 : 1); this.mato(ms, () => this.hajimeru()); }
+  shizuka(ms = 3200 + Math.random() * 3000) { this.ma = 1; this.damaru(); this.kugiri?.(); this.muku(null, Math.random() < .5 ? -1 : 1); this.mato(ms, () => this.hajimeru()); }
   hajimeru() { this.muku(); const j = ++this.j; if (j % 3 === 2 && this.kaiwa()) return; this.iu(this.naka ? j % 2 ? this.erabu('naka', HI[this.n]?.naka || this.k.hajime) : this.jibun() : this.erabu('moto', HI[this.n]?.moto || [this.k.moto || this.k.hitokoto])); }
   /* 会話：大きな子の入った組を多めに。四回に一回は、足もとの二人だけで */
-  kaiwa(i0) { const B = KA.map((c, i) => ({ ...c, i, a: c.L.some(l => l[0] === this.n) })).filter(c => c.d !== (this.naka ? 'm' : 'n') && c.L.every(l => this.nakama.includes(l[0]))); if (!B.length) return false; const ho = ++this.km % 4 !== 0, C = B.filter(c => c.a === ho), c = (C.length ? C : B).sort((a, b) => this.mada('ka' + a.i) - this.mada('ka' + b.i) || (a.i * 7 + this.km) % 11 - (b.i * 7 + this.km) % 11).find((c, j, A) => i0 == null || c.i === i0 || j === A.length - 1); this.T.set('ka' + c.i, ++this.ks); const [a, b] = [...new Set(c.L.map(l => l[0]))]; this.muku(a, b); this.muku(b, a); this.ma = 0; let i = 0; const f = () => { const l = c.L[i++]; if (!l) return this.shizuka(4200 + Math.random() * 2500); this.dasu(...l); this.mato(this.nagasa(l[1]) - 300, f); }; f(); return true; }
+  kaiwa(i0) { const B = KA.map((c, i) => ({ ...c, i, a: c.L.some(l => l[0] === this.n) })).filter(c => c.d !== (this.naka ? 'm' : 'n') && c.L.every(l => this.nakama.includes(l[0]))); if (!B.length) return false; const ho = ++this.km % 4 !== 0, C = B.filter(c => c.a === ho), c = (C.length ? C : B).sort((a, b) => this.mada('ka' + a.i) - this.mada('ka' + b.i) || (a.i * 7 + this.km) % 31 - (b.i * 7 + this.km) % 31).find((c, j, A) => i0 == null || c.i === i0 || j === A.length - 1); this.T.set('ka' + c.i, ++this.ks); const [a, b] = [...new Set(c.L.map(l => l[0]))]; this.muku(a, b); this.muku(b, a); this.ma = 0; let i = 0; const L = c.L.flatMap(([n, t]) => (n === this.n ? this.kiru(t) : SEKAI.semai ? this.wari(t, 20, 1) : [t]).map(s => [n, s])), f = () => { const l = L[i++]; if (!l) return this.shizuka(4200 + Math.random() * 2500); this.dasu(...l); this.mato(this.nagasa(l[1]) - 300, f); }; f(); return true; }
   /* 元の参道で。入れ替わったら、まずひとこと */
   moto(n, k) { this.yame(); this.n = n; this.k = k; this.naka = 0; this.j = 0; this.iu(this.erabu('moto', HI[n]?.moto || [k.moto || k.hitokoto])); }
   /* その子の世界で */

@@ -65,7 +65,7 @@ const yobi=()=>{const n=[];let i=0;while(i<K.length-2&&my>=K[i+1].at)i++;for(let
 let yo=0;const junbi=()=>{if(yo)return;{const k=Object.keys(M.pl).filter(p=>M.pl[p].ok);if(k.length>8){const Y=yobi();const p=k.find(p=>!Y.includes(p));if(p)M.hanasu(p)}}const n=yobi().find(n=>!M.pl[n]);if(n){yo=1;M.yomu(n,SP,HO[n][SP?1:0]).catch(()=>{delete M.pl[n]}).finally(()=>yo=0)}};
 const h1=$('.tobira h1');
 let hiO=false,hiM=false,moh=0,vT=0,vK=0,modo=0,ura=0,maeo=0,mae=0,oso=0,t0=performance.now(),osoi=0;
-let hk=0,sumi=null;/* 大きさを変えるのは描く前に（描いた後だと、一コマ黒くなる） */const egaku=n=>{if(hk){hk=0;hakaru()}const dt=Math.min(50,n-mae);mae=n;y=scrollY;my=RM||Math.abs(y-my)>H*2.2?y:my+(y-my)*(1-Math.exp(-dt/85));if(Math.abs(y-my)<.3)my=y;koma();wake();if(!M||document.hidden)return;
+let hk=0,sumi=null;/* 大きさを変えるのは描く前に（描いた後だと、一コマ黒くなる） */const egaku=n=>{if(hk){hk=0;hakaru()}const dt=Math.min(50,n-mae);mae=n;y=scrollY;my=RM||Math.abs(y-my)>H*2.2?y:my+(y-my)*(1-Math.exp(-dt/85));if(Math.abs(y-my)<.3)my=y;koma();wake();if(!M||document.hidden||window.SEKAI?.hiraita&&SEKAI.ima!=='hito'&&SEKAI.nami<0)return;
  M.t=RM?6:(n-t0)/1000;
  mien(n,dt);junbi();const L=ima();if((KM.find(k=>k.id==='kobitto')?.o||0)<.05)vT=0;
  motsu(n,L[0],L.length);jiba();M.hajime();{/* 白い章の境が届いた所から、字を墨に：右の目盛りは画面のまん中、上の帯はいちばん上 */const e=L[1]?(L[0].hk>.5?1-L[1].wb:L[1].hk>.5?L[1].wb:0):+(L[0].hk>.5),h=L[1]&&L[0].hk>.5?e>.12:e>.88,m=e>.5;if(h!==hiO){hiO=h;R.classList.toggle('hi-on',h)}if(m!==hiM){hiM=m;R.classList.toggle('hi-mo',m)}}const w=0;
@@ -77,7 +77,7 @@ const kh=M.KB&&menu.hidden&&hito(L);if(kh&&kh.length)M.kobito(L[0].p,{...L[0],x:
 /* 冒頭と帰りの題 */
 /* 内部モデル（別の部品）とのつなぎ：window.SEKAI.enter(名, 触れた場所) があれば、触れた子の世界へ。無ければ、いまの見え方の切り替えで動く */
 const NAE={ブン:'bun',ナエ:'nae',コウ:'kou',メガネ:'megane',ケロ:'kero',ミミ:'mimi',トキ:'toki',碧:'aoi',クン:'kun',フウ:'fuu',キノコ:'kinoko',アカリ:'akari',ゆー:'yuu',アメ:'ame',ノコ:'noko'};
-const sekai=(i,x,y)=>{if(!window.SEKAI?.enter)return false;const b=(M?.ta||[]).find(b=>b.k===KO[i].id);SEKAI.enter(NAE[KO[i].na]||KO[i].id,{x:x??b?.x??W/2,y:y??b?.y??H*.7});return true};
+const sekai=(i,x,y)=>{if(!window.SEKAI?.enter)return false;const b=(M?.ta||[]).find(b=>b.k===KO[i].id);return!!SEKAI.enter(NAE[KO[i].na]||KO[i].id,{x:x??b?.x??W/2,y:y??b?.y??H*.7})};
 const mt=$('.mt');
 let h1o=-1,mto=-1;/* 題は、ふつうの字のまま、しずかに現れて消える */
 const bokko=()=>{const q=cl(my/(H*.80)),a=RM?(q>.4?0:1):1-ss(.42,.86,q),b=ss(0,1,tk);if(a!==h1o){h1o=a;h1.style.opacity=a}if(b!==mto){mto=b;mt.style.opacity=b}};

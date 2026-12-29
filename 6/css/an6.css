@@ -284,7 +284,7 @@ html{overflow-x:clip}
 #sengen b{font:inherit;letter-spacing:inherit}#sengen h2{font-size:var(--dai);letter-spacing:.18em;line-height:1.3}#sengen .ei{font-size:var(--sho);letter-spacing:.1em;line-height:1.6;margin-right:12px;padding-top:.3em}
 #sengen :is(.mf,.hi1) p+p{margin-right:1.15em}#sengen .mf p>span,.gyo{display:block}#sengen .mf i{letter-spacing:.03em}
 #sengen .mu b{display:block;font-weight:200;font-size:1.3em;letter-spacing:.1em;line-height:1.7}#sengen .mu span{display:block;text-align:end;font-size:var(--sho);letter-spacing:.1em;line-height:1.8;margin-right:.9em}
-#kobitto{position:relative;height:100vh;height:100svh}#kobitto+.naga{margin-top:0}
+#kobitto{position:relative}#kobitto+.naga{margin-top:0}
 #shokai{position:absolute;inset:0;overflow:hidden}
 /* 部品が動くまで・立体が出ない時・動きの仕組みが読めない時：一人ずつの一言を、静かに並べる */
 .kobi{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,auto);align-content:center;justify-content:center;gap:1.1em 3.4em;padding:80px var(--yo) 40px;font-size:15px;line-height:1.7}.kobi h3{font-size:17px;letter-spacing:.1em}.kobi .kan{max-width:19em}

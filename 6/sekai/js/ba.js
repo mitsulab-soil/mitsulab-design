@@ -38,7 +38,7 @@ const float KUV[12]=float[12](${KUV.map(v => v.toFixed(2)).join(',')});
 const float NIOI[12]=float[12](${NIOI.map(v => v.toFixed(2)).join(',')});
 uniform float uTa;uniform vec4 uFk,uFkA,uKuA[4],uKuB[4];uniform sampler2D uKoA,uKoB,uKo2A,uKo2B;vec2 gQ_;float gT;vec4 gFk;bool gKo;
 /* その子だけの画と数（model/名前.js の ga と ku） */
-vec4 ko(vec2 u){return gKo?texture(uKoB,u):texture(uKoA,u);}vec4 ko2(vec2 u){return gKo?texture(uKo2B,u):texture(uKo2A,u);}vec4 ku(int i){return gKo?uKuB[i]:uKuA[i];}
+vec4 ko(vec2 u){return gKo?textureLod(uKoB,u,0.):textureLod(uKoA,u,0.);}vec4 ko2(vec2 u){return gKo?textureLod(uKo2B,u,0.):textureLod(uKo2A,u,0.);}vec4 ku(int i){return gKo?uKuB[i]:uKuA[i];}
 vec2 gM;vec2 mus(vec2 u);
 vec3 gR,gRn,gRw,gP;float gH,gA,gS,gE,gHw,gAw,gSw,gZ,gG,gD,gU,gUw,gF;int gB;
 float q2(float v){return v*v;}
@@ -57,7 +57,7 @@ void yomi(vec2 u){gQ_=u;float bo=max(0.,log2(uJz.y)*.95-.25);vec3 k=textureLod(u
 float sora(int c,float t){float x=clamp(t,0.,.46);vec3 f=((vec3(${SORA.map(k => k[0]).join(',')})*x+vec3(${SORA.map(k => k[1]).join(',')}))*x+vec3(${SORA.map(k => k[2]).join(',')}))*x+vec3(${SORA.map(k => k[3]).join(',')});return c==0?${TEN[0]}*f.r:c==1?${TEN[1]}*f.g:c==2?${TEN[2]}*f.b:${TEN[3]}*(.45+.55*f.b);}
 float hikari(int c,float R,float hi,float ao,float s){float n=c==0?${NI[0]}:c==1?${NI[1]}:c==2?${NI[2]}:${NI[3].toFixed(3)},o=c==0?${SO[0]}:c==1?${SO[1]}:c==2?${SO[2]}:${SO[3]};return mix(R*(hi*n+ao*o),sora(c,(gP.y-${ME})/gP.z),s);}
 /* なめらかな形：小さな葉や小枝を、ひとまとまりにならした物。R 音の返り G 距離 B 物のある度合い A 匂い */
-uniform sampler2D uKt;vec4 kt(){return texture(uKt,gQ_);}
+uniform sampler2D uKt;vec4 kt(){return textureLod(uKt,gQ_,0.);}
 vec3 ktP(){float z=2.*exp2(kt().g*8.2288),y=(gQ_.y-uC.z)/uC.x;if(y>.004){float g=${ME}/y;z=mix(z,g,smoothstep(.34,.10,abs(log2(z/g))));}return basho(gQ_,z);}
 float ktD(){return length(ktP()-vec3(0,${ME},0));}
 float hh(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}

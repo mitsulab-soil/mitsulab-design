@@ -60,6 +60,8 @@ Mimi.ugoku = true;
 
 export const sawari = '木';   // 触れた時に、たどる物
 
+export const dai = 'sumi';   // 明るい景色なので、題は墨の字
+
 export const hajimeru = ba => {
   let world;
   world = new Mimi(ba);

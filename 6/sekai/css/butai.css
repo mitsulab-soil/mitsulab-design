@@ -4,5 +4,5 @@
 .sk-dai{position:absolute;left:0;right:0;top:7vh;margin:0;pointer-events:none;text-align:center;color:#fff;font:300 clamp(28px,3.6vw,56px)/1.3 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.01em;text-shadow:0 0 2px rgba(20,24,40,.75),0 0 9px rgba(20,24,40,.7),0 0 26px rgba(20,24,40,.75);transition:color .8s,top .4s,transform .45s}
 @media(min-width:841px){.sk-dan.aki .sk-dai{transform:translateX(-200px)}}
 @media(max-width:840px){.sk-dai{top:5vh;font-size:27px;font-weight:400}.sk-dan.aki .sk-dai{top:1.4vh}}
-.sk-dan:is([data-sekai=kou],[data-sekai=kun],[data-sekai=mimi],[data-sekai=aoi]) .sk-dai{transition-delay:.55s,0s,0s;color:#29251f;text-shadow:0 0 5px rgba(221,220,210,.95),0 0 18px rgba(221,220,210,.9),0 0 30px rgba(221,220,210,.7)}
+.sk-dan[data-dai=sumi] .sk-dai{transition-delay:.55s,0s,0s;color:#29251f;text-shadow:0 0 5px rgba(221,220,210,.95),0 0 18px rgba(221,220,210,.9),0 0 30px rgba(221,220,210,.7)}
 @media(prefers-reduced-motion:reduce){.sk-dan,.sk-dai{transition:none!important}}

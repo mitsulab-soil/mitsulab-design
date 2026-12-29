@@ -65,6 +65,8 @@ export class Kou extends Model {
 }
 Kou.ugoku = true;
 
+export const dai = 'sumi';   // 明るい景色なので、題は墨の字
+
 export const hajimeru = ba => {
   let world;
   world = new Kou(ba);

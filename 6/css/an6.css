@@ -298,3 +298,7 @@ html{overflow-x:clip}
 @media(max-width:840px){.nogl .hi .fu .ji b{text-shadow:0 2px 18px rgba(18,18,28,.62),0 0 4px rgba(18,18,28,.5)}}
 
 @media(max-width:840px){:is(#kenkyu,#ongaku,#workshop) .fu .ji b{margin:.42em 0 0}}
+/* 研究の四枚＝本人が決めた C（12-28）。形・色・動きを変えない。四枚は同じ大きさで、題の高さをそろえる */
+#kenkyu .fu .mado.zu{height:auto!important;aspect-ratio:300/276;background:#bfb7a5}#kenkyu .fu .mado.zu{overflow:hidden}#kenkyu .zu img{position:absolute;left:0;top:0;width:100%!important;height:auto!important;aspect-ratio:300/500;object-fit:fill;transform:none!important;filter:none!important}
+@media(min-width:1201px){#kenkyu .fu{margin-top:40px!important}}
+@media(max-width:840px){#kenkyu .fu .mado.zu{width:auto;margin:0 var(--yo)}}

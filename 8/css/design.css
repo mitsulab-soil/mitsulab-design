@@ -84,6 +84,9 @@ body.iri #profile .nen{border:0;margin:0;padding:0;display:grid;gap:0 var(--gg)}
  #profile h3{grid-column:1/4;margin-top:56px!important;padding:12px 0 0!important}#profile .nen{grid-column:4/-1;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px!important}
 }
 @media(min-width:761px) and (max-width:1000px){#profile .nen{grid-template-columns:1fr 1fr}}
+/* タブレット：文は一段。幅にちょうど入る字数で、15px より小さくしない */
+@media(min-width:761px) and (max-width:1180px){#profile .dan{columns:1}#profile figcaption,#profile figcaption small{white-space:nowrap!important}body.iri #profile .bun p{font-size:calc((100cqw - .3px)/var(--np,32))}}
+@media(min-width:901px) and (max-width:1080px){#profile{--np:40}}@media(min-width:1081px) and (max-width:1180px){#profile{--np:46}}
 /* コンタクト：題は左の七列いっぱい、右の五列に前書きと相談 */
 @media(min-width:761px){#contact{padding-bottom:20px}#contact>header h2{font-size:min(calc((7*var(--re) + 6*var(--gg))/5),20svh)!important}#contact>header p{grid-column:8/-1}body.iri #contact>.tsugi{margin:34px 0 0 calc(7*(var(--re) + var(--gg)))}body.iri #contact>.tsugi.chii{margin-top:8px}}
 @media(max-width:760px){

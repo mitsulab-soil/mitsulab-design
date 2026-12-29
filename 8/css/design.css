@@ -1,0 +1,112 @@
+/* © mitsulab. 案8 見開き。雑誌の紙面：12 の列、大きな明朝の題、細い前書き、のびのびした画。字は画の下
+   組みは三つ：hidari（左に柱）・migi（右に柱）・ten（上に題）。柱の題は、札が送られるあいだ止まっている */
+:root{--ha:min(1360px,100vw - 2*var(--yo));--gg:24px;--re:calc((var(--ha) - 11*var(--gg))/12);--dai:min(7.4vw,15svh,128px);--ma:clamp(104px,15.5svh,150px);--ink:#fdf8ee;--hi:calc(4*var(--re) + 3*var(--gg));--nm:26;--fm:calc((var(--hi) - .3px)/var(--nm))}
+/* 光：統合版よりすこし深い夕方。暗い幕をかけるのでなく、空は藍へ、地平は橙へ、色だけを寄せる。字のうしろの木陰は土台の sando.js（.li の所だけ） */
+.yuu8{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:-1;pointer-events:none;mix-blend-mode:soft-light;opacity:var(--yu,.3);background:linear-gradient(#54508c,#e2a570 40%,#c98a55 58%,#6e4a32)}
+body.iri{color:var(--ink)}
+/* 文は、左右のふちを両方そろえる。字の大きさを「箱の幅÷字の数」で決めるので、一行にちょうど入り、字間が開かない。文の終わりの四字は離さない（.ow） */
+.ow{white-space:nowrap}#sando{filter:brightness(.95)}
+body.iri :is(.sho header p,.kt.kt>span,.hondana a>span:last-child,.bun p,.hoka,.towa p,.sho .jt,.nen dd,#sengen :is(.mf,.hi1) p){text-align:justify!important;text-wrap:wrap!important;word-break:normal;line-break:strict;letter-spacing:0!important}
+body.iri :is(.sho header p,.sho p.jt,.towa p){width:auto;margin-inline:0!important}
+.satsu>li,.hondana>li,.dan{container-type:inline-size}
+/* 章と、12 の列 */
+body.iri main>.sho.sho{max-width:none;padding:var(--ma) calc((100vw - var(--ha))/2) 0;margin:0}
+body.iri .sho header{max-width:none;margin:0;text-align:left}
+body.iri .sho header h2{font:500 var(--dai)/1.16 var(--min);letter-spacing:0;margin:0 0 0 -.04em;text-shadow:0 0 6px #120c0866,0 4px 34px #120c0880}
+.or{display:inline-block}
+body.iri .sho header h2+p,body.iri #member p.jt{font:500 var(--fm)/2 var(--min);margin:0;max-width:none}
+/* 札：画と、その下の字 */
+.satsu,body.iri .hondana{display:grid;gap:clamp(40px,3.2vw,48px) var(--gg);width:auto;max-width:none;margin:0;padding:0;translate:none;line-height:inherit}
+.satsu>li,body.iri .hondana>li.hondana_,body.iri .hondana>li:nth-child(n){position:relative;width:auto;min-width:0}
+.sa{display:block;text-decoration:none}
+.sa .ga{position:relative;display:block;overflow:hidden;aspect-ratio:var(--as,4/5)}
+.sa .ga :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--oy,30%)}
+.sa .ga video{opacity:0;transition:opacity .5s}.sa .ga video.on{opacity:1}
+.sa .ga .tate_,.sa .ga:has(.tate_) video{object-position:50% 100%}
+.kt{display:block}
+:is(.sa,.hondana) small.en{display:block;margin:18px 0 0!important;font:500 11.5px/1.6 var(--min);letter-spacing:.2em}
+body.iri :is(.sa,.hondana a)>:is(.kt>b,b),body.iri .kt>b{display:block;font:500 clamp(22px,1.8vw,27px)/1.45 var(--min)!important;letter-spacing:.03em;margin-top:3px;word-break:auto-phrase}
+a.sa b::after{content:"→";font-size:.62em;margin-left:.6em}
+.kt>em{display:block;font:500 16px/1.7 var(--min);margin-top:4px}.kt>em small{font-size:.82em;margin-left:.1em}
+body.iri .kt>span,body.iri .hondana a>span:last-child{display:block;width:auto;margin:9px 0 0;font:500 calc((100cqw - .3px)/var(--nk,24))/1.85 var(--min)}body.iri .hondana a>:is(small,b){width:auto;margin-inline:0}
+.sa .moto3{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:4px}.moto3 a{white-space:nowrap}
+a.sa .ga{transition:filter .1s}a.sa:hover .ga{filter:brightness(1.1)}a.sa:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}a.sa:focus-visible{outline-offset:6px}a.sa:active .ga{filter:brightness(.9)}
+/* 本 */
+body.iri .hondana{--p:0px}body.iri .hondana a{padding:0}body.iri .hondana .ga{margin:0}
+/* 研究：図形の四角を、まるごと画に */
+#kenkyu{--as:300/276}#kenkyu .ga{background:#bfb7a5!important}#kenkyu .ga img{object-position:50% 0}#kenkyu .ga::after{content:"";position:absolute;inset:0;background:url(/mitsulab/img/kenkyu/kami.png) 0 0/128px}
+/* 制作の画は、上の絵のある所だけ */
+#shippitsu,#kenkyu{--nk:20}#seisaku,#workshop{--nk:27}#seisaku{--as:5/4;--oy:0%}#workshop{--as:1;--oy:45%}
+.soe{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:28px}body.iri .soe .hoka{margin:0;max-width:none;width:auto;font:500 calc((100cqw - .3px)/var(--nk))/1.95 var(--min)}body.iri .soe .tsugi{margin:0;justify-content:flex-start}
+/* つぎへ */
+body.iri .sho>.tsugi{justify-content:flex-start;margin-top:clamp(40px,4.4vw,60px);gap:8px 34px}body.iri .tsugi a:not(.osu){font:500 15.5px/1.6 var(--min);letter-spacing:.03em}
+/* こびっととは・世界のひろげかた */
+body.iri .towa h2{font:500 var(--dai)/1.16 var(--min);letter-spacing:0;margin:0 0 .36em;white-space:nowrap}
+body.iri .towa p{font:500 clamp(15px,min(1.12vw,2svh),17.5px)/2.05 var(--min);letter-spacing:.03em}
+@media(min-width:761px){
+ .towa{--tw:min(46vw,calc(var(--dai)*6));width:var(--tw);right:var(--yo)}body.iri .towa p{font-size:max(15px,calc((var(--tw) - .3px)/40))}
+ #sengen{--dai:min(5.4vw,8.2svh,92px)}body.iri #sengen h2{font:500 var(--dai)/1.16 var(--min);letter-spacing:.02em}
+ :is(#shippitsu,#kenkyu) .ko_{--p:88%!important}/* 題の字にかからない所へ */
+ /* 上に題：題は左、前書きは右の四列。下に札が一列 */
+ .ten>header{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gg);align-items:end}
+ .ten>header h2{grid-column:1/-1;grid-row:1;white-space:nowrap;margin-bottom:-.12em}.ten>header p{grid-column:9/-1;grid-row:1}
+ .ten>:is(.satsu,.hondana){margin-top:clamp(44px,5vw,72px)!important}
+ .ten>.satsu,.ten>.hondana{grid-template-columns:repeat(var(--n_,3),minmax(0,1fr))}
+}
+@media(min-width:1181px){
+ #kenkyu,#shippitsu{--n_:4}
+ /* 柱：四列と七列。題は柱の幅いっぱい。題・前書き・つぎへは、札が送られるあいだ、いっしょに止まる */
+ :is(.hidari,.migi).sho{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gg);align-items:start}
+ :is(.hidari,.migi)>.ba{display:none}
+ .hashira{grid-row:1;position:sticky;top:clamp(84px,12svh,116px)}
+ body.iri .sho .hashira header h2,body.iri #member.sho header h2{white-space:nowrap;font-size:calc(var(--hi)/var(--ji_,2));line-height:1.12;margin:-.08em 0 0 -.03em}#ongaku,#member{--ji_:4}
+ :is(#kaihatsu,#sakuhin){--as:10/9}
+ #shippitsu.sho.sho{--nk:19;padding-top:clamp(80px,10svh,110px)!important}#shippitsu>.hondana{--g:48px;column-gap:48px;margin-top:36px!important}
+ body.iri .sho .hashira header h2+p{margin-top:26px}
+ .satsu{grid-row:1}:is(.hidari,.migi)>.satsu{grid-template-columns:1fr 1fr}
+ body.iri .hashira .tsugi{margin:36px 0 0;flex-direction:column;align-items:flex-start;gap:10px}
+ .hidari>:is(.hashira,header,.jt){grid-column:1/5}.hidari>:is(.satsu,.s8-tb,.s8-go){grid-column:6/-1}
+ .migi>.hashira{grid-column:9/-1}.migi>.satsu{grid-column:1/8}
+ #ongaku>.hashira{position:static;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+ :is(.hidari,.migi) .or{display:block}
+ :is(#kaihatsu,#sakuhin)>.satsu>li:nth-child(n+3) .ko_{display:none}
+ #member{grid-template-rows:auto 1fr}#member>header{grid-row:1}body.iri #member>.jt{grid-row:2;margin-top:26px}#member>.s8-tb{grid-row:1/3}#member>.s8-go{grid-row:3}
+}
+@media(min-width:761px) and (max-width:1180px){.ten{--n_:2}.hashira,.satsu{margin-bottom:0}body.iri .sho .hashira header p,body.iri #member .jt{margin:24px 0 0}body.iri .hashira .tsugi{justify-content:flex-start;margin:26px 0 44px}:is(.hidari,.migi)>.satsu{grid-template-columns:1fr 1fr}#member .s8-tb{margin-top:40px!important}.satsu>li:nth-child(n+3) .ko_{display:none}}
+/* メンバーシップの表 */
+body.iri #member .s8-tb{width:100%;margin:0;translate:none}body.iri #member .s8-tb :is(th,td){border-bottom:1px solid #f7f1e640;padding-block:14px}#member thead th{padding-top:0}#member .s8-go{text-align:left;margin-top:32px}body.iri .s8-tb td{font:500 15px/1.6 var(--min)}
+/* 代表：写真・二段の文・三列の略歴 */
+body.iri #profile .hito{display:grid;width:auto;margin:0;translate:none;gap:0 var(--gg);max-width:none}body.iri #profile .hito figure{width:100%;max-width:none;margin:0;text-align:left;font:500 19px/1.6 var(--min)}#profile figure img{width:100%;height:auto;border-radius:0}#profile figcaption{margin-top:14px}
+body.iri #profile .bun{display:contents}body.iri #profile .bun p{font:500 calc((100cqw - var(--gg) - .6px)/2/30)/2 var(--min)}body.iri #profile .nen dt{color:#fff3e6;letter-spacing:.04em}body.iri #profile h3{margin:0;font:500 clamp(24px,2vw,30px)/1.4 var(--min)}
+body.iri #profile .nen{border:0;margin:0;padding:0;display:grid;gap:0 var(--gg)}body.iri #profile .nen>div{display:block;border-top:1px solid #f7f1e659;padding:14px 0 24px}body.iri #profile .nen :is(dt,dd){font:500 14.5px/1.8 var(--min)}
+@media(min-width:761px){
+ body.iri #profile .hito{grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(44px,5vw,72px)}#profile .hito figure{grid-column:1/3}#profile .dan{grid-column:4/-1;columns:2;column-gap:var(--gg)}
+ #profile h3{grid-column:1/4;margin-top:56px!important;padding:12px 0 0!important}#profile .nen{grid-column:4/-1;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px!important}
+}
+@media(min-width:761px) and (max-width:1000px){#profile .nen{grid-template-columns:1fr 1fr}}
+/* コンタクト：題は左の七列いっぱい、右の五列に前書きと相談 */
+@media(min-width:761px){#contact{padding-bottom:20px}#contact>header h2{font-size:min(calc((7*var(--re) + 6*var(--gg))/5),20svh)!important}#contact>header p{grid-column:8/-1}body.iri #contact>.tsugi{margin:34px 0 0 calc(7*(var(--re) + var(--gg)))}body.iri #contact>.tsugi.chii{margin-top:8px}}
+@media(max-width:760px){
+ :root{--ha:calc(100vw - 2*var(--yo));--yo:24px;--dai:14.4vw;--ma:92px;--hi:var(--ha);--nm:23}#shippitsu{--fm:calc((var(--hi) - .3px)/22)}
+ body.iri .sho header h2{line-height:1.14}body.iri :is(.sho header h2+p,#member p.jt,.towa p){font-size:var(--fm);line-height:1.9}body.iri #profile .bun p{font-size:calc((100cqw - .3px)/var(--nm));line-height:1.9}
+ #kaihatsu,#sakuhin,#shippitsu,#kenkyu,#seisaku,#ongaku,#workshop{--nk:23}
+ body.iri .sho header h2+p{margin-top:14px}
+ .satsu,body.iri .hondana{margin-top:34px;gap:40px;grid-template-columns:minmax(0,1fr)}
+ .satsu{--as:5/4!important}.sa .ga{aspect-ratio:5/4}
+ :is(.sa,.hondana) small.en{margin-top:13px!important}body.iri .kt>span,body.iri .hondana a>span:last-child{margin-top:5px;line-height:1.75}
+ #kenkyu .ga img{inset:0 auto auto 5%;width:90%;height:auto;aspect-ratio:3/5}
+ body.iri .sho>.tsugi{margin-top:34px}
+ body.iri #member .s8-tb :is(th,td):first-child{width:37%}body.iri #member .s8-tb th b{font-size:13px}body.iri #member .s8-tb th small{font-size:11px}body.iri #member .s8-tb td:first-child{font-size:13.5px}body.iri #member .s8-tb :is(th,td){padding-block:10px}body.iri #contact>.tsugi.chii{margin-top:4px}
+ body.iri #profile .nen>div{padding:11px 0 13px}
+ .sousa .ya{translate:0 -20px}
+ .hashira{display:contents}#kaihatsu,#sakuhin,#ongaku{display:flex;flex-direction:column}.hashira .tsugi{order:2}
+ .satsu>li:nth-child(n+2) .ko_{display:none}
+ #kobitto{margin-top:0}.towa{padding:84px var(--yo) 0}
+ #sengen{padding-inline:var(--yo)!important}body.iri #sengen h2{font-size:10.4vw;line-height:1.3;letter-spacing:0;margin-left:-.03em}
+ #sengen :is(.mf p>span,.gyo,.mf .bk,.hi1 .bk){display:inline}body.iri #sengen :is(.mf,.hi1) p{font-size:var(--fm);line-height:1.68}
+ #profile .or{display:block}body.iri #profile .hito{margin-top:22px;grid-template-columns:minmax(0,1fr)}body.iri #profile .hito figure{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:end}#profile figcaption{margin:0 0 -.3em}#profile .dan{margin-top:22px}#profile h3{margin-top:44px!important}
+}
+@media(min-width:481px) and (max-width:760px){:root{--nm:38;--dai:72px}#kaihatsu,#sakuhin,#shippitsu,#kenkyu,#seisaku,#ongaku,#workshop{--nk:40}}@media(max-width:345px){:root{--nm:19}}
+@media(min-width:1181px) and (max-width:1300px){:root{--nm:22}#kaihatsu,#sakuhin,#ongaku{--nk:20}#shippitsu,#kenkyu{--nk:17}#seisaku,#workshop{--nk:23}}
+@media(min-width:761px) and (max-width:1180px){:root{--nm:18}body.iri :is(.hidari,.migi){--fm:16px}#shippitsu,#kenkyu,#seisaku,#workshop{--nk:24}}
+@media(prefers-reduced-motion:reduce){.sa .ga video,a.sa .ga{transition:none}}

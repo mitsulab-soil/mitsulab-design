@@ -1,0 +1,17 @@
+/* © mitsulab. 案15「金の霞の絵巻」。金の雲の上に、墨の字。雲の切れ間に、町がひとつずつのぞく */
+#k15{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:-1;pointer-events:none}
+.an15.kasumi_ main>.sho:not(.eg_){margin-top:132svh!important}
+.an15.kasumi_ main>.sho#game{margin-top:96svh!important}
+.an15.kasumi_ main>.sho#contact{margin-bottom:70svh!important}
+.an15.kasumi_ main>.sho:not(.eg_){--sen:#7a5420b0;--sumi:#1a1208}
+/* 字は墨。札とボタンの中は、公開版のまま */
+.an15.kasumi_ main>.sho:not(.eg_) :is(.maki>header,.bun,.nenpu,.s8-tb,.ashi,.musu,.maki>figure figcaption),
+.an15.kasumi_ main>.sho:not(.eg_) :is(.maki>header,.bun,.nenpu,.s8-tb,.ashi p,.musu,.maki>figure figcaption) :not(.osu,.osu *,button,button *,svg *,video,img),
+.an15.kasumi_ main>.sho:not(.eg_) .ashi a:not(.osu),
+.an15.kasumi_ main>.sho .hondana li :not(.ga,.ga *,button,button *){color:var(--sumi)!important;text-shadow:0 0 6px #f3deae99!important}
+.an15.kasumi_ main>.sho:not(.eg_) :is(.maki>header p,.bun p,.nenpu dd,.nenpu dt,.s8-tb,.ashi p,.hondana li p){font-weight:600}
+.an15.kasumi_ main>.sho:not(.eg_) :is(.s8-tb tr,.s8-tb td,.s8-tb th,.nenpu,.nenpu *,.ashi){border-color:#7a542080!important}
+.an15.kasumi_ .sho:not(.eg_) .maki9::before{content:none!important}
+.an15 .hiraku{animation:none}
+@media(max-width:760px){.an15.kasumi_ main>.sho:not(.eg_){margin-top:112svh!important}}
+.an15 #kenkyu .moto3 a::after{inset:-12px -3px!important}

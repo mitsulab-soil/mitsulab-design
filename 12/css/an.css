@@ -1,0 +1,19 @@
+/* © mitsulab. 案12「立体の絵巻」。頁を送ると、写実の参道を、人の目の高さで歩く。札と題は、道ばたに立っている */
+#k12,#ko12{position:fixed;left:0;top:0;width:100vw;height:100lvh;pointer-events:none}#k12{z-index:-1;opacity:0;visibility:hidden}#ko12{z-index:1;visibility:hidden}
+#ko12 .koe1{z-index:14;text-shadow:0 0 3px #0a0b09,0 0 9px #0a0b09e6,0 0 18px #0a0b09cc;color:#fbf6ea;padding-bottom:14px}#ko12 .koe1::after{height:10px}
+/* 章は画面に止めて、中の物を一つずつ、道の上の場所へ置く（置くのは js） */
+.an12.tatsu main>.sho:not(.eg_){position:fixed!important;left:0;right:0;top:0;width:auto;margin:0!important;z-index:2;box-sizing:border-box;pointer-events:none}
+.an12.tatsu main>.sho:not(.eg_) :is(.maki>header,.fudas>li,.hondana>li,.iyb,.ashi,.maki>figure,.bun,.nenpu,.s8-tb,.musu){will-change:transform;pointer-events:auto;transition:none!important;animation:none!important;translate:none!important}
+.an12.tatsu .saru_,.an12.tatsu .saru_ *,.an12.tatsu .kie_,.an12.tatsu .kie_ *{visibility:hidden!important;pointer-events:none!important}
+.an12.tatsu .sho:not(.eg_) :is(.maki9,.maki,.fudas,.hondana){overflow:visible!important;clip-path:none!important}.an12.tatsu .sho:not(.eg_) :is(.maki9:not(.nenpu),.maki,.fudas,.hondana){transform:none!important}
+.an12.tatsu .sho:not(.eg_) .maki9::before{content:none!important}
+.an12.tatsu .sho:not(.eg_) :is(.maki9,.maki,.ashi):not(#x_){background:none!important;border:0!important}.an12.tatsu .sho:not(.eg_) .oya{display:none!important}
+.an12.tatsu #sue{display:none}.an12.tatsu .mt-soko{position:relative;z-index:15;background:#14150f}.an12 .hiraku{animation:none}
+@media(min-width:761px){.an12.tatsu main>.sho:not(.eg_):not(#x_){padding:0!important}.an12.tatsu main>.sho:not(.eg_) .ashi{padding-top:14px;min-height:0}}
+@media(max-width:760px){.an12.tatsu main>.sho:not(.eg_):not(#x_){padding:0!important}
+ .an12.tatsu .sho:has(.hondana):not(.eg_){--w:58vw;--wf:58vw;--H:92.8vw}}
+/* 文の中のリンクも、指で押せる大きさに */
+.an12 #seisaku .ashi p:not(.tsugi) a{position:relative}.an12 #seisaku .ashi p:not(.tsugi) a::after{content:"";position:absolute;left:-2px;right:-2px;top:-12px;height:44px}
+.an12 #kenkyu .moto3 a::after{inset:-12px -3px!important}
+/* 背の低い画面：本の説明の終わりを、画面の下から離す */
+@media(min-width:761px) and (max-height:799px){.an12.tatsu #shippitsu .hondana .en{margin-top:-10px}.an12.tatsu #shippitsu .hondana b{margin-top:5px}.an12.tatsu #shippitsu .hondana .li{line-height:1.52;margin-top:3px}}

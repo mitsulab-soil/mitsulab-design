@@ -1,0 +1,45 @@
+/* © mitsulab. 案14「一続きの横絵巻」。昼の参道から夕方の参道まで、一枚の景色。縦に送ると、右から左へ進む */
+#k14{position:fixed;inset:0;z-index:0;overflow:clip;pointer-events:none;opacity:0;visibility:hidden}
+#k14 .obi_{position:absolute;right:0;top:0;height:var(--h);width:calc(var(--h)*30.23958);background:url(../img/usu.webp) 100% 0/100% 100% no-repeat;will-change:transform}
+#k14 img{position:absolute;top:0;height:100%;width:calc(var(--h)*1.33334 + 1px)}
+#k14 .ya_{position:absolute;inset:0;opacity:0;background:linear-gradient(#0c0b0896 0 58%,#0c0b0860 78%,#0c0b0818 100%)}
+#ko14{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:12;pointer-events:none}
+#ko14 .koe1{z-index:14;text-shadow:0 0 3px #0a0b09,0 0 9px #0a0b09e6,0 0 18px #0a0b09cc;color:#fbf6ea;padding-bottom:14px}#ko14 .koe1::after{height:10px}
+.an14.yoko_ main>.sho:not(.eg_){position:fixed!important;left:0;top:0;width:100vw;height:100svh;margin:0!important;max-width:none!important;z-index:2;will-change:transform;box-sizing:border-box}
+.an14.yoko_ .saru_,.an14.yoko_ .saru_ *{visibility:hidden!important;pointer-events:none}
+.an14.yoko_ #sue{display:none}.an14.yoko_ .mt-soko{position:relative;z-index:15;background:#14150f}.an14 .hiraku{animation:none}
+.an14.yoko_ main>.eg_,.an14.yoko_ #towa{position:relative;z-index:1}
+/* 天と地の二本の線：はじめから終わりまで切れない */
+.an14.yoko_::before{content:"";position:fixed;z-index:1;inset:clamp(44px,6.4svh,64px) 0 auto;border-top:1px solid var(--sen);pointer-events:none;opacity:var(--sen_,0)}
+@media(min-width:761px){.an14.yoko_ main>.sho:not(.eg_):not(#x_){padding:clamp(48px,8svh,84px) 0 0!important}
+ .an14 .sho:not(.eg_) .maki9::before{content:none!important}.an14 .sho:not(.eg_) .ashi{min-height:0;padding-top:14px}
+ /* 本：説明は、表紙の左に。章は、そのぶん左へ長い */
+ .an14.yoko_ main>.sho:has(.hondana):not(#x_){width:max-content!important;min-width:100vw}.an14.yoko_ .sho:has(.hondana) .maki9,.an14.yoko_ .sho:has(.hondana) .maki{width:max-content!important;max-width:none!important}.an14.yoko_ .maki .hondana{width:max-content!important;max-width:none!important;gap:clamp(26px,2.4vw,40px)!important}
+ .an14.yoko_ .hondana>li:nth-child(n){width:auto!important;max-width:none!important;flex:none!important}.an14.yoko_ .hondana>li>a:not(#x_){display:grid;grid-template-columns:196px var(--w);grid-template-rows:1fr auto auto auto;column-gap:18px;width:auto;height:var(--H)}.an14.yoko_ .hondana .ga{grid-column:2;grid-row:1/-1;width:var(--w);height:var(--H)}.an14.yoko_ .hondana a>:not(.ga){grid-column:1}.an14.yoko_ .hondana small{grid-row:2}.an14.yoko_ .hondana b{grid-row:3}.an14.yoko_ .hondana span.li{grid-row:4;padding-bottom:10px}
+ .an14.yoko_ .sho:has(.hondana)>.ashi{position:absolute;right:0;width:100vw}
+ /* 代表プロフィール：略歴は、左へ続く */
+ .an14.yoko_ #profile{width:200vw!important}.an14.yoko_ #profile>.maki9:not(.nenpu){width:100vw;margin-left:100vw}.an14.yoko_ #profile .nenpu{position:absolute;left:0;top:clamp(48px,8svh,84px);width:100vw;padding-top:20px}.an14.yoko_ #profile .ashi{position:absolute;left:0;width:100vw;top:calc(clamp(48px,8svh,84px) + 440px)}}
+@media(min-width:761px) and (max-height:800px){.an14.yoko_ main>#seisaku:not(#x_){padding-top:44px!important}.an14 #seisaku .ashi{padding-top:8px}}
+/* スマホ：題のあとに、札が左へ左へと続く。最後にボタン */
+@media(max-width:760px){.an14.yoko_{--wf:min(76vw,300px,39svh)}
+ .an14.yoko_ main>.sho:not(.eg_):not(#x_){width:max-content;min-width:100vw;padding:0 0 0 24px!important;display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:flex-start;--ue:max(52px,8.4svh);--taka:calc(var(--wf)*1.6)}
+ .an14.yoko_ .sho:not(.eg_),.an14.yoko_ .sho:not(.eg_) :is(.maki9,.maki,.fudas,.hondana){direction:ltr}.an14.yoko_ .sho:not(.eg_)>.maki9{flex:none;width:auto!important;max-width:none!important}.an14.yoko_ .sho:not(.eg_) .maki9::before{content:none!important}
+ .an14.yoko_ .sho:not(.eg_) .maki{display:flex!important;flex-direction:row-reverse;align-items:flex-start;gap:26px;padding:var(--ue) 0 0!important}
+ .an14.yoko_ .sho:not(.eg_) .maki>header{width:auto!important;height:auto!important;flex:none;background:none!important;padding:0 28px 0 0!important;margin:0!important;--T:min(384.5px,62svh)}
+ .an14.yoko_ .sho:not(.eg_) .maki :is(.fudas,.hondana){flex-flow:row-reverse nowrap!important;gap:20px!important;padding:0!important;align-items:flex-start!important}
+ .an14.yoko_ .sho:not(.eg_) .ashi{flex:none;display:flex;flex-flow:column;justify-content:center;gap:10px;width:auto;max-width:78vw;min-height:var(--taka);padding:var(--ue) 26px 0 0}
+ .an14.yoko_ #seisaku .ashi{width:78vw}.an14.yoko_ .iyb{flex:none;width:min(94vw,calc(var(--taka)*.66))!important}
+ /* 代表プロフィール：本文も略歴も、縦書きで左へ続く */
+ .an14.yoko_ #profile .maki figure:not(#x_){position:static;height:auto;width:auto;flex:none;justify-content:flex-start;margin:0}.an14.yoko_ #profile .maki figure img{width:calc(var(--taka)*.44);height:auto}
+ .an14.yoko_ #profile .maki .bun.tate:not(#x_){writing-mode:vertical-rl;width:auto;height:var(--taka);margin:0;padding:0;flex:none}.an14.yoko_ #profile .maki .bun.tate p:not(#x_){font:500 15.5px/2 var(--min);margin:0}.an14.yoko_ #profile .maki .bun.tate p+p:not(#x_){margin:0 .8em 0 0!important}
+ .an14.yoko_ #profile .nenpu:not(#x_){flex:none;width:auto!important;display:flex;flex-direction:row-reverse;gap:18px;margin:0;padding:var(--ue) 30px 0 0}.an14.yoko_ #profile .nenpu h3:not(#x_){writing-mode:vertical-rl;margin:0}.an14.yoko_ #profile .nenpu .nen:not(#x_){display:flex;flex-direction:row-reverse;border:0}.an14.yoko_ #profile .nenpu .nen>div:not(#x_){flex:none;width:auto;min-width:96px;padding:0 0 0 8px;border:0}.an14.yoko_ #profile .nenpu dt:not(#x_){text-align:right;font-size:13px;padding-bottom:6px;border-bottom:1px solid var(--sen);margin-left:-8px}.an14.yoko_ #profile .nenpu dd:not(#x_){writing-mode:vertical-rl;width:auto;height:min(19em,calc(var(--taka) - 40px));margin:12px 0 0 auto;font:500 15px/1.75 var(--min)}
+ /* 表とコンタクト */
+ .an14.yoko_ .hako .s8-tb:not(#x_){flex:none!important;width:max-content;white-space:nowrap;margin:0 24px 0 0}.an14.yoko_ .hako .s8-tb :is(th,td):not(#x_){padding-block:clamp(5px,1.05svh,10px)}.an14.yoko_ #contact .maki:not(#x_){padding-left:0!important}.an14.yoko_ .musu{flex:none;margin:0;align-self:center}.an14.yoko_ #contact .musu{margin-left:0}
+ /* 本は、表紙の左に説明 */
+ .an14.yoko_ .hondana>li:nth-child(n){width:auto!important;max-width:none!important;flex:none!important}.an14.yoko_ .hondana>li>a:not(#x_){display:grid;grid-template-columns:168px var(--wf);grid-template-rows:1fr auto auto auto;column-gap:16px;width:auto}.an14.yoko_ .hondana .ga{grid-column:2;grid-row:1/-1;width:var(--wf);height:var(--taka)}.an14.yoko_ .hondana a>:not(.ga){grid-column:1}.an14.yoko_ .hondana small{grid-row:2}.an14.yoko_ .hondana b{grid-row:3}.an14.yoko_ .hondana span.li{grid-row:4}
+}
+/* 文の中のリンクも、指で押せる大きさに */
+.an14 #seisaku .ashi p:not(.tsugi) a{position:relative}.an14 #seisaku .ashi p:not(.tsugi) a::after{content:"";position:absolute;left:-2px;right:-2px;top:-12px;height:44px}
+/* 図鑑の矢じるしは、表紙の上だけ */
+.an14.yoko_ .hondana .fyas:not(#x_){left:auto;right:0;aspect-ratio:auto;width:var(--w);height:var(--H)}
+@media(max-width:760px){.an14.yoko_ .hondana .fyas:not(#x_){width:var(--wf);height:var(--taka)}}
